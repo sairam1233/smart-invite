@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<title>Aditya & Sravani — A Temple Garden Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ====== shared inline SVG defs ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="marigold-orange">
+      <circle cx="0" cy="0" r="16" fill="#d35400"/>
+      <circle cx="0" cy="0" r="13" fill="#e67e22"/>
+      <path d="M-8,-8 C-4,-11 4,-11 8,-8 C11,-4 11,4 8,8 C4,11 -4,11 -8,8 C-11,4 -11,-4 -8,-8 Z" fill="#f39c12"/>
+      <path d="M-4,-4 C-2,-6 2,-6 4,-4 C6,-2 6,2 4,4 C2,6 -2,6 -4,4 C-6,2 -6,-2 -4,-4 Z" fill="#f1c40f"/>
+      <circle cx="0" cy="0" r="2.5" fill="#fffdf6"/>
+    </g>
+    <g id="marigold-yellow">
+      <circle cx="0" cy="0" r="16" fill="#f39c12"/>
+      <circle cx="0" cy="0" r="13" fill="#f1c40f"/>
+      <path d="M-8,-8 C-4,-11 4,-11 8,-8 C11,-4 11,4 8,8 C4,11 -4,11 -8,8 C-11,4 -11,-4 -8,-8 Z" fill="#f5d142"/>
+      <path d="M-4,-4 C-2,-6 2,-6 4,-4 C6,-2 6,2 4,4 C2,6 -2,6 -4,4 C-6,2 -6,-2 -4,-4 Z" fill="#f9e076"/>
+      <circle cx="0" cy="0" r="2.5" fill="#fffdf6"/>
+    </g>
+    <g id="marigold-cluster">
+      <use href="#marigold-orange" x="-12" y="-12" transform="scale(1.2)"/>
+      <use href="#marigold-yellow" x="12" y="-8" transform="scale(1.1)"/>
+      <use href="#marigold-orange" x="6" y="14" transform="scale(1.15)"/>
+      <use href="#marigold-yellow" x="-14" y="8" transform="scale(1)"/>
+      <use href="#marigold-orange" x="0" y="0" transform="scale(1.3)"/>
+    </g>
+    <g id="hanging-diya">
+      <!-- Chain -->
+      <line x1="0" y1="-150" x2="0" y2="0" stroke="var(--gold-l)" stroke-width="1.2" stroke-dasharray="1 3"/>
+      <!-- Ring -->
+      <circle cx="0" cy="0" r="2.5" fill="none" stroke="var(--gold)" stroke-width="1"/>
+      <!-- Diya Body -->
+      <path d="M -15,10 C -15,22 15,22 15,10 C 15,10 18,5 0,5 C -18,5 -15,10 -15,10 Z" fill="#8a3c1b"/>
+      <path d="M -12,10 C -12,18 12,18 12,10 C 12,7 8,7 0,7 C -8,7 -12,10 -12,10 Z" fill="#b85323"/>
+      <!-- Oil -->
+      <ellipse cx="0" cy="10" rx="7" ry="2" fill="#faeacc" opacity="0.4"/>
+      <!-- Flame -->
+      <path class="diya-flame" d="M 0,6 C -3,6 -5,3 0,-8 C 5,3 3,6 0,6 Z" fill="#ffbe0b"/>
+      <path class="diya-flame-inner" d="M 0,5 C -1.5,5 -2.5,2 0,-4 C 2.5,2 1.5,5 0,5 Z" fill="#d35400" opacity="0.8"/>
+    </g>
+    <g id="gold-leaf-divider">
+      <!-- Left leaf branch -->
+      <path d="M -10,0 Q -25,-5 -45,-5" fill="none" stroke="var(--gold)" stroke-width="1.2"/>
+      <path d="M -20,-2 C -28,4 -32,0 -20,-2" fill="var(--gold-l)"/>
+      <path d="M -32,-4 C -40,2 -44,-2 -32,-4" fill="var(--gold-l)"/>
+      <path d="M -8,1 C -14,5 -18,1 -8,1" fill="var(--gold-l)"/>
+      <!-- Right leaf branch -->
+      <path d="M 10,0 Q 25,-5 45,-5" fill="none" stroke="var(--gold)" stroke-width="1.2"/>
+      <path d="M 20,-2 C 28,4 32,0 20,-2" fill="var(--gold-l)"/>
+      <path d="M 32,-4 C 40,2 44,-2 32,-4" fill="var(--gold-l)"/>
+      <path d="M 8,1 C 14,5 18,1 8,1" fill="var(--gold-l)"/>
+      <!-- Center bud -->
+      <circle cx="0" cy="-2" r="3.5" fill="var(--gold)"/>
+      <circle cx="0" cy="-2" r="1.5" fill="#fffdf6"/>
+    </g>
+    <!-- Mandala petal and shape defs for hero colored mandala -->
+    <!-- Peacock feather eye: rotated around mandala center -->
+    <g id="pf">
+      <ellipse cx="0" cy="-178" rx="6" ry="9" fill="#1a6b3c"/>
+      <ellipse cx="0" cy="-178" rx="3" ry="5" fill="#2e9e5b"/>
+      <ellipse cx="0" cy="-178" rx="1.5" ry="2.5" fill="#a3e0bb"/>
+    </g>
+    <!-- Lotus petal on chocolate ring -->
+    <g id="lp" fill="#e67e22" opacity="0.85">
+      <ellipse cx="0" cy="-139" rx="4" ry="7"/>
+    </g>
+    <!-- Geometric triangle on teal ring -->
+    <g id="gt" fill="#266b44" opacity="0.8">
+      <polygon points="0,-118 -8,-104 8,-104"/>
+    </g>
+    <!-- Inner orange petal -->
+    <g id="ip" fill="#f4a64a" opacity="0.9">
+      <ellipse cx="0" cy="-87" rx="5.5" ry="8"/>
+    </g>
+    <g id="mandala-watermark">
+      <circle cx="150" cy="150" r="140" fill="none" stroke="var(--gold)" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.15"/>
+      <circle cx="150" cy="150" r="110" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.18"/>
+      <circle cx="150" cy="150" r="80" fill="none" stroke="var(--gold)" stroke-width="0.75" opacity="0.22" stroke-dasharray="6,4"/>
+      <circle cx="150" cy="150" r="50" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.18"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(30 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(60 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(90 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(120 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(150 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(180 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(210 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(240 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(270 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(300 150 150)"/>
+      <path d="M150,40 Q130,95 150,150 Q170,95 150,40 Z" fill="none" stroke="var(--gold)" stroke-width="0.5" opacity="0.15" transform="rotate(330 150 150)"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- background music (starts on Open) -->
+<audio id="music" loop preload="auto" src="assets/audio/wedding-theme.mp3"></audio>
+
+<!-- ===== OPENING COVER ===== -->
+<div class="intro" id="intro">
+  <!-- Left Side Wing -->
+  <div class="intro-wing left-wing">
+    <!-- Left Side Garland -->
+    <div class="intro-garland left-garland">
+      <svg viewBox="0 0 50 800" preserveAspectRatio="xMidYMin slice">
+        <line x1="25" y1="0" x2="25" y2="800" stroke="#a05d2c" stroke-width="1" stroke-dasharray="2 3"/>
+        <use href="#marigold-orange" x="25" y="40"/>
+        <use href="#marigold-yellow" x="25" y="100"/>
+        <use href="#marigold-orange" x="25" y="160"/>
+        <use href="#marigold-yellow" x="25" y="220"/>
+        <use href="#marigold-orange" x="25" y="280"/>
+        <use href="#marigold-yellow" x="25" y="340"/>
+        <use href="#marigold-orange" x="25" y="400"/>
+        <use href="#marigold-yellow" x="25" y="460"/>
+        <use href="#marigold-orange" x="25" y="520"/>
+        <use href="#marigold-yellow" x="25" y="580"/>
+        <use href="#marigold-orange" x="25" y="640"/>
+        <use href="#marigold-yellow" x="25" y="700"/>
+        <use href="#marigold-orange" x="25" y="760"/>
+      </svg>
+    </div>
+  </div>
+  
+  <!-- Right Side Wing -->
+  <div class="intro-wing right-wing">
+    <!-- Right Side Garland -->
+    <div class="intro-garland right-garland">
+      <svg viewBox="0 0 50 800" preserveAspectRatio="xMidYMin slice">
+        <line x1="25" y1="0" x2="25" y2="800" stroke="#a05d2c" stroke-width="1" stroke-dasharray="2 3"/>
+        <use href="#marigold-orange" x="25" y="40"/>
+        <use href="#marigold-yellow" x="25" y="100"/>
+        <use href="#marigold-orange" x="25" y="160"/>
+        <use href="#marigold-yellow" x="25" y="220"/>
+        <use href="#marigold-orange" x="25" y="280"/>
+        <use href="#marigold-yellow" x="25" y="340"/>
+        <use href="#marigold-orange" x="25" y="400"/>
+        <use href="#marigold-yellow" x="25" y="460"/>
+        <use href="#marigold-orange" x="25" y="520"/>
+        <use href="#marigold-yellow" x="25" y="580"/>
+        <use href="#marigold-orange" x="25" y="640"/>
+        <use href="#marigold-yellow" x="25" y="700"/>
+        <use href="#marigold-orange" x="25" y="760"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Centered overlay (mandalas, diyas, typography) -->
+  <div class="intro-overlay">
+    <!-- Mandala Backdrop -->
+    <div class="intro-mandala">
+      <svg viewBox="0 0 300 300"><use href="#mandala-watermark"/></svg>
+    </div>
+    
+    <!-- Hanging Diyas -->
+    <div class="intro-diyas">
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMin meet">
+        <use href="#hanging-diya" x="60" y="80"/>
+        <use href="#hanging-diya" x="140" y="125"/>
+        <use href="#hanging-diya" x="260" y="125"/>
+        <use href="#hanging-diya" x="340" y="80"/>
+      </svg>
+    </div>
+    
+    <div class="intro-inner">
+      <p class="intro-mono">A &middot; S</p>
+      <p class="intro-kicker">Together with their families</p>
+      <h1 class="intro-names">Aditya<br/><span>&amp;</span><br/>Sravani</h1>
+      <div class="intro-div-wrap">
+        <svg class="intro-div-svg" viewBox="-60 -15 120 30"><use href="#gold-leaf-divider"/></svg>
+      </div>
+      <button class="intro-btn" id="openBtn">Open Invitation</button>
+      <p class="intro-note">tap to open &middot; music plays</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PERSISTENT TEMPLE EDGE FRAME ===== -->
+<div class="frame" id="frame" aria-hidden="true">
+  <img class="fr-c tl" src="assets/corner.svg" alt=""/>
+  <img class="fr-c tr" src="assets/corner.svg" alt=""/>
+  <img class="fr-c bl" src="assets/corner.svg" alt=""/>
+  <img class="fr-c br" src="assets/corner.svg" alt=""/>
+  <img class="fr-side sl" src="assets/edge-side.svg" alt=""/>
+  <img class="fr-side sr" src="assets/edge-side.svg" alt=""/>
+</div>
+
+<!-- ===== MUSIC TOGGLE (floating, not a navbar) ===== -->
+<button class="music-btn" id="musicToggle" aria-label="Toggle music">
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!-- ===== SITE ===== -->
+<main class="site" id="site">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+
+    <!-- TOP HANGING DIYAS -->
+    <div class="hero-diyas hero-band-top">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">
+        <use href="#hanging-diya" x="60" y="80"/>
+        <use href="#hanging-diya" x="140" y="125"/>
+        <use href="#hanging-diya" x="260" y="125"/>
+        <use href="#hanging-diya" x="340" y="80"/>
+      </svg>
+    </div>
+
+    <!-- PHOTO FRAME WITH MUGHAL ARCH -->
+    <div class="hero-frame reveal" id="heroFrame">
+      <!-- Finial ornament above arch -->
+      <div class="hero-finial">
+        <svg viewBox="0 0 260 38" xmlns="http://www.w3.org/2000/svg">
+          <!-- Horizontal bar -->
+          <line x1="0" y1="30" x2="260" y2="30" stroke="#c99e32" stroke-width="1"/>
+          <!-- Fleur-de-lis finial center -->
+          <path d="M130,28 L130,16 M130,16 Q130,6 125,4 Q122,2 120,4 Q118,6 120,8 Q123,10 126,10 Q128,12 130,16" fill="none" stroke="#c99e32" stroke-width="1.2"/>
+          <path d="M130,16 Q130,6 135,4 Q138,2 140,4 Q142,6 140,8 Q137,10 134,10 Q132,12 130,16" fill="none" stroke="#c99e32" stroke-width="1.2"/>
+          <path d="M126,10 Q118,10 116,14 Q115,18 118,20 Q122,22 126,18 Q128,14 130,16" fill="none" stroke="#c99e32" stroke-width="1"/>
+          <path d="M134,10 Q142,10 144,14 Q145,18 142,20 Q138,22 134,18 Q132,14 130,16" fill="none" stroke="#c99e32" stroke-width="1"/>
+          <circle cx="130" cy="28" r="2.5" fill="#c99e32"/>
+          <!-- Small connector drop line -->
+          <line x1="130" y1="30" x2="130" y2="36" stroke="#c99e32" stroke-width="1"/>
+          <!-- Tick marks on bar -->
+          <line x1="80" y1="27" x2="80" y2="33" stroke="#c99e32" stroke-width="0.8"/>
+          <line x1="180" y1="27" x2="180" y2="33" stroke="#c99e32" stroke-width="0.8"/>
+          <line x1="40" y1="28" x2="40" y2="32" stroke="#c99e32" stroke-width="0.6"/>
+          <line x1="220" y1="28" x2="220" y2="32" stroke="#c99e32" stroke-width="0.6"/>
+        </svg>
+      </div>
+      <!-- Arch photo -->
+      <div class="hero-arch-wrap">
+        <!-- Outer gold arch border SVG -->
+        <svg class="hero-arch-svg" viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer border path: pointed Mughal horseshoe arch -->
+          <path d="M10,340 L10,130 Q10,10 130,10 Q250,10 250,130 L250,340 Z"
+            fill="none" stroke="#c99e32" stroke-width="2"/>
+          <!-- Inner border path (3px inside) -->
+          <path d="M18,340 L18,133 Q18,22 130,22 Q242,22 242,133 L242,340 Z"
+            fill="none" stroke="#c99e32" stroke-width="0.8"/>
+        </svg>
+        <div class="hero-photo">
+          <img src="assets/img/couple-hero.jpg" alt="Aditya and Sravani"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAMES -->
+    <h2 class="hero-names reveal">Aditya <span>&amp;</span> Sravani</h2>
+
+    <!-- GOLD LEAF DIVIDER -->
+    <div class="hero-div-wrap reveal">
+      <svg class="intro-div-svg" viewBox="-60 -15 120 30"><use href="#gold-leaf-divider"/></svg>
+    </div>
+
+    <!-- DATE -->
+    <p class="hero-date reveal">are getting married &middot; 14 . 12 . 2026</p>
+
+
+
+  <!-- INVITATION NOTE -->
+  <section class="invite" id="invite">
+    <p class="sec-kicker reveal">An invitation</p>
+    <h2 class="sec-title reveal">Join us as we<br/><em>say "I do"</em></h2>
+    <img class="divider reveal" src="assets/divider.svg" alt=""/>
+    <p class="invite-body reveal">With hearts full of joy and the blessings of our families, we invite you to share in the celebration of our wedding — a day of love, tradition and togetherness.</p>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown" id="countdown">
+    <p class="sec-kicker light reveal">Counting the days</p>
+    <h2 class="sec-title light reveal">Until forever begins</h2>
+    <div class="cd-row reveal">
+      <div class="cd-cell"><span id="cdDays">00</span><small>Days</small></div>
+      <div class="cd-cell"><span id="cdHours">00</span><small>Hours</small></div>
+      <div class="cd-cell"><span id="cdMins">00</span><small>Mins</small></div>
+      <div class="cd-cell"><span id="cdSecs">00</span><small>Secs</small></div>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="story" id="story">
+    <p class="sec-kicker reveal">How it began</p>
+    <h2 class="sec-title reveal">Our story</h2>
+    <img class="divider reveal" src="assets/divider.svg" alt=""/>
+    <ol class="timeline">
+      <li class="tl-item reveal"><span class="tl-dot"></span>
+        <p class="tl-year">2018</p><h3 class="tl-head">We met</h3>
+        <p class="tl-text">A rainy evening, one shared umbrella, and a very long cup of chai.</p></li>
+      <li class="tl-item reveal"><span class="tl-dot"></span>
+        <p class="tl-year">2022</p><h3 class="tl-head">Our first journey</h3>
+        <p class="tl-text">Temples, hill stations and the certainty that we travel well together.</p></li>
+      <li class="tl-item reveal"><span class="tl-dot"></span>
+        <p class="tl-year">2025</p><h3 class="tl-head">The proposal</h3>
+        <p class="tl-text">Under a canopy of fairy lights in her favourite garden — she said yes.</p></li>
+    </ol>
+  </section>
+
+  <!-- THE COUPLE -->
+  <section class="couple" id="couple">
+    <p class="sec-kicker reveal">Meet the couple</p>
+    <h2 class="sec-title reveal">The two of us</h2>
+    <img class="divider reveal" src="assets/divider.svg" alt=""/>
+    <article class="person reveal">
+      <div class="person-img"><img src="assets/img/couple-a.jpg" alt=""/></div>
+      <p class="person-role">The Groom</p>
+      <h3 class="person-name">Aditya Rao</h3>
+      <p class="person-bio">An architect who loves trekking, filter coffee and old films.</p>
+    </article>
+    <article class="person reveal">
+      <div class="person-img"><img src="assets/img/couple-b.jpg" alt=""/></div>
+      <p class="person-role">The Bride</p>
+      <h3 class="person-name">Sravani Devi</h3>
+      <p class="person-bio">A doctor with a green thumb, a sweet tooth and a song for every mood.</p>
+    </article>
+  </section>
+
+  <!-- FAMILIES -->
+  <section class="families" id="families">
+    <p class="sec-kicker reveal">With love &amp; blessings</p>
+    <h2 class="sec-title reveal">Our families</h2>
+    <img class="divider reveal" src="assets/divider.svg" alt=""/>
+    <div class="fam-grid reveal">
+      <div class="fam">
+        <p class="fam-label">Parents of the Groom</p>
+        <p class="fam-names">Mr. Rama Rao<br/>&amp; Mrs. Latha Rao</p>
+      </div>
+      <div class="fam">
+        <p class="fam-label">Parents of the Bride</p>
+        <p class="fam-names">Mr. Surya Narayana<br/>&amp; Mrs. Padmavathi</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="events" id="events">
+    <p class="sec-kicker reveal">The celebrations</p>
+    <h2 class="sec-title reveal">Wedding events</h2>
+    <img class="divider reveal" src="assets/divider.svg" alt=""/>
+    <div class="ev-list">
+      <div class="ev-card reveal"><span class="ev-day">Fri</span><div><h3>Mehendi</h3><p>4:00 PM · The Courtyard</p></div></div>
+      <div class="ev-card reveal"><span class="ev-day">Sat</span><div><h3>Haldi</h3><p>10:00 AM · Garden Lawn</p></div></div>
+      <div class="ev-card reveal"><span class="ev-day">Sat</span><div><h3>Sangeet</h3><p>7:00 PM · Banquet Hall</p></div></div>
+      <div class="ev-card feature reveal"><span class="ev-day">Sun</span><div><h3>Wedding Ceremony</h3><p>7:30 PM · Sri Kalyana Mandapam</p></div></div>
+      <div class="ev-card reveal"><span class="ev-day">Mon</span><div><h3>Reception</h3><p>8:00 PM · Grand Ballroom</p></div></div>
+    </div>
+  </section>
+
+  <!-- SCRATCH -->
+  <section class="scratch" id="scratch">
+    <p class="sec-kicker reveal">A little surprise</p>
+    <h2 class="sec-title reveal">Scratch to reveal</h2>
+    <p class="scratch-help reveal">Scratch the gold foil to unveil our date</p>
+    <div class="scratch-card reveal">
+      <div class="scratch-reveal">
+        <span class="sr-k">Save the Date</span>
+        <span class="sr-date">14 Dec 2026</span>
+        <span class="sr-sub">Sunday · 7:30 PM</span>
+      </div>
+      <canvas id="scratchCanvas"></canvas>
+      <div class="hint" id="scratchHint">Scratch here</div>
+      <div class="burst" id="burst"></div>
+    </div>
+    <button class="ghost-btn" id="resetScratch">Reset</button>
+  </section>
+
+  <!-- FILM -->
+  <section class="film" id="film">
+    <p class="sec-kicker light reveal">Press play</p>
+    <h2 class="sec-title light reveal">Our little film</h2>
+    <div class="film-wrap reveal">
+      <video id="filmVideo" poster="assets/video/film-poster.jpg" playsinline preload="none">
+        <source src="assets/video/film.mp4" type="video/mp4"/>
+      </video>
+      <button class="film-play" id="filmPlay" aria-label="Play"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="#26344d"/></svg></button>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <p class="sec-kicker reveal">A few favourites</p>
+    <h2 class="sec-title reveal">Moments</h2>
+    <img class="divider reveal" src="assets/divider.svg" alt=""/>
+    <div class="grid reveal">
+      <figure class="g g-tall"><img src="assets/gallery/g4.jpg" alt=""/></figure>
+      <figure class="g"><img src="assets/gallery/g1.jpg" alt=""/></figure>
+      <figure class="g"><img src="assets/gallery/g2.jpg" alt=""/></figure>
+      <figure class="g g-wide"><img src="assets/gallery/g3.jpg" alt=""/></figure>
+      <figure class="g"><img src="assets/gallery/g5.jpg" alt=""/></figure>
+      <figure class="g"><img src="assets/gallery/g6.jpg" alt=""/></figure>
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section class="venue" id="venue">
+    <p class="sec-kicker light reveal">Find your way</p>
+    <h2 class="sec-title light reveal">The venue</h2>
+    <div class="venue-card reveal">
+      <h3 class="venue-name">Sri Kalyana Mandapam</h3>
+      <p class="venue-addr">Jubilee Hills, Hyderabad,<br/>Telangana 500033, India</p>
+      <div class="venue-map">
+        <iframe title="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Jubilee+Hills+Hyderabad&output=embed"></iframe>
+      </div>
+      <a class="fill-btn" href="https://www.google.com/maps/dir/?api=1&destination=Jubilee+Hills+Hyderabad" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp" id="rsvp">
+    <p class="sec-kicker reveal">Will we see you?</p>
+    <h2 class="sec-title reveal">RSVP</h2>
+    <img class="divider reveal" src="assets/divider.svg" alt=""/>
+    <form class="rsvp-form reveal" id="rsvpForm">
+      <label class="fld"><span>Your name</span><input type="text" required/></label>
+      <div class="seg" id="seg">
+        <button type="button" class="seg-b active" data-v="yes">Joyfully accepts</button>
+        <button type="button" class="seg-b" data-v="no">Regretfully declines</button>
+      </div>
+      <label class="fld"><span>Number of guests</span><input type="number" min="1" value="1"/></label>
+      <button class="fill-btn" type="submit">Send RSVP</button>
+      <p class="rsvp-thanks" id="rsvpThanks">Thank you — we can't wait to celebrate with you.</p>
+    </form>
+  </section>
+
+  <!-- BLESSING -->
+  <section class="blessing" id="blessing">
+    <img class="divider reveal" src="assets/divider.svg" alt=""/>
+    <p class="bl-text reveal">"May your love be modern enough to survive the times,<br/>and old-fashioned enough to last forever."</p>
+    <p class="bl-sign reveal">With love &amp; blessings</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <img class="ft-crown" src="assets/temple-crown.svg" alt=""/>
+    <p class="ft-mono">A &middot; S</p>
+    <h2 class="ft-names">Aditya &amp; Sravani</h2>
+    <p class="ft-tag">#AdityaWedsSravani</p>
+    <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
+  <defs>
+    <radialGradient id="fl" cx="0.5" cy="0.8" r="0.7">
+      <stop offset="0" stop-color="#fff3c0"/>
+      <stop offset="0.45" stop-color="#ffc24a"/>
+      <stop offset="0.8" stop-color="#ff7b18"/>
+      <stop offset="1" stop-color="#ff7b18" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2d68a"/>
+      <stop offset="1" stop-color="#a8842f"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="98" rx="40" ry="8" fill="#a8842f" opacity="0.35"/>
+  <!-- flame -->
+  <path class="flame" d="M60 26 C 50 44 50 60 60 70 C 70 60 70 44 60 26 Z" fill="url(#fl)"/>
+  <ellipse cx="60" cy="60" rx="6" ry="12" fill="#fff7df"/>
+  <!-- lamp bowl -->
+  <path d="M18 70 C 30 96 90 96 102 70 C 84 82 36 82 18 70 Z" fill="url(#lamp)" stroke="#8a6a22" stroke-width="2"/>
+  <path d="M14 70 q46 16 92 0 l-6 8 q-40 12 -80 0 Z" fill="#f2d68a" stroke="#8a6a22" stroke-width="1.5"/>
+</svg>

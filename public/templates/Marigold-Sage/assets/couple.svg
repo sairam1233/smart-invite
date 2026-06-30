@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 430" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#fbeccb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- soft halo -->
+  <ellipse cx="180" cy="200" rx="150" ry="170" fill="url(#sky)"/>
+
+  <!-- ===================== GROOM (left) ===================== -->
+  <g>
+    <!-- legs -->
+    <rect x="116" y="300" width="20" height="70" rx="9" fill="#f2e6cf"/>
+    <rect x="146" y="300" width="20" height="70" rx="9" fill="#f2e6cf"/>
+    <!-- shoes -->
+    <path d="M110 372 q14 -10 30 0 v6 q-15 6 -30 0 z" fill="#3a2a1c"/>
+    <path d="M146 372 q14 -10 30 0 v6 q-15 6 -30 0 z" fill="#3a2a1c"/>
+    <!-- sherwani coat -->
+    <path d="M141 158
+             q-44 6 -50 70
+             q-4 40 -3 86
+             q30 12 106 0
+             q1 -46 -3 -86
+             q-6 -64 -50 -70 z" fill="#16857a"/>
+    <!-- coat shading -->
+    <path d="M141 158 q-44 6 -50 70 q-4 40 -3 86 q12 5 25 7 l0 -163 z" fill="#0f6f66"/>
+    <!-- center placket -->
+    <rect x="135" y="170" width="12" height="150" rx="6" fill="#f6a52a"/>
+    <circle cx="141" cy="196" r="3.4" fill="#fff2cf"/>
+    <circle cx="141" cy="220" r="3.4" fill="#fff2cf"/>
+    <circle cx="141" cy="244" r="3.4" fill="#fff2cf"/>
+    <circle cx="141" cy="268" r="3.4" fill="#fff2cf"/>
+    <!-- collar -->
+    <path d="M120 165 q21 16 42 0 l-7 16 q-14 8 -28 0 z" fill="#0f6f66"/>
+    <!-- left arm -->
+    <path d="M96 232 q-10 34 -2 64 q9 7 17 1 q-2 -34 6 -66 q-12 -8 -21 1 z" fill="#16857a"/>
+    <!-- right (inner) arm reaching to bride -->
+    <path d="M186 232 q14 22 30 40 q8 6 14 -2 q-12 -26 -28 -46 q-9 -4 -16 8 z" fill="#16857a"/>
+    <!-- hand -->
+    <circle cx="214" cy="276" r="10" fill="#e8b07e"/>
+
+    <!-- neck -->
+    <rect x="130" y="142" width="22" height="20" rx="8" fill="#e8b07e"/>
+    <!-- head -->
+    <circle cx="141" cy="112" r="36" fill="#f0bd8a"/>
+    <!-- ear -->
+    <circle cx="106" cy="114" r="6" fill="#e8b07e"/>
+    <!-- hair sides -->
+    <path d="M108 104 q4 -34 33 -36 q29 2 33 36 q-12 -10 -33 -10 q-21 0 -33 10 z" fill="#2a1c12"/>
+    <!-- turban (safa) -->
+    <path d="M104 96 q4 -40 37 -42 q33 2 37 42 q-20 -16 -37 -16 q-17 0 -37 16 z" fill="#f6a52a"/>
+    <path d="M104 96 q12 -10 37 -10 q25 0 37 10 q-6 -14 -16 -22 q-21 -8 -42 0 q-10 8 -16 22 z" fill="#ffc94d"/>
+    <path d="M141 54 q-6 -16 4 -26 q6 8 4 26 z" fill="#e25b4f"/>
+    <circle cx="146" cy="60" r="4.5" fill="#e25b4f"/>
+    <!-- eyes + smile + brows -->
+    <circle cx="129" cy="112" r="3.4" fill="#2a1c12"/>
+    <circle cx="153" cy="112" r="3.4" fill="#2a1c12"/>
+    <path d="M124 104 q5 -4 10 0" stroke="#2a1c12" stroke-width="2" stroke-linecap="round"/>
+    <path d="M148 104 q5 -4 10 0" stroke="#2a1c12" stroke-width="2" stroke-linecap="round"/>
+    <path d="M131 126 q10 8 20 0" stroke="#b5503b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M126 122 q15 4 30 0" stroke="#2a1c12" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- ===================== BRIDE (right) ===================== -->
+  <g>
+    <!-- lehenga skirt -->
+    <path d="M232 214 q-44 0 -60 96 q-6 30 -2 56 q62 16 128 0 q4 -26 -2 -56 q-16 -96 -60 -96 z" fill="#e2504a"/>
+    <path d="M232 214 q-44 0 -60 96 q-6 30 -2 56 q16 5 30 6 l0 -158 z" fill="#cf3f3e"/>
+    <!-- gold hem -->
+    <path d="M170 360 q62 18 128 0 l0 8 q-64 18 -128 0 z" fill="#f6a52a"/>
+    <!-- gold motifs on skirt -->
+    <circle cx="210" cy="300" r="3" fill="#ffd06a"/>
+    <circle cx="234" cy="320" r="3" fill="#ffd06a"/>
+    <circle cx="258" cy="300" r="3" fill="#ffd06a"/>
+    <circle cx="222" cy="338" r="3" fill="#ffd06a"/>
+    <circle cx="246" cy="338" r="3" fill="#ffd06a"/>
+    <!-- choli (blouse) -->
+    <path d="M210 168 q22 -12 44 0 q6 26 0 52 q-22 10 -44 0 q-6 -26 0 -52 z" fill="#b5363b"/>
+    <!-- dupatta over right shoulder/head -->
+    <path d="M262 96 q34 8 40 70 q4 60 -6 108 q-12 -2 -16 -10 q8 -54 2 -104 q-6 -44 -28 -50 z" fill="#ffce5e" opacity="0.92"/>
+    <path d="M262 96 q34 8 40 70 q1 14 0 28 q-10 -50 -40 -82 z" fill="#f6b733" opacity="0.95"/>
+    <!-- left (inner) arm reaching to groom -->
+    <path d="M212 226 q-18 16 -36 30 q-8 6 -2 14 q22 -12 44 -28 q4 -10 -6 -16 z" fill="#e8b07e"/>
+    <circle cx="176" cy="270" r="10" fill="#e8b07e"/>
+    <!-- right arm -->
+    <path d="M256 224 q16 20 16 56 q-6 8 -14 3 q-6 -32 -16 -50 q4 -12 14 -9 z" fill="#e8b07e"/>
+
+    <!-- neck + necklace -->
+    <rect x="221" y="150" width="22" height="20" rx="8" fill="#e8b07e"/>
+    <path d="M222 168 q10 12 20 0" stroke="#f6a52a" stroke-width="3" fill="none"/>
+    <!-- head -->
+    <circle cx="232" cy="120" r="34" fill="#f0bd8a"/>
+    <!-- hair -->
+    <path d="M199 116 q2 -34 33 -36 q31 2 33 36 q-6 -16 -16 -22 l-4 16 q-13 -6 -26 0 l-4 -16 q-10 6 -16 22 z" fill="#2a1c12"/>
+    <!-- side bun -->
+    <circle cx="200" cy="120" r="12" fill="#241710"/>
+    <!-- maang tikka -->
+    <circle cx="232" cy="86" r="4" fill="#f6a52a"/>
+    <line x1="232" y1="90" x2="232" y2="100" stroke="#f6a52a" stroke-width="2"/>
+    <!-- eyes + bindi + smile -->
+    <circle cx="221" cy="120" r="3.2" fill="#2a1c12"/>
+    <circle cx="243" cy="120" r="3.2" fill="#2a1c12"/>
+    <path d="M216 113 q5 -4 10 0" stroke="#2a1c12" stroke-width="2" stroke-linecap="round"/>
+    <path d="M238 113 q5 -4 10 0" stroke="#2a1c12" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="232" cy="104" r="3" fill="#e2504a"/>
+    <path d="M224 132 q8 7 16 0" stroke="#b5503b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <!-- cheek blush -->
+    <circle cx="216" cy="126" r="4" fill="#f3a0a0" opacity="0.6"/>
+    <circle cx="248" cy="126" r="4" fill="#f3a0a0" opacity="0.6"/>
+    <!-- earring -->
+    <circle cx="201" cy="134" r="3.4" fill="#f6a52a"/>
+  </g>
+
+  <!-- joined hands accent -->
+  <circle cx="195" cy="273" r="6" fill="#e8b07e"/>
+</svg>

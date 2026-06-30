@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinkle Twinkle — Aarav turns ONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<!-- ============ OPENING ============ -->
+<div class="intro" id="intro">
+  <div class="stars" id="introStars"></div>
+  <img class="intro-bunting" src="assets/bunting.svg" alt="">
+  <!-- floating balloons -->
+  <img class="ib ib1" src="assets/balloon-blush.svg" alt="">
+  <img class="ib ib2" src="assets/balloon-mint.svg" alt="">
+  <img class="ib ib3" src="assets/balloon-sky.svg" alt="">
+  <img class="ib ib4" src="assets/balloon-gold.svg" alt="">
+  <div class="intro-inner">
+    <span class="intro-kick">You're invited to celebrate</span>
+    <img class="intro-one" src="assets/one.svg" alt="One">
+    <h1 class="intro-name">Aarav</h1>
+    <span class="intro-turns">is turning <b>ONE!</b></span>
+    <button class="open-btn" id="openBtn"><span class="ob-star">★</span> Open Invitation</button>
+  </div>
+</div>
+
+<button class="music-btn" id="musicBtn" aria-label="Toggle music">
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<main id="main">
+  <div class="sky-stars" id="skyStars" aria-hidden="true"></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <img class="bunting-top" src="assets/bunting.svg" alt="">
+    <img class="cloud c1" src="assets/cloud-white.svg" alt="" data-par="0.22">
+    <img class="cloud c2" src="assets/cloud.svg" alt="" data-par="0.34">
+    <img class="hballoon hb1" src="assets/balloon-blush.svg" alt="" data-par="0.18">
+    <img class="hballoon hb2" src="assets/balloon-mint.svg" alt="" data-par="0.28">
+    <div class="hero-in">
+      <div class="hero-art reveal">
+        <img class="hero-img" src="assets/hero.jpg" alt="Our little star">
+        <span class="ha-star s-a">★</span><span class="ha-star s-b">★</span>
+      </div>
+      <div class="hero-copy">
+        <span class="kick reveal">★ Twinkle Twinkle Little Star ★</span>
+        <h1 class="reveal d1">Our little<br><em>star</em> turns one!</h1>
+        <p class="reveal d2">Please join us for a magical afternoon of cake, balloons
+          and joy as we celebrate <b>Aarav's</b> very first birthday.</p>
+        <div class="hero-when reveal d3">
+          <span>★ Sunday, 12<sup>th</sup> July 2026 ★</span>
+          <span>11:00 AM · The Garden Pavilion</span>
+        </div>
+        <a class="btn reveal d3" href="#rsvp">RSVP now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE BIRTHDAY STAR ============ -->
+  <section class="section star-sec" id="star">
+    <div class="head reveal">
+      <span class="kick">Meet the birthday star</span>
+      <h2>Hello, I'm Aarav!</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="star-grid">
+      <div class="star-photo reveal">
+        <img src="assets/g3.jpg" alt="Aarav">
+        <img class="sp-moon" src="assets/moon.svg" alt="">
+      </div>
+      <div class="star-facts reveal d1">
+        <p class="sf-lead">One whole year of giggles, cuddles and tiny adventures!</p>
+        <ul class="facts">
+          <li><b>My age</b><span>1 year young</span></li>
+          <li><b>My first word</b><span>"Dada"</span></li>
+          <li><b>I love</b><span>Bath time &amp; banana</span></li>
+          <li><b>Favourite toy</b><span>My teddy bear 🧸</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTY DETAILS ============ -->
+  <section class="section details" id="details">
+    <div class="head reveal">
+      <span class="kick">Save the date</span>
+      <h2>Party Details</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="detail-cards">
+      <div class="dcard reveal"><span class="di">📅</span><b>When</b><span>Sunday, 12 July 2026</span><span>11:00 AM onwards</span></div>
+      <div class="dcard reveal d1"><span class="di">📍</span><b>Where</b><span>The Garden Pavilion</span><span>42 Lakeview Road, Pune</span></div>
+      <div class="dcard reveal d2"><span class="di">🎂</span><b>Theme</b><span>Twinkle Twinkle</span><span>Little Star</span></div>
+    </div>
+    <div class="countdown reveal" id="countdown">
+      <div class="cd"><b id="cd-d">00</b><span>Days</span></div>
+      <div class="cd"><b id="cd-h">00</b><span>Hrs</span></div>
+      <div class="cd"><b id="cd-m">00</b><span>Min</span></div>
+      <div class="cd"><b id="cd-s">00</b><span>Sec</span></div>
+    </div>
+    <a class="btn reveal" href="https://maps.google.com/?q=The+Garden+Pavilion+Pune" target="_blank" rel="noopener">View Map &amp; Directions</a>
+  </section>
+
+  <!-- ============ ITINERARY ============ -->
+  <section class="section plan" id="plan">
+    <div class="head reveal">
+      <span class="kick">How the day twinkles</span>
+      <h2>Party Plan</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal"><span class="tl-dot">★</span><div class="tl-card"><span class="tl-time">11:00 AM</span><h3>Welcome &amp; Snacks</h3><p>Balloons, bubbles and warm hellos.</p></div></div>
+      <div class="tl-item reveal d1"><span class="tl-dot">★</span><div class="tl-card"><span class="tl-time">12:00 PM</span><h3>Cake Smash 🎂</h3><p>The big moment — one candle, lots of mess!</p></div></div>
+      <div class="tl-item reveal"><span class="tl-dot">★</span><div class="tl-card"><span class="tl-time">12:45 PM</span><h3>Games &amp; Photos</h3><p>Star-themed fun for kids of all ages.</p></div></div>
+      <div class="tl-item reveal d1"><span class="tl-dot">★</span><div class="tl-card"><span class="tl-time">1:30 PM</span><h3>Lunch &amp; Cuddles</h3><p>A cosy meal to end a magical day.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery" id="gallery">
+    <div class="head reveal">
+      <span class="kick">A whole year of wonder</span>
+      <h2>Our First Year</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="grid">
+      <figure class="reveal"><img src="assets/hero.jpg" alt=""></figure>
+      <figure class="reveal d1"><img src="assets/g1.jpg" alt=""></figure>
+      <figure class="reveal d2"><img src="assets/g2.jpg" alt=""></figure>
+      <figure class="reveal"><img src="assets/g4.jpg" alt=""></figure>
+      <figure class="reveal d1"><img src="assets/g5.jpg" alt=""></figure>
+      <figure class="reveal d2"><img src="assets/g6.jpg" alt=""></figure>
+    </div>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section class="section rsvp" id="rsvp">
+    <div class="head reveal">
+      <span class="kick">Will you join the fun?</span>
+      <h2>RSVP</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <form class="rsvp-form reveal" id="rsvpForm">
+      <label>Your name<input type="text" name="name" required placeholder="Full name"></label>
+      <label>Little guests
+        <select name="kids"><option>0</option><option>1</option><option>2</option><option>3+</option></select>
+      </label>
+      <label class="full">Will you come?
+        <select name="attend"><option>Yes, we'll be there! 🎉</option><option>Sorry, can't make it</option></select>
+      </label>
+      <label class="full">A wish for Aarav
+        <textarea name="note" rows="3" placeholder="Your birthday wishes…"></textarea></label>
+      <button type="submit" class="btn">Send RSVP</button>
+      <p class="rsvp-done" id="rsvpDone">Yay! Thank you — see you at the party! 🎈</p>
+    </form>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <img class="foot-bunting" src="assets/bunting.svg" alt="">
+    <img class="foot-one" src="assets/one.svg" alt="">
+    <p class="foot-name">Aarav turns ONE</p>
+    <p class="foot-sub">Sunday, 12<sup>th</sup> July 2026 · Pune</p>
+    <p class="foot-love">With love, the Sharma family ★</p>
+  </footer>
+</main>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<audio id="bgm" loop preload="auto"><source src="assets/music.mp3" type="audio/mpeg"></audio>
+<script src="script.js"></script>
+</body>
+</html>

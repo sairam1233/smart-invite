@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niraja — Aadhav & Anika · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<!-- ============ OPENING DOORS ============ -->
+<div class="doors" id="doors">
+  <div class="door-stage">
+    <div class="door left" id="doorL">
+      <div class="door-panel">
+        <span class="dp-inlay"></span>
+        <span class="dp-knob"></span>
+      </div>
+    </div>
+    <div class="door right" id="doorR">
+      <div class="door-panel">
+        <span class="dp-inlay"></span>
+        <span class="dp-knob"></span>
+      </div>
+    </div>
+    <!-- hint that fades -->
+    <span class="door-hint" id="doorHint">tap to open</span>
+    <!-- medallion at bottom-center -->
+    <button class="medallion" id="medallion" aria-label="Open invitation">
+      <img class="med-ring" src="assets/medallion.svg" alt="">
+      <img class="med-lotus" src="assets/lotus.svg" alt="">
+      <span class="med-initials">A&nbsp;&amp;&nbsp;A</span>
+    </button>
+  </div>
+</div>
+
+<button class="music-btn" id="musicBtn" aria-label="Toggle music">
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<main id="main">
+
+  <!-- ============ INVITATION ============ -->
+  <section class="section invite" id="home">
+    <div class="card framed reveal">
+      <img class="c-corner tl" src="assets/corner.svg" alt="">
+      <img class="c-corner tr" src="assets/corner.svg" alt="">
+      <img class="c-corner bl" src="assets/corner.svg" alt="">
+      <img class="c-corner br" src="assets/corner.svg" alt="">
+      <img class="crest" src="assets/crest.svg" alt="">
+      <p class="mantra">|| Shubha Vivah ||</p>
+      <p class="lead">Together with their families,<br>we joyfully invite you to the wedding of</p>
+      <h1 class="names">Aadhav <span>&amp;</span> Anika</h1>
+      <img class="divider" src="assets/divider.svg" alt="">
+      <p class="invite-date">Saturday · 12<sup>th</sup> December 2026</p>
+      <p class="invite-place">The Grand Mandapam · Udaipur</p>
+    </div>
+  </section>
+
+  <!-- ============ THE COUPLE ============ -->
+  <section class="section couple" id="couple">
+    <div class="head reveal">
+      <img class="crest sm" src="assets/crest.svg" alt="">
+      <h2>The Couple</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="couple-grid">
+      <article class="person card reveal">
+        <img class="c-corner tl" src="assets/corner.svg" alt=""><img class="c-corner br" src="assets/corner.svg" alt="">
+        <span class="p-mono">A</span>
+        <h3>Aadhav Menon</h3>
+        <p class="rel">Son of Mr. Ramesh &amp; Mrs. Latha Menon</p>
+        <p class="bio">A civil engineer who loves cricket, old film songs and
+          his grandmother's filter coffee.</p>
+      </article>
+      <span class="amp-big reveal">&amp;</span>
+      <article class="person card reveal d1">
+        <img class="c-corner tl" src="assets/corner.svg" alt=""><img class="c-corner br" src="assets/corner.svg" alt="">
+        <span class="p-mono">A</span>
+        <h3>Anika Reddy</h3>
+        <p class="rel">Daughter of Mr. Suresh &amp; Mrs. Geetha Reddy</p>
+        <p class="bio">An architect and Bharatanatyam dancer with a fondness for
+          poetry and long temple walks.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="section count-sec reveal" id="countdown">
+    <span class="cs-kick">Counting down to forever</span>
+    <div class="countdown">
+      <div class="cd"><b id="cd-d">00</b><span>Days</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd"><b id="cd-h">00</b><span>Hours</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd"><b id="cd-m">00</b><span>Minutes</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd"><b id="cd-s">00</b><span>Seconds</span></div>
+    </div>
+  </section>
+
+  <!-- ============ EVENTS (incl. engagement) ============ -->
+  <section class="section events" id="events">
+    <div class="head reveal">
+      <img class="crest sm" src="assets/crest.svg" alt="">
+      <h2>Wedding Events</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="event-grid">
+      <article class="event reveal"><span class="ev-no">i</span><h3>Engagement</h3><span class="ev-date">9 Dec 2026 · 11:00 AM</span><p>Nischayam &amp; ring ceremony at the family home.</p></article>
+      <article class="event reveal d1"><span class="ev-no">ii</span><h3>Mehendi</h3><span class="ev-date">10 Dec · 4:00 PM</span><p>Courtyard Lawn — henna, music &amp; marigolds.</p></article>
+      <article class="event reveal d2"><span class="ev-no">iii</span><h3>Haldi</h3><span class="ev-date">11 Dec · 10:00 AM</span><p>Garden Pavilion — turmeric blessings &amp; laughter.</p></article>
+      <article class="event reveal"><span class="ev-no">iv</span><h3>Sangeet</h3><span class="ev-date">11 Dec · 7:00 PM</span><p>Grand Ballroom — an evening of song &amp; dance.</p></article>
+      <article class="event feature reveal d1"><span class="ev-tag">The Wedding</span><h3>Muhurtham</h3><span class="ev-date">12 Dec · 6:00 PM</span><p>The Grand Mandapam — sacred vows around the holy fire.</p></article>
+      <article class="event reveal d2"><span class="ev-no">v</span><h3>Reception</h3><span class="ev-date">13 Dec · 7:30 PM</span><p>Palace Terrace — dinner, blessings &amp; celebration.</p></article>
+    </div>
+  </section>
+
+  <!-- ============ VENUE ============ -->
+  <section class="section venue" id="venue">
+    <div class="head reveal">
+      <img class="crest sm" src="assets/crest.svg" alt="">
+      <h2>The Venue</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="venue-wrap reveal">
+      <div class="venue-info">
+        <h3>The Grand Mandapam</h3>
+        <p>Lake Palace Road, Udaipur,<br>Rajasthan 313001</p>
+        <p class="v-time">Muhurtham · 12<sup>th</sup> Dec 2026 · 6:00 PM</p>
+        <a class="btn-ghost" href="https://maps.google.com/?q=Udaipur+Lake+Palace" target="_blank" rel="noopener">View Map &amp; Directions</a>
+      </div>
+      <iframe class="venue-map" title="map" loading="lazy"
+        src="https://www.google.com/maps?q=Udaipur%20Lake%20Palace&output=embed"></iframe>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery" id="gallery">
+    <div class="head reveal">
+      <img class="crest sm" src="assets/crest.svg" alt="">
+      <h2>Our Moments</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="grid">
+      <figure class="reveal"></figure>
+      <figure class="reveal d1"></figure>
+      <figure class="reveal d2"></figure>
+      <figure class="reveal"></figure>
+      <figure class="reveal d1"></figure>
+      <figure class="reveal d2"></figure>
+    </div>
+    <p class="gal-note">Add your favourite photographs here.</p>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section class="section rsvp" id="rsvp">
+    <div class="head reveal">
+      <img class="crest sm" src="assets/crest.svg" alt="">
+      <h2>RSVP</h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <form class="rsvp-form reveal" id="rsvpForm">
+      <label>Your name<input type="text" name="name" required placeholder="Full name"></label>
+      <label>Guests
+        <select name="guests"><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+      </label>
+      <label class="full">Will you attend?
+        <select name="attend"><option>Joyfully accepts</option><option>Regretfully declines</option></select>
+      </label>
+      <label class="full">A message for the couple
+        <textarea name="note" rows="3" placeholder="Your blessings &amp; wishes…"></textarea></label>
+      <button type="submit" class="btn-ghost">Send RSVP</button>
+      <p class="rsvp-done" id="rsvpDone">Thank you — we can't wait to celebrate with you!</p>
+    </form>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <img class="crest" src="assets/crest.svg" alt="">
+    <p class="foot-bless">With the blessings of our elders</p>
+    <p class="foot-names">Aadhav <span>&amp;</span> Anika</p>
+    <p class="foot-comp">With best compliments from<br>the Menon &amp; Reddy families</p>
+  </footer>
+</main>
+
+<audio id="bgm" loop preload="auto"><source src="assets/music.mp3" type="audio/mpeg"></audio>
+<script src="script.js"></script>
+</body>
+</html>

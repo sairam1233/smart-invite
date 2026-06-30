@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrindavan — Arjun & Meera · A Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Cinzel:wght@400;500;600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<!-- ============ 3D OPENING ============ -->
+<div class="intro" id="intro">
+  <div class="leaves" id="leaves"></div>
+  <div class="intro-scene" id="introScene">
+    <div class="wreath-wrap">
+      <img class="wreath" src="assets/wreath.svg" alt="">
+      <div class="wreath-in">
+        <span class="ik">The wedding of</span>
+        <span class="imono">A <em>&amp;</em> M</span>
+        <span class="inames">Arjun &amp; Meera</span>
+      </div>
+    </div>
+    <span class="enter-hint" id="enterHint">tap to enter</span>
+  </div>
+</div>
+
+<button class="music-btn" id="musicBtn" aria-label="Toggle music">
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<main id="main">
+
+  <!-- ============ HERO (3D parallax) ============ -->
+  <section class="hero" id="home">
+    <div class="hero-3d" id="hero3d">
+      <img class="layer sprig-bl" data-depth="26" src="assets/sprig-l.svg" alt="">
+      <img class="layer sprig-tr" data-depth="40" src="assets/sprig-r.svg" alt="">
+      <div class="layer hero-arch" data-depth="14"><img src="assets/arch.svg" alt=""></div>
+      <div class="layer hero-card" data-depth="-30">
+        <img src="assets/couple.jpg" alt="Arjun &amp; Meera">
+      </div>
+      <div class="layer hero-text" data-depth="-60">
+        <span class="kick">Together with our families</span>
+        <h1 class="script">Arjun <span>&amp;</span> Meera</h1>
+        <p class="hero-date">12 · 12 · 2026 — Udaipur</p>
+      </div>
+    </div>
+    <span class="scroll-cue">scroll ↓</span>
+  </section>
+
+  <!-- ============ INVITATION ============ -->
+  <section class="section invite reveal3d" id="invite">
+    <img class="divider" src="assets/divider.svg" alt="">
+    <p class="invite-note">With joyful hearts, we invite you to celebrate the union of
+      two souls — a day of love, laughter and a lifetime of togetherness.</p>
+    <img class="divider flip" src="assets/divider.svg" alt="">
+  </section>
+
+  <!-- ============ OUR STORY (horizontal 3D) ============ -->
+  <section class="section story" id="story">
+    <div class="head reveal3d"><span class="kick">How it began</span><h2>Our Story</h2></div>
+    <div class="story-track" id="storyTrack">
+      <article class="story-card tilt"><span class="sc-yr">2019</span><h3>We Met</h3><p>A chance meeting at a friend's Diwali party — one long conversation that never quite ended.</p></article>
+      <article class="story-card tilt"><span class="sc-yr">2021</span><h3>First Trip</h3><p>A monsoon road-trip to the hills where we knew this was forever.</p></article>
+      <article class="story-card tilt"><span class="sc-yr">2024</span><h3>The Proposal</h3><p>Under a sky full of stars, a question and a tearful, joyful "yes".</p></article>
+      <article class="story-card tilt"><span class="sc-yr">2026</span><h3>Forever</h3><p>And now, surrounded by all of you, we begin our greatest chapter.</p></article>
+    </div>
+  </section>
+
+  <!-- ============ THE COUPLE (diagonal 3D) ============ -->
+  <section class="section couple" id="couple">
+    <div class="head reveal3d"><span class="kick">Meet</span><h2>The Couple</h2></div>
+    <div class="couple-diag">
+      <article class="cp cp-a reveal3d">
+        <div class="cp-photo tilt"><img src="assets/groom.jpg" alt="Arjun"></div>
+        <div class="cp-info"><h3>Arjun Nair</h3><p class="rel">Son of Mr. &amp; Mrs. Nair</p>
+          <p>An architect who loves old film songs, trekking and his grandmother's filter coffee.</p></div>
+      </article>
+      <article class="cp cp-b reveal3d">
+        <div class="cp-info right"><h3>Meera Iyer</h3><p class="rel">Daughter of Mr. &amp; Mrs. Iyer</p>
+          <p>A dancer and doctor who finds poetry in the smallest of moments.</p></div>
+        <div class="cp-photo tilt"><img src="assets/bride.jpg" alt="Meera"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ COUNTDOWN (3D flip) ============ -->
+  <section class="section count-sec" id="countdown">
+    <div class="head reveal3d"><span class="kick light">Counting down to</span><h2 class="light">The Big Day</h2></div>
+    <div class="flipdown reveal3d" id="flipdown">
+      <div class="fu"><div class="flip" id="f-d"><span>00</span></div><label>Days</label></div>
+      <div class="fu"><div class="flip" id="f-h"><span>00</span></div><label>Hours</label></div>
+      <div class="fu"><div class="flip" id="f-m"><span>00</span></div><label>Minutes</label></div>
+      <div class="fu"><div class="flip" id="f-s"><span>00</span></div><label>Seconds</label></div>
+    </div>
+  </section>
+
+  <!-- ============ EVENTS (3D deck) ============ -->
+  <section class="section events" id="events">
+    <div class="head reveal3d"><span class="kick">Join us for</span><h2>The Celebrations</h2></div>
+    <div class="deck">
+      <article class="ev-card reveal3d tilt"><span class="ev-ic">✦</span><h3>Mehendi</h3><span class="ev-d">10 Dec · 4 PM</span><p>Courtyard Lawn</p></article>
+      <article class="ev-card reveal3d tilt"><span class="ev-ic">✦</span><h3>Sangeet</h3><span class="ev-d">11 Dec · 7 PM</span><p>Grand Ballroom</p></article>
+      <article class="ev-card feature reveal3d tilt"><span class="ev-ic">✦</span><h3>Wedding</h3><span class="ev-d">12 Dec · 6 PM</span><p>The Grand Mandapam</p></article>
+      <article class="ev-card reveal3d tilt"><span class="ev-ic">✦</span><h3>Reception</h3><span class="ev-d">13 Dec · 7:30 PM</span><p>Palace Terrace</p></article>
+    </div>
+  </section>
+
+  <!-- ============ SAVE THE DATE (3D flip card) ============ -->
+  <section class="section std" id="std">
+    <div class="std-card reveal3d" id="stdCard">
+      <div class="std-face std-front">
+        <img class="std-corner tl" src="assets/corner.svg" alt="">
+        <img class="std-corner br" src="assets/corner.svg" alt="">
+        <span class="kick">Save the Date</span>
+        <span class="std-date">12<sup>th</sup> Dec</span>
+        <span class="std-yr">2026</span>
+        <span class="std-tap">tap the card</span>
+      </div>
+      <div class="std-face std-back">
+        <h3>We can't wait<br>to celebrate with you</h3>
+        <p>The Grand Mandapam<br>Udaipur, Rajasthan</p>
+        <p class="std-time">Saturday · 6:00 PM onwards</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY (3D coverflow) ============ -->
+  <section class="section gallery" id="gallery">
+    <div class="head reveal3d"><span class="kick">A few</span><h2>Moments</h2></div>
+    <div class="coverflow" id="coverflow">
+      <div class="cf-stage" id="cfStage">
+        <figure><img src="assets/couple.jpg" alt=""></figure>
+        <figure><img src="assets/g1.jpg" alt=""></figure>
+        <figure><img src="assets/g4.jpg" alt=""></figure>
+        <figure><img src="assets/g2.jpg" alt=""></figure>
+        <figure><img src="assets/g3.jpg" alt=""></figure>
+      </div>
+      <div class="cf-nav"><button id="cfPrev" aria-label="Previous">‹</button><button id="cfNext" aria-label="Next">›</button></div>
+    </div>
+  </section>
+
+  <!-- ============ GUEST WISHES ============ -->
+  <section class="section wishes" id="wishes">
+    <div class="head reveal3d"><span class="kick">Leave a</span><h2>Blessing</h2></div>
+    <form class="wish-form reveal3d" id="wishForm">
+      <input type="text" id="wishName" placeholder="Your name" required>
+      <input type="text" id="wishMsg" placeholder="Write a warm wish for the couple…" required>
+      <button type="submit">Post ✦</button>
+    </form>
+    <div class="wish-wall" id="wishWall"></div>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section class="section rsvp" id="rsvp">
+    <div class="head reveal3d"><span class="kick">Will you join us?</span><h2>RSVP</h2></div>
+    <form class="rsvp-form reveal3d" id="rsvpForm">
+      <label>Your name<input type="text" name="name" required placeholder="Full name"></label>
+      <label>Guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+      <label class="full">Attendance<select name="attend"><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
+      <button type="submit">Send RSVP</button>
+      <p class="rsvp-done" id="rsvpDone">Thank you — we can't wait to celebrate with you!</p>
+    </form>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <img class="foot-wreath" src="assets/wreath.svg" alt="">
+    <p class="foot-names script">Arjun &amp; Meera</p>
+    <p class="foot-sub">12 December 2026 · Udaipur</p>
+    <p class="foot-love">With love &amp; the blessings of our families</p>
+  </footer>
+</main>
+
+<audio id="bgm" loop preload="auto"><source src="assets/music.mp3" type="audio/mpeg"></audio>
+<script src="script.js"></script>
+</body>
+</html>

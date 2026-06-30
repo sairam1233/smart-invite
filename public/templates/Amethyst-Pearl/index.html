@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Aditya &amp; Sravani — A Royal Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Mulish:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ====== shared inline SVG defs (arch clip paths) ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="archClip" clipPathUnits="userSpaceOnUse">
+      <!-- replaced from arch-path.txt at runtime; fallback embedded -->
+    </clipPath>
+    <!-- Botanical Vectors -->
+    <g id="botanical-branch">
+      <!-- Organic Eucalyptus / Tropical Leaves -->
+      <path class="leaf-anim" d="M0,200 Q20,150 0,100 Q-20,50 0,0" fill="none" stroke="#254d3a" stroke-width="3"/>
+      <path class="leaf-anim" d="M0,180 C-40,170 -60,130 -15,110 C-10,135 15,160 0,180 Z" fill="#1b402e"/>
+      <path class="leaf-anim" d="M10,150 C50,130 65,90 20,70 C10,95 -15,120 10,150 Z" fill="#2c5e47"/>
+      <path class="leaf-anim" d="M-5,110 C-45,90 -55,50 -10,30 C-5,55 20,85 -5,110 Z" fill="#254d3a"/>
+      <path class="leaf-anim" d="M15,80 C55,60 65,20 10,0 C5,25 -20,55 15,80 Z" fill="#1b402e"/>
+      <path class="leaf-anim" d="M0,40 C-35,20 -35,-20 5,-30 C10,-5 25,25 0,40 Z" fill="#2c5e47"/>
+    </g>
+    <g id="botanical-flower">
+      <!-- Realistic Organic Peony/Rose -->
+      <!-- Back large petals -->
+      <path class="petal" d="M0,0 C-35,-25 -70,-95 -25,-120 C25,-140 50,-80 25,-35 Z" fill="var(--plum)"/>
+      <path class="petal" d="M0,0 C-25,35 -95,70 -120,25 C-140,-25 -80,-50 -35,-25 Z" fill="var(--plum)"/>
+      <path class="petal" d="M0,0 C35,25 70,95 25,120 C-25,140 -50,80 -25,35 Z" fill="var(--plum)"/>
+      <path class="petal" d="M0,0 C25,-35 95,-70 120,-25 C140,25 80,50 35,25 Z" fill="var(--plum)"/>
+      
+      <!-- Mid medium petals -->
+      <path class="petal" d="M0,0 C-25,-10 -60,-70 -15,-95 C25,-120 40,-60 15,-25 Z" fill="var(--magenta)"/>
+      <path class="petal" d="M0,0 C-10,25 -70,60 -95,15 C-120,-25 -60,-40 -25,-15 Z" fill="var(--magenta)"/>
+      <path class="petal" d="M0,0 C25,10 60,70 15,95 C-25,120 -40,60 -15,25 Z" fill="var(--purple)"/>
+      <path class="petal" d="M0,0 C10,-25 70,-60 95,-15 C120,25 60,40 25,15 Z" fill="var(--purple)"/>
+      
+      <!-- Inner folded petals -->
+      <path class="petal" d="M0,0 C-15,-5 -45,-50 -5,-65 C25,-75 25,-40 5,-15 Z" fill="url(#coverGrad)"/>
+      <path class="petal" d="M0,0 C-5,15 -50,45 -65,5 C-75,-25 -40,-25 -15,-5 Z" fill="var(--magenta-l)"/>
+      <path class="petal" d="M0,0 C15,5 45,50 5,65 C-25,75 -25,40 -5,15 Z" fill="url(#coverGrad)"/>
+      <path class="petal" d="M0,0 C5,-15 50,-45 65,-5 C75,25 40,25 15,5 Z" fill="var(--magenta-l)"/>
+      
+      <!-- Realistic organic stamen cluster -->
+      <circle cx="-5" cy="-8" r="4" fill="var(--gold-l)" class="stamen"/>
+      <circle cx="6" cy="-4" r="3.5" fill="var(--gold-d)" class="stamen"/>
+      <circle cx="-2" cy="7" r="4" fill="var(--gold-l)" class="stamen"/>
+      <circle cx="8" cy="5" r="3" fill="var(--gold-d)" class="stamen"/>
+      <circle cx="0" cy="-1" r="5" fill="#fff" class="stamen" opacity="0.8"/>
+    </g>
+    <g id="botanical-flower-white">
+      <!-- White/Cream version for Hero -->
+      <path class="petal" d="M0,0 C-35,-25 -70,-95 -25,-120 C25,-140 50,-80 25,-35 Z" fill="rgba(255,255,255,0.75)"/>
+      <path class="petal" d="M0,0 C-25,35 -95,70 -120,25 C-140,-25 -80,-50 -35,-25 Z" fill="rgba(255,255,255,0.75)"/>
+      <path class="petal" d="M0,0 C35,25 70,95 25,120 C-25,140 -50,80 -25,35 Z" fill="rgba(255,255,255,0.75)"/>
+      <path class="petal" d="M0,0 C25,-35 95,-70 120,-25 C140,25 80,50 35,25 Z" fill="rgba(255,255,255,0.75)"/>
+      
+      <path class="petal" d="M0,0 C-25,-10 -60,-70 -15,-95 C25,-120 40,-60 15,-25 Z" fill="rgba(255,255,255,0.85)"/>
+      <path class="petal" d="M0,0 C-10,25 -70,60 -95,15 C-120,-25 -60,-40 -25,-15 Z" fill="rgba(255,255,255,0.85)"/>
+      <path class="petal" d="M0,0 C25,10 60,70 15,95 C-25,120 -40,60 -15,25 Z" fill="rgba(255,255,255,0.95)"/>
+      <path class="petal" d="M0,0 C10,-25 70,-60 95,-15 C120,25 60,40 25,15 Z" fill="rgba(255,255,255,0.95)"/>
+      
+      <path class="petal" d="M0,0 C-15,-5 -45,-50 -5,-65 C25,-75 25,-40 5,-15 Z" fill="#fff"/>
+      <path class="petal" d="M0,0 C-5,15 -50,45 -65,5 C-75,-25 -40,-25 -15,-5 Z" fill="#fff"/>
+      <path class="petal" d="M0,0 C15,5 45,50 5,65 C-25,75 -25,40 -5,15 Z" fill="#fff"/>
+      <path class="petal" d="M0,0 C5,-15 50,-45 65,-5 C75,25 40,25 15,5 Z" fill="#fff"/>
+      
+      <circle cx="-5" cy="-8" r="4" fill="var(--gold-l)"/>
+      <circle cx="6" cy="-4" r="3.5" fill="var(--gold-d)"/>
+      <circle cx="-2" cy="7" r="4" fill="var(--gold-l)"/>
+      <circle cx="8" cy="5" r="3" fill="var(--gold-d)"/>
+      <circle cx="0" cy="-1" r="5" fill="#fcf9e8" opacity="0.9"/>
+    </g>
+    <g id="royal-flourish">
+      <path class="crest-line" d="M -110,25 C -60,25 -40,5 0,5 C 40,5 60,25 110,25" fill="none" stroke="var(--gold-l)" stroke-width="1"/>
+      <path class="crest-line" d="M -90,20 C -50,20 -30,0 0,0 C 30,0 50,20 90,20" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+      <path class="crest-leaf" d="M 0,-6 L 4,0 L 0,6 L -4,0 Z" fill="var(--gold-d)"/>
+      <circle cx="0" cy="0" r="1.5" fill="#fff"/>
+      <path class="crest-leaf" d="M -110,25 Q -115,25 -118,20 Q -110,20 -110,25" fill="var(--gold)"/>
+      <path class="crest-leaf" d="M 110,25 Q 115,25 118,20 Q 110,20 110,25" fill="var(--gold)"/>
+    </g>
+    <g id="royal-laurel">
+      <path class="crest-line" d="M 0,10 Q 15,-10 35,-35" fill="none" stroke="var(--gold-l)" stroke-width="1.2"/>
+      <path class="crest-leaf" d="M 8,0 Q 18,-2 22,-10 Q 12,-10 8,0" fill="var(--gold)"/>
+      <path class="crest-leaf" d="M 20,-15 Q 30,-17 35,-25 Q 25,-25 20,-15" fill="var(--gold)"/>
+      <path class="crest-leaf" d="M 30,-30 Q 38,-30 42,-38 Q 32,-38 30,-30" fill="var(--gold)"/>
+      <circle cx="38" cy="-40" r="2.5" fill="var(--gold-d)"/>
+      <circle cx="44" cy="-35" r="1.5" fill="var(--gold-l)"/>
+    </g>
+      <path class="vine-stem" d="M 0,0 Q 40,20 60,60 T 120,100" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+      <path class="leaf-anim l1" d="M 20,10 C 30,-10 50,-10 40,15 C 35,5 25,5 20,10" fill="var(--gold-l)"/>
+      <path class="leaf-anim l2" d="M 50,40 C 70,30 80,40 65,55 C 65,45 55,40 50,40" fill="var(--gold-l)"/>
+      <path class="leaf-anim l3" d="M 80,70 C 100,60 110,70 95,85 C 95,75 85,70 80,70" fill="var(--gold-l)"/>
+      <circle class="berry" cx="120" cy="100" r="4" fill="var(--magenta-l)"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ====================== OPENING COVER ====================== -->
+<div id="cover" class="cover">
+  <div class="cover-bg" data-par="0.12"></div>
+  <!-- Watermark removed for cleaner background -->
+  <div class="cover-inner">
+    
+    <!-- Floral Decor Corners -->
+    <div class="floral-decor top-left">
+      <svg viewBox="0 -10 140 140"><use href="#botanical-vine"/></svg>
+    </div>
+    <div class="floral-decor top-right">
+      <svg viewBox="0 -10 140 140"><use href="#botanical-vine"/></svg>
+    </div>
+    <div class="floral-decor bot-left">
+      <svg viewBox="-40 -40 220 220" class="trop-branch"><use href="#botanical-branch"/></svg>
+      <svg viewBox="-80 -90 160 120" class="trop-flower"><use href="#botanical-flower"/></svg>
+    </div>
+    <div class="floral-decor bot-right">
+      <svg viewBox="-40 -40 220 220" class="trop-branch"><use href="#botanical-branch"/></svg>
+      <svg viewBox="-80 -90 160 120" class="trop-flower"><use href="#botanical-flower"/></svg>
+    </div>
+
+    <img class="cover-topmandala reveal" src="assets/mandala-small.svg" alt="">
+    <div class="archcard">
+      <svg class="archcard-svg" viewBox="0 0 300 426" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="coverGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(90,23,70,0.1)"/><stop offset="1" stop-color="rgba(160,30,110,0.3)"/>
+          </linearGradient>
+          <clipPath id="coverArch"><path id="coverArchPath" d=""/></clipPath>
+        </defs>
+        <path id="coverArchFill" d="" fill="url(#coverGrad)"/>
+        <image class="arch-mandala" href="assets/mandala-white.svg" x="-20" y="53" width="340" height="340" opacity="0.07" clip-path="url(#coverArch)"/>
+        <path class="arch-stroke-back" id="coverArchStroke3" d="" fill="none" stroke="#3f1030" stroke-width="14" stroke-linejoin="round"/>
+        <path class="arch-stroke-mid" id="coverArchStroke4" d="" fill="none" stroke="#e6c976" stroke-width="4.5" stroke-linejoin="round"/>
+        <path class="arch-stroke-main" id="coverArchStroke1" d="" fill="none" stroke="#7d1f60" stroke-width="2" stroke-linejoin="round"/>
+        <path class="arch-stroke-inner" id="coverArchStroke2" d="" fill="none" stroke="#fff" stroke-width="0.8" stroke-linejoin="round" opacity=".6"/>
+      </svg>
+      <div class="archcard-content">
+        <p class="kicker">The families of</p>
+        <h1 class="names"><span>Aditya</span><span class="amp">&amp;</span><span>Sravani</span></h1>
+        <p class="subnames">D/o Sri Ramesh &amp; Smt. Lalitha &nbsp;·&nbsp; S/o Sri Suresh &amp; Smt. Padma</p>
+        <div class="cover-rule"><span></span><img src="assets/mandala-small.svg" alt=""><span></span></div>
+        <p class="cover-date">request the honour of your presence<br><b>Sunday, 14 December 2026 · Hyderabad</b></p>
+        <button id="openBtn" class="open-btn">Open Invitation</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== FLOATING MUSIC BTN ====================== -->
+<button id="musicBtn" class="music-btn" aria-label="Toggle music" title="Music on/off">
+  <svg viewBox="0 0 24 24" class="m-on"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>
+  <span class="m-wave"><i></i><i></i><i></i></span>
+</button>
+<audio id="bgm" src="assets/audio/wedding-theme.mp3" loop preload="auto"></audio>
+
+<!-- ====================== SITE ====================== -->
+<main id="site" class="site" aria-hidden="true">
+
+  <!-- decorative persistent frame -->
+  <img class="frame-corner tl" src="assets/mandala-small.svg" alt="">
+  <img class="frame-corner tr" src="assets/mandala-small.svg" alt="">
+
+  <!-- ---------- HERO ---------- -->
+  <section class="hero">
+    <img class="hero-par hero-par-1" src="assets/mandala-white.svg" alt="" data-par="0.18">
+    <img class="hero-par hero-par-2" src="assets/mandala-white.svg" alt="" data-par="0.34">
+    <div class="hero-arch reveal">
+      <svg viewBox="0 0 300 426" preserveAspectRatio="xMidYMid meet" class="hero-arch-svg">
+        <defs><clipPath id="heroArch"><path id="heroArchPath" d=""/></clipPath></defs>
+        <image class="hero-arch-img" href="assets/img/couple-hero.jpg" x="0" y="0" width="300" height="426" preserveAspectRatio="xMidYMid slice" clip-path="url(#heroArch)"/>
+        <path id="heroArchFill" d="" fill="rgba(90,23,70,.18)" clip-path="url(#heroArch)"/>
+        <path id="heroArchStrokeOuter" d="" fill="none" stroke="#5a1746" stroke-width="8" stroke-linejoin="round" opacity="0.5"/>
+        <path id="heroArchStroke" d="" fill="none" stroke="#e6c976" stroke-width="3" stroke-linejoin="round"/>
+        <path id="heroArchStroke2" d="" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="hero-text reveal">
+      <div class="royal-crest-top">
+        <svg viewBox="-130 -10 260 40"><use href="#royal-flourish"/></svg>
+      </div>
+      <p class="kicker light">We're getting married</p>
+      <h2 class="names hero-names"><span>Aditya</span><span class="amp">&amp;</span><span>Sravani</span></h2>
+      <div class="hero-date-wrap">
+        <div class="royal-date-left">
+          <svg viewBox="-5 -45 50 60"><use href="#royal-laurel"/></svg>
+        </div>
+        <div class="hero-date">14 &middot; 12 &middot; 2026<br><span>Hyderabad, India</span></div>
+        <div class="royal-date-right">
+          <svg viewBox="-5 -45 50 60"><use href="#royal-laurel" transform="scale(-1, 1) translate(-40, 0)"/></svg>
+        </div>
+      </div>
+      <div class="royal-crest-bottom">
+        <svg viewBox="-130 -10 260 40"><use href="#royal-flourish" transform="scale(1, -1) translate(0, -25)"/></svg>
+      </div>
+    </div>
+    <div class="scroll-cue">scroll <span></span></div>
+  </section>
+
+  <!-- ---------- INVITATION ---------- -->
+  <section class="block invite">
+    <div class="title-wrap reveal">
+      <p class="eyebrow">With the blessings of the Almighty</p>
+      <h3 class="sect-title">You're Cordially Invited</h3>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <p class="lede reveal">Two souls, one journey. We joyfully invite you to share in the celebration of our union as we begin our forever — surrounded by the love of family and friends.</p>
+  </section>
+
+  <!-- ---------- COUNTDOWN ---------- -->
+  <section class="block countdown">
+    <div class="cd-card reveal">
+      <p class="eyebrow gold">Counting down to forever</p>
+      <div id="countdown" class="cd-grid">
+        <div><b data-cd="d">00</b><i>Days</i></div>
+        <div><b data-cd="h">00</b><i>Hours</i></div>
+        <div><b data-cd="m">00</b><i>Minutes</i></div>
+        <div><b data-cd="s">00</b><i>Seconds</i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- OUR STORY ---------- -->
+  <section class="block story">
+    <div class="title-wrap reveal">
+      <p class="eyebrow">How it all began</p>
+      <h3 class="sect-title">Our Story</h3>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal"><span class="tl-dot"></span><b>2019 · First Meeting</b><p>A chance introduction at a friend's wedding in Hyderabad — one conversation that never quite ended.</p></div>
+      <div class="tl-item reveal"><span class="tl-dot"></span><b>2022 · Falling in Love</b><p>Late-night calls, monsoon walks, and a thousand cups of chai later, we knew.</p></div>
+      <div class="tl-item reveal"><span class="tl-dot"></span><b>2025 · The Proposal</b><p>Under a sky full of lanterns, a question was asked — and joyfully answered.</p></div>
+      <div class="tl-item reveal"><span class="tl-dot"></span><b>2026 · Forever Begins</b><p>And now, we invite you to witness our happily ever after.</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- THE COUPLE ---------- -->
+  <section class="block couple">
+    <div class="title-wrap reveal">
+      <p class="eyebrow">Meet the couple</p>
+      <h3 class="sect-title">The Bride &amp; Groom</h3>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="couple-cards">
+      <figure class="c-card reveal">
+        <div class="c-photo"><img src="assets/img/couple-a.jpg" alt="Sravani"></div>
+        <figcaption><h4>Sravani</h4><p class="c-sub">The Bride</p><p>Daughter of Sri Ramesh &amp; Smt. Lalitha. An architect with a heart for art, chai and slow Sunday mornings.</p></figcaption>
+      </figure>
+      <figure class="c-card reveal">
+        <div class="c-photo"><img src="assets/img/couple-b.jpg" alt="Aditya"></div>
+        <figcaption><h4>Aditya</h4><p class="c-sub">The Groom</p><p>Son of Sri Suresh &amp; Smt. Padma. A software engineer who loves cricket, road trips and old film music.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ---------- FAMILIES ---------- -->
+  <section class="block families">
+    <div class="title-wrap reveal">
+      <p class="eyebrow">With love &amp; blessings</p>
+      <h3 class="sect-title">Our Families</h3>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="fam-grid">
+      <div class="fam reveal"><span class="fam-orn">&#10086;</span><b>Bride's Parents</b><p>Sri Ramesh Kumar<br>Smt. Lalitha Devi</p></div>
+      <div class="fam reveal"><span class="fam-orn">&#10086;</span><b>Groom's Parents</b><p>Sri Suresh Babu<br>Smt. Padmavathi</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- EVENTS (modal triggers) ---------- -->
+  <section class="block events">
+    <div class="title-wrap reveal">
+      <p class="eyebrow">Join us in celebration</p>
+      <h3 class="sect-title">Wedding Events</h3>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="ev-grid" id="evGrid">
+      <!-- cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- ---------- FILM ---------- -->
+  <section class="block film">
+    <div class="title-wrap reveal">
+      <p class="eyebrow">A glimpse of us</p>
+      <h3 class="sect-title">Our Film</h3>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="film-wrap reveal">
+      <video id="film" poster="assets/video/film-poster.jpg" preload="none" playsinline controls></video>
+    </div>
+  </section>
+
+  <!-- ---------- GALLERY (lightbox) ---------- -->
+  <section class="block gallery">
+    <div class="title-wrap reveal">
+      <p class="eyebrow">Captured moments</p>
+      <h3 class="sect-title">Our Gallery</h3>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </section>
+
+  <!-- ---------- VENUE ---------- -->
+  <section class="block venue">
+    <div class="title-wrap reveal">
+      <p class="eyebrow">Where the magic happens</p>
+      <h3 class="sect-title">The Venue</h3>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="venue-card reveal">
+      <h4>Taj Krishna — Grand Ballroom</h4>
+      <p>Road No. 1, Banjara Hills, Hyderabad, Telangana 500034</p>
+      <div class="venue-map">
+        <iframe title="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Taj+Krishna+Banjara+Hills+Hyderabad&output=embed"></iframe>
+      </div>
+      <a class="ghost-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/Taj+Krishna+Banjara+Hills+Hyderabad">Get Directions</a>
+    </div>
+  </section>
+
+  <!-- ---------- RSVP ---------- -->
+  <section class="block rsvp">
+    <div class="title-wrap reveal">
+      <p class="eyebrow">Kindly respond</p>
+      <h3 class="sect-title">RSVP</h3>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <form class="rsvp-form reveal" id="rsvpForm">
+      <label>Full Name<input type="text" name="name" required placeholder="Your name"></label>
+      <label>Number of Guests
+        <select name="guests"><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+      </label>
+      <label>Will you attend?
+        <select name="attend"><option>Joyfully accepts</option><option>Regretfully declines</option></select>
+      </label>
+      <label>A note for the couple<textarea name="note" rows="3" placeholder="Your wishes…"></textarea></label>
+      <button type="submit" class="open-btn">Send RSVP</button>
+      <p class="rsvp-thanks" id="rsvpThanks">Thank you! Your response has been noted. 💜</p>
+    </form>
+  </section>
+
+  <!-- ---------- BLESSING ---------- -->
+  <section class="block blessing">
+    <img class="bless-mandala reveal" src="assets/mandala-gold.svg" alt="">
+    <p class="bless-text reveal">"May your love be modern enough to survive the times,<br>and old-fashioned enough to last forever."</p>
+  </section>
+
+  <!-- ---------- FOOTER ---------- -->
+  <footer class="footer">
+    <img src="assets/mandala-small.svg" alt="" class="foot-mandala">
+    <h3 class="names foot-names"><span>Aditya</span><span class="amp">&amp;</span><span>Sravani</span></h3>
+    <p>14 December 2026 · Hyderabad</p>
+    <p class="foot-tiny">With love &amp; gratitude · #AdityaWedsSravani</p>
+  </footer>
+
+</main>
+
+<!-- ====================== EVENT MODAL ====================== -->
+<div class="modal" id="evModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="Close">&times;</button>
+    <img class="modal-mandala" src="assets/mandala-gold.svg" alt="">
+    <p class="eyebrow gold" id="evDay"></p>
+    <h3 class="sect-title" id="evName"></h3>
+    <p class="ev-when" id="evWhen"></p>
+    <img class="divider" src="assets/divider.svg" alt="">
+    <p id="evDesc"></p>
+  </div>
+</div>
+
+<!-- ====================== LIGHTBOX ====================== -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-x" data-lbclose aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" data-lbprev aria-label="Previous">&#8249;</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-nav lb-next" data-lbnext aria-label="Next">&#8250;</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

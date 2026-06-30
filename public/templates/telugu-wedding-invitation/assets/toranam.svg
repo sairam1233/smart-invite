@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" fill="none">
+  <defs>
+    <linearGradient id="tl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f9d44"/>
+      <stop offset="1" stop-color="#2f5d1f"/>
+    </linearGradient>
+    <radialGradient id="mari" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffcf5a"/>
+      <stop offset="1" stop-color="#e07b1a"/>
+    </radialGradient>
+  </defs>
+  <!-- string -->
+  <path d="M0 12 H180" stroke="#a8842f" stroke-width="3"/>
+  <!-- leaves group, downward pointing -->
+  <g stroke="#2f5d1f" stroke-width="1">
+    <g fill="url(#tl)">
+      <path d="M22 12 C 6 44 6 84 22 110 C 38 84 38 44 22 12 Z"/>
+      <path d="M60 12 C 42 50 42 96 60 124 C 78 96 78 50 60 12 Z"/>
+      <path d="M98 12 C 82 44 82 84 98 110 C 114 84 114 44 98 12 Z"/>
+      <path d="M136 12 C 118 50 118 96 136 124 C 154 96 154 50 136 12 Z"/>
+      <path d="M174 12 C 158 44 158 84 174 110 C 190 84 190 44 174 12 Z"/>
+    </g>
+    <g stroke="#cfe6b0" stroke-width="0.8" opacity="0.6" fill="none">
+      <path d="M22 18 V104"/><path d="M60 18 V118"/><path d="M98 18 V104"/>
+      <path d="M136 18 V118"/><path d="M174 18 V104"/>
+    </g>
+  </g>
+  <!-- marigolds between leaves -->
+  <g>
+    <circle cx="41" cy="26" r="7" fill="url(#mari)" stroke="#c4640f" stroke-width="0.8"/>
+    <circle cx="79" cy="26" r="7" fill="url(#mari)" stroke="#c4640f" stroke-width="0.8"/>
+    <circle cx="117" cy="26" r="7" fill="url(#mari)" stroke="#c4640f" stroke-width="0.8"/>
+    <circle cx="155" cy="26" r="7" fill="url(#mari)" stroke="#c4640f" stroke-width="0.8"/>
+  </g>
+</svg>

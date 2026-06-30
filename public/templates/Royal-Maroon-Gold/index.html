@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Aditya & Sravani · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Noto+Serif+Telugu:wght@400;600;700&family=Noto+Sans+Telugu:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="lang-te">
+
+<!-- ===================== ENVELOPE INTRO ===================== -->
+<div class="intro" id="intro">
+  <div class="env-wrap">
+    <div class="envelope">
+      <div class="env-body">
+        <div class="env-letter">
+          <span class="l-sub" data-en="Together with their families" data-te="ఇరు కుటుంబాల సమక్షంలో"></span>
+          <span class="l-names" data-en="Aditya &amp; Sravani" data-te="ఆదిత్య &amp; శ్రావణి"></span>
+          <span class="l-date" data-en="14 December 2026" data-te="14 డిసెంబర్ 2026"></span>
+        </div>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap">
+        <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+          <polygon points="0,0 300,0 150,92" fill="#6c1228" stroke="#caa24a" stroke-width="2"/>
+          <polygon points="10,4 290,4 150,82" fill="none" stroke="rgba(202,162,74,.4)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="env-seal"><span>A&amp;S</span></div>
+    </div>
+    <div class="intro-cta">
+      <span class="ic-line" data-en="You are cordially invited" data-te="మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము"></span>
+      <button class="open-btn" id="openBtn" data-en="Open Invitation" data-te="ఆహ్వానం తెరవండి"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar">
+  <span class="brand">A&amp;S</span>
+  <div class="lang-toggle">
+    <button class="lang-seg" data-lang="te">తెలుగు</button>
+    <button class="lang-seg" data-lang="en">English</button>
+  </div>
+</header>
+
+<!-- gold corner frame -->
+<div class="frame"><i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i></div>
+
+<!-- ===================== SITE ===================== -->
+<main class="site" id="site" aria-hidden="true">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-arch">
+      <img class="arch-img" src="assets/arch.svg" alt="">
+      <img class="couple-img" src="assets/couple.svg" alt="Bride and groom">
+    </div>
+    <p class="hero-blessing" data-en="॥ Shubhamastu ॥" data-te="॥ శుభమస్తు ॥"></p>
+    <p class="hero-label" data-en="Save the Date" data-te="శుభ లేఖ"></p>
+    <h1 class="hero-names" data-en="Aditya &amp; Sravani" data-te="ఆదిత్య &amp; శ్రావణి"></h1>
+    <p class="hero-date" data-en="Sunday · 14 December 2026" data-te="ఆదివారం · 14 డిసెంబర్ 2026"></p>
+    <p class="hero-venue" data-en="Hyderabad · India" data-te="హైదరాబాద్ · భారతదేశం"></p>
+    <div class="scroll-hint"><span></span></div>
+  </section>
+
+  <!-- WELCOME -->
+  <section class="section" id="welcome">
+    <div class="sec-head reveal">
+      <p class="sec-kicker" data-en="An Invitation" data-te="ఆహ్వానం"></p>
+      <h2 class="sec-title" data-en="You're Invited" data-te="మీకు ఆహ్వానం"></h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="panel reveal">
+      <p class="welcome-text"
+         data-en="Together with their families,||we joyfully invite you to share in||the celebration of our wedding||as we begin our journey together."
+         data-te="ఇరు కుటుంబాల సమక్షంలో,||మా వివాహ శుభవేళలో మీరు పాల్గొని||మమ్మల్ని ఆశీర్వదించాలని||సాదరంగా కోరుతున్నాము."></p>
+      <div class="families">
+        <div class="fam">
+          <p class="role" data-en="The Groom" data-te="వరుడు"></p>
+          <h3 data-en="Aditya" data-te="ఆదిత్య"></h3>
+          <p data-en="Son of Mr. &amp; Mrs. Rama Rao" data-te="శ్రీ &amp; శ్రీమతి రామారావు గారి కుమారుడు"></p>
+        </div>
+        <span class="fam-amp">&amp;</span>
+        <div class="fam">
+          <p class="role" data-en="The Bride" data-te="వధువు"></p>
+          <h3 data-en="Sravani" data-te="శ్రావణి"></h3>
+          <p data-en="Daughter of Mr. &amp; Mrs. Surya Narayana" data-te="శ్రీ &amp; శ్రీమతి సూర్యనారాయణ గారి కుమార్తె"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section alt" id="story">
+    <div class="sec-head reveal">
+      <p class="sec-kicker" data-en="Our Journey" data-te="మా ప్రయాణం"></p>
+      <h2 class="sec-title" data-en="Our Story" data-te="మా కథ"></h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal"><span class="dot"></span>
+        <p class="yr">2019</p>
+        <h3 data-en="How We Met" data-te="మొదటి పరిచయం"></h3>
+        <p data-en="A chance meeting that grew into a lifetime of laughter." data-te="ఒక చిన్న పరిచయం జీవితాంతం నవ్వులుగా మారింది."></p>
+      </div>
+      <div class="tl-item reveal"><span class="dot"></span>
+        <p class="yr">2025</p>
+        <h3 data-en="The Proposal" data-te="ప్రతిపాదన"></h3>
+        <p data-en="Under a sky full of stars, one question changed everything." data-te="నక్షత్రాల ఆకాశం క్రింద, ఒక ప్రశ్న అన్నీ మార్చేసింది."></p>
+      </div>
+      <div class="tl-item reveal"><span class="dot"></span>
+        <p class="yr">2026</p>
+        <h3 data-en="Forever Begins" data-te="శాశ్వత బంధం"></h3>
+        <p data-en="Surrounded by our loved ones, we say 'I do'." data-te="ఆత్మీయుల మధ్య, మేము ఒక్కటవుతున్నాము."></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="section" id="countdown">
+    <div class="sec-head reveal">
+      <p class="sec-kicker" data-en="Counting Down" data-te="ఎదురుచూపులు"></p>
+      <h2 class="sec-title" data-en="Until We Say I Do" data-te="శుభ ముహూర్తానికి"></h2>
+    </div>
+    <div class="cd-banner reveal">
+      <div class="cd-unit"><span id="cdDays">00</span><label data-en="Days" data-te="రోజులు"></label></div>
+      <i class="cd-sep">:</i>
+      <div class="cd-unit"><span id="cdHours">00</span><label data-en="Hours" data-te="గంటలు"></label></div>
+      <i class="cd-sep">:</i>
+      <div class="cd-unit"><span id="cdMins">00</span><label data-en="Minutes" data-te="నిమిషాలు"></label></div>
+      <i class="cd-sep">:</i>
+      <div class="cd-unit"><span id="cdSecs">00</span><label data-en="Seconds" data-te="క్షణాలు"></label></div>
+    </div>
+  </section>
+
+  <!-- SCRATCH -->
+  <section class="section alt" id="scratch">
+    <div class="sec-head reveal">
+      <p class="sec-kicker" data-en="A Little Surprise" data-te="ఒక చిన్న ఆశ్చర్యం"></p>
+      <h2 class="sec-title" data-en="Scratch to Reveal" data-te="గీసి చూడండి"></h2>
+      <p class="sec-note" data-en="Scratch the card to unveil our wedding date" data-te="మా వివాహ తేదీని చూడటానికి కార్డును గీయండి"></p>
+    </div>
+    <div class="reveal">
+      <div class="scratch-card" id="scratchCard">
+        <div class="scratch-reveal">
+          <span class="sr-deco" data-en="Save the Date" data-te="శుభ ముహూర్తం"></span>
+          <span class="sr-day" data-en="Sunday" data-te="ఆదివారం"></span>
+          <span class="sr-date">14</span>
+          <span class="sr-month" data-en="December 2026" data-te="డిసెంబర్ 2026"></span>
+          <span class="sr-time" data-en="Muhurtham · 7:30 PM" data-te="ముహూర్తం · సా. 7:30"></span>
+        </div>
+        <canvas class="scratch-canvas" id="scratchCanvas"></canvas>
+        <div class="scratch-hint" id="scratchHint" data-en="Scratch here" data-te="ఇక్కడ గీయండి"></div>
+      </div>
+      <button class="reset-scratch" id="resetScratch" data-en="Reveal Again" data-te="మళ్ళీ చూడండి"></button>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="section" id="events">
+    <div class="sec-head reveal">
+      <p class="sec-kicker" data-en="The Celebrations" data-te="వేడుకలు"></p>
+      <h2 class="sec-title" data-en="Wedding Events" data-te="వివాహ వేడుకలు"></h2>
+      <img class="divider" src="assets/divider.svg" alt="">
+    </div>
+    <div class="events">
+      <div class="event reveal">
+        <div class="event-ic">&#10047;</div>
+        <h3 data-en="Mehendi" data-te="మెహందీ"></h3>
+        <p class="when" data-en="12 Dec · 4:00 PM" data-te="12 డిసెంబర్ · సా. 4:00"></p>
+        <p data-en="Henna, music &amp; laughter." data-te="గోరింటాకు, సంగీతం, నవ్వులు."></p>
+      </div>
+      <div class="event reveal">
+        <div class="event-ic">&#9728;</div>
+        <h3 data-en="Haldi" data-te="పసుపు"></h3>
+        <p class="when" data-en="13 Dec · 10:00 AM" data-te="13 డిసెంబర్ · ఉ. 10:00"></p>
+        <p data-en="A morning of turmeric blessings." data-te="పసుపు ఆశీర్వాదాల ఉదయం."></p>
+      </div>
+      <div class="event reveal">
+        <div class="event-ic">&#9834;</div>
+        <h3 data-en="Sangeet" data-te="సంగీత్"></h3>
+        <p class="when" data-en="13 Dec · 7:00 PM" data-te="13 డిసెంబర్ · సా. 7:00"></p>
+        <p data-en="An evening of dance &amp; song." data-te="నృత్య సంగీత సాయంత్రం."></p>
+      </div>
+      <div class="event reveal">
+        <div class="event-ic">&#10086;</div>
+        <h3 data-en="Reception" data-te="విందు"></h3>
+        <p class="when" data-en="15 Dec · 8:00 PM" data-te="15 డిసెంబర్ · రా. 8:00"></p>
+        <p data-en="Dinner &amp; celebration." data-te="విందు భోజనం, వేడుక."></p>
+      </div>
+      <div class="event feature reveal">
+        <div class="event-ic">&#10070;</div>
+        <h3 data-en="Wedding Ceremony" data-te="వివాహ ముహూర్తం"></h3>
+        <p class="when" data-en="14 December · 7:30 PM" data-te="14 డిసెంబర్ · సా. 7:30"></p>
+        <p data-en="The sacred vows, witnessed by all we love." data-te="ఆత్మీయుల సమక్షంలో జరిగే పవిత్ర వివాహం."></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section class="section alt" id="venue">
+    <div class="sec-head reveal">
+      <p class="sec-kicker" data-en="Where" data-te="ప్రదేశం"></p>
+      <h2 class="sec-title" data-en="The Venue" data-te="వేదిక"></h2>
+    </div>
+    <div class="panel venue-card reveal">
+      <h3 data-en="Sri Kalyana Mandapam" data-te="శ్రీ కల్యాణ మండపం"></h3>
+      <p data-en="Jubilee Hills, Hyderabad,||Telangana 500033, India" data-te="జూబ్లీ హిల్స్, హైదరాబాద్,||తెలంగాణ 500033, భారతదేశం"></p>
+      <a class="venue-btn" href="https://maps.google.com/?q=Jubilee+Hills+Hyderabad" target="_blank" rel="noopener"
+         data-en="Open in Maps" data-te="మ్యాప్‌లో చూడండి"></a>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="sec-head reveal">
+      <p class="sec-kicker" data-en="Memories" data-te="జ్ఞాపకాలు"></p>
+      <h2 class="sec-title" data-en="Moments" data-te="మధుర క్షణాలు"></h2>
+      <p class="sec-note" data-en="Replace with your favourite photographs." data-te="మీ ఇష్టమైన ఫోటోలను ఇక్కడ చేర్చండి."></p>
+    </div>
+    <div class="gallery reveal">
+      <div class="g-item tall"><img src="assets/gallery/g3.jpg" alt=""></div>
+      <div class="g-item"><img src="assets/gallery/g2.jpg" alt=""></div>
+      <div class="g-item"><img src="assets/gallery/g4.jpg" alt=""></div>
+      <div class="g-item"><img src="assets/gallery/g1.jpg" alt=""></div>
+      <div class="g-item tall"><img src="assets/gallery/g5.jpg" alt=""></div>
+      <div class="g-item"><img src="assets/gallery/g6.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section alt" id="contact">
+    <div class="sec-head reveal">
+      <p class="sec-kicker" data-en="Get in Touch" data-te="సంప్రదించండి"></p>
+      <h2 class="sec-title" data-en="For Enquiries" data-te="వివరాల కోసం"></h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card">
+        <p class="c-role" data-en="Groom's Family" data-te="వరుని కుటుంబం"></p>
+        <h3 data-en="Mr. Rama Rao" data-te="శ్రీ రామారావు"></h3>
+        <a href="tel:+919000000001">+91 90000 00001</a>
+      </div>
+      <div class="contact-card">
+        <p class="c-role" data-en="Bride's Family" data-te="వధువు కుటుంబం"></p>
+        <h3 data-en="Mr. Surya Narayana" data-te="శ్రీ సూర్యనారాయణ"></h3>
+        <a href="tel:+919000000002">+91 90000 00002</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="section" id="rsvp">
+    <div class="sec-head reveal">
+      <p class="sec-kicker" data-en="Kindly Respond" data-te="దయచేసి తెలియజేయండి"></p>
+      <h2 class="sec-title" data-en="Will You Join Us?" data-te="మీరు వస్తారా?"></h2>
+    </div>
+    <form class="rsvp-form reveal" id="rsvpForm">
+      <input type="text" required data-en="Your name" data-te="మీ పేరు">
+      <input type="number" min="1" required data-en="Number of guests" data-te="అతిథుల సంఖ్య">
+      <select required>
+        <option value="" data-en="Will you attend?" data-te="మీరు హాజరవుతారా?"></option>
+        <option value="yes" data-en="Joyfully accept" data-te="సంతోషంగా వస్తాను"></option>
+        <option value="no" data-en="Regretfully decline" data-te="క్షమించండి, రాలేను"></option>
+      </select>
+      <textarea rows="3" data-en="A note for the couple..." data-te="నవదంపతులకు సందేశం..."></textarea>
+      <button type="submit" class="rsvp-btn" data-en="Send RSVP" data-te="నిర్ధారించండి"></button>
+      <p class="rsvp-thanks" id="rsvpThanks" data-en="Thank you! We can't wait to celebrate with you." data-te="ధన్యవాదాలు! మిమ్మల్ని కలవడానికి ఎదురుచూస్తున్నాము."></p>
+    </form>
+  </section>
+
+  <!-- BLESSING -->
+  <section class="section alt" id="blessing">
+    <div class="blessing reveal">
+      <p class="sec-kicker" data-en="A Blessing" data-te="ఆశీర్వచనం"></p>
+      <p class="bl-deco">&#10086;</p>
+      <p class="bl-quote"
+         data-en="Two hearts, one journey —||blessed by family,||united by love."
+         data-te="రెండు హృదయాలు, ఒకే ప్రయాణం —||కుటుంబ ఆశీస్సులతో,||ప్రేమతో ఒక్కటై."></p>
+      <p class="bl-from" data-en="With love &amp; blessings from both families" data-te="ఇరు కుటుంబాల ప్రేమ &amp; ఆశీస్సులతో"></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <img class="f-deco" src="assets/divider.svg" alt="">
+    <p class="f-bless" data-en="See You There" data-te="కలుద్దాం"></p>
+    <p class="f-names" data-en="Aditya &amp; Sravani" data-te="ఆదిత్య &amp; శ్రావణి"></p>
+    <p class="f-date">14 · 12 · 2026</p>
+    <p class="f-tag" data-en="Hyderabad, India · #AdityaWedsSravani" data-te="హైదరాబాద్, భారతదేశం · #AdityaWedsSravani"></p>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

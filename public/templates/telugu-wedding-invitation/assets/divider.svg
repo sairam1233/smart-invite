@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 48" fill="none">
+  <g stroke="#a8842f" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M10 24 H120"/>
+    <path d="M200 24 H310"/>
+    <path d="M120 24 q14 -12 28 0 q-14 12 -28 0 Z"/>
+    <path d="M200 24 q-14 -12 -28 0 q14 12 28 0 Z"/>
+    <path d="M96 24 q8 -7 16 0 q-8 7 -16 0 Z"/>
+    <path d="M224 24 q-8 -7 -16 0 q8 7 16 0 Z"/>
+  </g>
+  <!-- central lotus -->
+  <g stroke="#a8842f" stroke-width="2" fill="#f3e2b0">
+    <path d="M160 8 C 150 20 150 30 160 40 C 170 30 170 20 160 8 Z"/>
+    <path d="M160 40 C 146 34 138 26 138 16 C 150 18 158 28 160 40 Z"/>
+    <path d="M160 40 C 174 34 182 26 182 16 C 170 18 162 28 160 40 Z"/>
+  </g>
+  <circle cx="160" cy="40" r="3.5" fill="#7a1f2b"/>
+</svg>

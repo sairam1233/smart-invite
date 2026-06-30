@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<title>Aditya &amp; Sravani — A Garden Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ===================== OPENING ===================== -->
+<div id="intro" class="intro">
+  <div class="toran-strip"><img src="assets/toran.svg" alt=""/></div>
+  <div class="intro-card">
+    <div class="intro-mono">A<span>&amp;</span>S</div>
+    <p class="intro-eyebrow">Together with their families</p>
+    <h1 class="intro-names">Aditya &amp; Sravani</h1>
+    <p class="intro-date">14 · 12 · 2026 &nbsp;•&nbsp; Hyderabad</p>
+    <button id="openBtn" class="open-btn">Open our invitation</button>
+    <p class="intro-tip">a garden celebration awaits</p>
+  </div>
+  <div id="petals" class="petals" aria-hidden="true"></div>
+</div>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar">
+  <div class="brand">Aditya &amp; Sravani</div>
+  <div class="brand-date">14.12.26</div>
+</header>
+
+<main id="site" class="site" aria-hidden="true">
+  <div class="frame" aria-hidden="true">
+    <img class="fc tl" src="assets/corner.svg" alt=""/>
+    <img class="fc tr" src="assets/corner.svg" alt=""/>
+    <img class="fc bl" src="assets/corner.svg" alt=""/>
+    <img class="fc br" src="assets/corner.svg" alt=""/>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero" class="hero">
+    <img class="hero-arch" src="assets/arch.svg" alt=""/>
+    <p class="hero-eyebrow">We're getting married!</p>
+    <img class="hero-couple" src="assets/couple.svg" alt="Aditya and Sravani"/>
+    <h1 class="hero-names">Aditya <span>&amp;</span> Sravani</h1>
+    <img class="hero-div" src="assets/divider.svg" alt=""/>
+    <p class="hero-date">Sunday, 14 December 2026 · Hyderabad</p>
+    <a href="#story" class="scroll-cue" aria-label="Scroll down">❀</a>
+  </section>
+
+  <!-- ===================== MEET THE COUPLE ===================== -->
+  <section id="couple" class="meet reveal">
+    <p class="eyebrow">Say hello to</p>
+    <h2 class="title">The Happy Couple</h2>
+    <img class="sec-div" src="assets/divider.svg" alt=""/>
+    <div class="meet-grid">
+      <article class="person">
+        <span class="person-badge">The Groom</span>
+        <h3>Aditya Rao</h3>
+        <p class="person-bio">An architect who loves trekking, filter coffee and old Telugu films.</p>
+        <p class="person-fun"><b>Fun fact:</b> can fold a perfect paper boat in 10 seconds.</p>
+      </article>
+      <span class="meet-amp">&amp;</span>
+      <article class="person">
+        <span class="person-badge">The Bride</span>
+        <h3>Sravani Devi</h3>
+        <p class="person-bio">A doctor with a green thumb, a sweet tooth and a playlist for every mood.</p>
+        <p class="person-fun"><b>Fun fact:</b> has named all 14 plants on her balcony.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== OUR STORY (curved path) ===================== -->
+  <section id="story" class="story reveal">
+    <p class="eyebrow">How it all began</p>
+    <h2 class="title">Our Little Story</h2>
+    <img class="sec-div" src="assets/divider.svg" alt=""/>
+    <div class="path">
+      <svg class="path-line" viewBox="0 0 300 620" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M150 10 C40 90 260 190 150 290 C40 390 260 470 150 600"
+              fill="none" stroke="#7fa66a" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+      </svg>
+      <div class="milestone m1">
+        <span class="dot">2018</span>
+        <h4>We Met</h4>
+        <p>A rainy evening, one shared umbrella, and a very long chai.</p>
+      </div>
+      <div class="milestone m2">
+        <span class="dot">2022</span>
+        <h4>First Trip</h4>
+        <p>Backpacks, bad maps and the realisation we travel well together.</p>
+      </div>
+      <div class="milestone m3">
+        <span class="dot">2025</span>
+        <h4>The Proposal</h4>
+        <p>Under fairy lights in her favourite garden — she said yes!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAMILIES (parents) ===================== -->
+  <section id="families" class="families reveal">
+    <p class="eyebrow">With the blessings of</p>
+    <h2 class="title">Our Families</h2>
+    <img class="sec-div" src="assets/divider.svg" alt=""/>
+    <div class="fam-grid">
+      <div class="fam-card">
+        <span class="fam-tag">Groom's Parents</span>
+        <p class="fam-names">Mr. Rama Rao<br>&amp; Mrs. Latha Rao</p>
+        <p class="fam-sub">request the pleasure of your company</p>
+      </div>
+      <div class="fam-card">
+        <span class="fam-tag">Bride's Parents</span>
+        <p class="fam-names">Mr. Surya Narayana<br>&amp; Mrs. Padmavathi</p>
+        <p class="fam-sub">joyfully invite you to celebrate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COUNTDOWN (rings) ===================== -->
+  <section id="countdown" class="countdown reveal">
+    <p class="eyebrow light">The wait is almost over</p>
+    <h2 class="title light">Counting Down</h2>
+    <div class="rings">
+      <div class="ring"><span id="cdDays">00</span><small>Days</small></div>
+      <div class="ring"><span id="cdHours">00</span><small>Hours</small></div>
+      <div class="ring"><span id="cdMins">00</span><small>Mins</small></div>
+      <div class="ring"><span id="cdSecs">00</span><small>Secs</small></div>
+    </div>
+  </section>
+
+  <!-- ===================== SCRATCH ===================== -->
+  <section id="scratch" class="scratch reveal">
+    <p class="eyebrow">A little surprise</p>
+    <h2 class="title">Scratch to Reveal</h2>
+    <p class="scratch-help">Scratch the petals away to unveil our date</p>
+    <div class="scratch-card" id="scratchCard">
+      <div class="scratch-reveal">
+        <span class="sr-top">Save the Date</span>
+        <span class="sr-date">14 Dec 2026</span>
+        <span class="sr-sub">Sunday · 7:30 PM</span>
+      </div>
+      <canvas id="scratchCanvas"></canvas>
+      <span class="scratch-hint" id="scratchHint">Scratch here ✦</span>
+      <div class="burst" id="burst" aria-hidden="true"></div>
+    </div>
+    <button class="ghost-btn" id="resetScratch">Reveal again</button>
+  </section>
+
+  <!-- ===================== CELEBRATIONS (ribbon) ===================== -->
+  <section id="events" class="events reveal">
+    <p class="eyebrow">Three days of joy</p>
+    <h2 class="title">The Celebrations</h2>
+    <img class="sec-div" src="assets/divider.svg" alt=""/>
+    <ul class="ribbon">
+      <li><span class="r-icon">✿</span><div><h4>Mehendi</h4><p>Fri, 12 Dec · 4:00 PM · The Courtyard</p></div></li>
+      <li><span class="r-icon">☀</span><div><h4>Haldi</h4><p>Sat, 13 Dec · 10:00 AM · Garden Lawn</p></div></li>
+      <li><span class="r-icon">♪</span><div><h4>Sangeet</h4><p>Sat, 13 Dec · 7:00 PM · Banquet Hall</p></div></li>
+      <li class="feature"><span class="r-icon">❤</span><div><h4>Wedding Ceremony</h4><p>Sun, 14 Dec · 7:30 PM · Sri Kalyana Mandapam</p></div></li>
+      <li><span class="r-icon">✦</span><div><h4>Reception</h4><p>Mon, 15 Dec · 8:00 PM · Grand Ballroom</p></div></li>
+    </ul>
+  </section>
+
+  <!-- ===================== OUR FILM (video) ===================== -->
+  <section id="film" class="film reveal">
+    <p class="eyebrow light">Press play</p>
+    <h2 class="title light">Our Little Film</h2>
+    <div class="video-wrap" id="videoWrap">
+      <video id="filmVideo" poster="assets/video/film-poster.jpg" playsinline preload="none">
+        <source src="assets/video/film.mp4" type="video/mp4"/>
+      </video>
+      <button class="play-btn" id="playBtn" aria-label="Play film">▶</button>
+    </div>
+    <p class="film-cap">A glimpse of our pre-wedding shoot</p>
+  </section>
+
+  <!-- ===================== MOMENTS (polaroid) ===================== -->
+  <section id="gallery" class="gallery reveal">
+    <p class="eyebrow">A few of our</p>
+    <h2 class="title">Favourite Moments</h2>
+    <img class="sec-div" src="assets/divider.svg" alt=""/>
+    <div class="polaroids">
+      <figure class="pol r1"><img src="assets/gallery/g1.jpg" alt=""/><figcaption>the proposal</figcaption></figure>
+      <figure class="pol r2"><img src="assets/gallery/g2.jpg" alt=""/><figcaption>us</figcaption></figure>
+      <figure class="pol r3"><img src="assets/gallery/g3.jpg" alt=""/><figcaption>forever</figcaption></figure>
+      <figure class="pol r4"><img src="assets/gallery/g4.jpg" alt=""/><figcaption>celebrate</figcaption></figure>
+      <figure class="pol r5"><img src="assets/gallery/g5.jpg" alt=""/><figcaption>blooms</figcaption></figure>
+      <figure class="pol r6"><img src="assets/gallery/g6.jpg" alt=""/><figcaption>joy</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== FIND YOUR WAY (map) ===================== -->
+  <section id="venue" class="venue reveal">
+    <p class="eyebrow">Find your way</p>
+    <h2 class="title">The Venue</h2>
+    <img class="sec-div" src="assets/divider.svg" alt=""/>
+    <div class="venue-card">
+      <h3>Sri Kalyana Mandapam</h3>
+      <p>Jubilee Hills, Hyderabad,<br>Telangana 500033, India</p>
+    </div>
+    <div class="map-wrap">
+      <iframe title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Jubilee+Hills,+Hyderabad&output=embed"></iframe>
+    </div>
+    <div class="venue-actions">
+      <a class="solid-btn" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/dir/?api=1&destination=Jubilee+Hills+Hyderabad">Get Directions</a>
+    </div>
+    <ul class="travel">
+      <li><b>Parking</b> · ample valet parking on-site</li>
+      <li><b>Airport</b> · 35 km · ~50 min by cab</li>
+    </ul>
+  </section>
+
+  <!-- ===================== RSVP ===================== -->
+  <section id="rsvp" class="rsvp reveal">
+    <p class="eyebrow">Will we see you there?</p>
+    <h2 class="title">RSVP</h2>
+    <img class="sec-div" src="assets/divider.svg" alt=""/>
+    <form id="rsvpForm" class="rsvp-form">
+      <input type="text" required placeholder="Your name"/>
+      <div class="seg" id="attendSeg">
+        <button type="button" class="seg-b active" data-v="yes">Joyfully accepts</button>
+        <button type="button" class="seg-b" data-v="no">Regretfully declines</button>
+      </div>
+      <input type="number" min="1" max="10" placeholder="Number of guests"/>
+      <select>
+        <option value="">Meal preference</option>
+        <option>Vegetarian</option>
+        <option>Vegan</option>
+        <option>Non-vegetarian</option>
+      </select>
+      <textarea rows="3" placeholder="A note for the couple…"></textarea>
+      <button type="submit" class="solid-btn full">Send RSVP</button>
+      <p class="rsvp-thanks" id="rsvpThanks">Thank you! We can't wait to celebrate with you. ❀</p>
+    </form>
+  </section>
+
+  <!-- ===================== LEAVE A WISH ===================== -->
+  <section id="wishes" class="wishes reveal">
+    <p class="eyebrow">From the heart</p>
+    <h2 class="title">Leave a Wish</h2>
+    <img class="sec-div" src="assets/divider.svg" alt=""/>
+    <div class="wish-wall" id="wishWall">
+      <div class="wish"><p>"So happy for you both — wishing you a lifetime of love!"</p><span>— Meera</span></div>
+      <div class="wish"><p>"Can't wait to dance at the sangeet. Congratulations!"</p><span>— Karthik</span></div>
+      <div class="wish"><p>"May your garden of love always bloom."</p><span>— Aunt Rekha</span></div>
+    </div>
+    <form id="wishForm" class="wish-form">
+      <input type="text" id="wishName" placeholder="Your name"/>
+      <input type="text" id="wishText" placeholder="Write a wish…" required/>
+      <button type="submit" class="solid-btn">Post</button>
+    </form>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer reveal">
+    <img class="foot-mari" src="assets/marigold.svg" alt=""/>
+    <p class="foot-line">Can't wait to celebrate with you!</p>
+    <h2 class="foot-names">Aditya &amp; Sravani</h2>
+    <p class="foot-tag">#AdityaWedsSravani</p>
+    <a href="#hero" class="to-top" aria-label="Back to top">❀</a>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#143b2d" />
+  <title>Aditya &amp; Sravani — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== DOOR INTRO ===== -->
+  <section class="door-screen" id="doorScreen" aria-label="Invitation entrance">
+    <div class="door-frame">
+      <div class="door-panel door-left" id="doorLeft"><span class="door-knob"></span></div>
+      <div class="door-panel door-right" id="doorRight"><span class="door-knob"></span></div>
+    </div>
+
+    <div class="door-cta" id="doorCta">
+      <div class="door-wreath">
+        <img src="assets/wreath.svg" alt="" />
+        <span class="door-monogram">A &amp; S</span>
+      </div>
+      <p class="door-together">Together with their families</p>
+      <h1 class="door-names">Aditya &amp; Sravani</h1>
+      <p class="door-date">14 · 12 · 2026</p>
+      <button class="door-btn" id="openDoorBtn" aria-label="Open the invitation">
+        Open Invitation
+        <small>Tap to enter</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== SITE ===== -->
+  <main class="site" id="site" aria-hidden="true">
+
+    <!-- floral frame -->
+    <div class="frame" aria-hidden="true">
+      <span class="fc tl"></span><span class="fc tr"></span>
+      <span class="fc bl"></span><span class="fc br"></span>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="hero-wreath">
+        <img src="assets/wreath.svg" alt="" />
+        <span class="hero-mono">
+          <span class="we">The wedding of</span>
+          <span class="ini">A &amp; S</span>
+        </span>
+      </div>
+      <p class="hero-label">Save the Date</p>
+      <h1 class="hero-names">Aditya <span class="amp">&amp;</span> Sravani</h1>
+      <p class="hero-sub">Hyderabad &middot; India</p>
+      <p class="hero-date">Sunday, 14 December 2026</p>
+      <a href="#welcome" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ===== WELCOME ===== -->
+    <section class="section" id="welcome">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">An Invitation</p>
+        <h2 class="sec-title">You're Invited</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+      </div>
+      <div class="panel reveal">
+        <p class="welcome-text">
+          Together with their families,<br/>
+          we joyfully invite you to share in<br/>
+          the celebration of our wedding<br/>
+          as we begin our journey together.
+        </p>
+        <div class="families">
+          <div class="fam">
+            <span class="role">The Groom</span>
+            <h3>Aditya</h3>
+            <p>Son of Mr. &amp; Mrs. Rama Rao</p>
+          </div>
+          <span class="fam-knot">&amp;</span>
+          <div class="fam">
+            <span class="role">The Bride</span>
+            <h3>Sravani</h3>
+            <p>Daughter of Mr. &amp; Mrs. Surya Narayana</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OUR STORY ===== -->
+    <section class="section" id="story">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Our Journey</p>
+        <h2 class="sec-title">Our Story</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+      </div>
+      <div class="story-grid">
+        <div class="story-card reveal">
+          <span class="story-ic">&#10047;</span>
+          <div><h3>How We Met</h3><span class="sub">2019</span><p>A chance meeting between two families that quietly grew into a lifetime of laughter.</p></div>
+        </div>
+        <div class="story-card reveal">
+          <span class="story-ic">&#9829;</span>
+          <div><h3>The Proposal</h3><span class="sub">2025</span><p>Under a sky full of stars, one simple question changed everything.</p></div>
+        </div>
+        <div class="story-card reveal">
+          <span class="story-ic">&#10070;</span>
+          <div><h3>Forever Begins</h3><span class="sub">2026</span><p>Now, surrounded by everyone we love, we say "I do".</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COUNTDOWN ===== -->
+    <section class="section" id="countdown">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Counting Down</p>
+        <h2 class="sec-title">Until We Say I Do</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+      </div>
+      <div class="countdown reveal">
+        <div class="cd-box"><span id="cdDays">00</span><label>Days</label></div>
+        <div class="cd-box"><span id="cdHours">00</span><label>Hours</label></div>
+        <div class="cd-box"><span id="cdMins">00</span><label>Minutes</label></div>
+        <div class="cd-box"><span id="cdSecs">00</span><label>Seconds</label></div>
+      </div>
+    </section>
+
+    <!-- ===== SAVE THE DATE / SCRATCH ===== -->
+    <section class="section" id="scratch">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">A Little Surprise</p>
+        <h2 class="sec-title">Scratch to Reveal</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+        <p class="sec-note">Scratch the card to unveil our wedding date</p>
+      </div>
+      <div class="scratch-card reveal" id="scratchCard">
+        <div class="scratch-reveal">
+          <span class="sr-deco">Save the Date</span>
+          <span class="sr-day">Sunday</span>
+          <span class="sr-date">14</span>
+          <span class="sr-month">December 2026</span>
+          <span class="sr-time">Muhurtham &middot; 7:30 PM</span>
+        </div>
+        <canvas class="scratch-canvas" id="scratchCanvas"></canvas>
+        <span class="scratch-hint" id="scratchHint">Scratch here &#9757;</span>
+      </div>
+      <button class="reset-scratch reveal" id="resetScratch">Reveal Again</button>
+    </section>
+
+    <!-- ===== EVENTS ===== -->
+    <section class="section" id="events">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">The Celebrations</p>
+        <h2 class="sec-title">Wedding Events</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+      </div>
+      <div class="events">
+        <div class="event reveal">
+          <span class="event-ic">&#10047;</span>
+          <div class="event-body"><h3>Mehendi</h3><span class="when">12 Dec 2026 &middot; 4:00 PM</span><p>Henna, music and laughter to begin the celebrations.</p></div>
+        </div>
+        <div class="event reveal">
+          <span class="event-ic">&#9728;</span>
+          <div class="event-body"><h3>Haldi</h3><span class="when">13 Dec 2026 &middot; 10:00 AM</span><p>A joyful morning of turmeric blessings and warmth.</p></div>
+        </div>
+        <div class="event reveal">
+          <span class="event-ic">&#9834;</span>
+          <div class="event-body"><h3>Sangeet</h3><span class="when">13 Dec 2026 &middot; 7:00 PM</span><p>An evening of dance, song and family festivities.</p></div>
+        </div>
+        <div class="event feature reveal">
+          <span class="event-ic">&#10086;</span>
+          <div class="event-body"><h3>Wedding Ceremony</h3><span class="when">14 Dec 2026 &middot; 7:30 PM</span><p>The sacred vows, witnessed by all those we love.</p></div>
+        </div>
+        <div class="event reveal">
+          <span class="event-ic">&#10038;</span>
+          <div class="event-body"><h3>Reception</h3><span class="when">15 Dec 2026 &middot; 8:00 PM</span><p>Dinner, music and celebration late into the night.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VENUE ===== -->
+    <section class="section" id="venue">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Where</p>
+        <h2 class="sec-title">The Venue</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+      </div>
+      <div class="panel venue-card reveal">
+        <h3>Sri Kalyana Mandapam</h3>
+        <p>Jubilee Hills, Hyderabad,<br/>Telangana 500033, India</p>
+        <a class="venue-btn" href="https://maps.google.com/?q=Jubilee+Hills+Hyderabad" target="_blank" rel="noopener">Open in Maps</a>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="section" id="gallery">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Memories</p>
+        <h2 class="sec-title">Moments</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+      </div>
+      <div class="gallery">
+        <div class="g-item reveal"><img src="assets/gallery/g3.jpg" alt="" loading="lazy" /></div>
+        <div class="g-item reveal"><img src="assets/gallery/g2.jpg" alt="" loading="lazy" /></div>
+        <div class="g-item reveal"><img src="assets/gallery/g4.jpg" alt="" loading="lazy" /></div>
+        <div class="g-item reveal"><img src="assets/gallery/g1.jpg" alt="" loading="lazy" /></div>
+        <div class="g-item reveal"><img src="assets/gallery/g5.jpg" alt="" loading="lazy" /></div>
+        <div class="g-item reveal"><img src="assets/gallery/g6.jpg" alt="" loading="lazy" /></div>
+      </div>
+      <p class="sec-note">Replace these with your favourite photographs.</p>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Get in Touch</p>
+        <h2 class="sec-title">For Enquiries</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <p class="c-role">Groom's Family</p>
+          <h3>Mr. Rama Rao</h3>
+          <a href="tel:+919000000000">+91 90000 00000</a>
+        </div>
+        <div class="contact-card reveal">
+          <p class="c-role">Bride's Family</p>
+          <h3>Mr. Surya Narayana</h3>
+          <a href="tel:+919111111111">+91 91111 11111</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RSVP ===== -->
+    <section class="section" id="rsvp">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Kindly Respond</p>
+        <h2 class="sec-title">Will You Join Us?</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+      </div>
+      <form class="rsvp-form reveal" id="rsvpForm">
+        <input type="text" name="name" placeholder="Your name" required />
+        <input type="number" name="guests" placeholder="Number of guests" min="1" max="20" required />
+        <select name="attending" required>
+          <option value="" disabled selected>Will you attend?</option>
+          <option value="yes">Joyfully accept</option>
+          <option value="no">Regretfully decline</option>
+        </select>
+        <textarea name="message" placeholder="A note for the couple..." rows="3"></textarea>
+        <button type="submit" class="rsvp-btn">Send RSVP</button>
+        <p class="rsvp-thanks" id="rsvpThanks">Thank you! We can't wait to celebrate with you.</p>
+      </form>
+    </section>
+
+    <!-- ===== BLESSING ===== -->
+    <section class="section" id="blessing">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">A Blessing</p>
+        <h2 class="sec-title">With Love</h2>
+        <img src="assets/divider.svg" class="divider" alt="" />
+      </div>
+      <div class="blessing-card reveal">
+        <p class="bl-deco">&#10086;</p>
+        <p class="bl-te">"Two souls, one journey —<br/>bound by love, blessed by family,<br/>and guided by the stars."</p>
+        <p class="bl-en">With love &amp; blessings from both families</p>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <img src="assets/divider.svg" class="f-deco" alt="" />
+      <p class="f-bless">See you there</p>
+      <h2 class="f-names">Aditya &amp; Sravani</h2>
+      <p class="f-date">14 · 12 · 2026</p>
+      <p class="f-thanks">Hyderabad, India &middot; #AdityaWedsSravani</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

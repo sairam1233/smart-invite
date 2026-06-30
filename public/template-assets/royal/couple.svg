@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 330" fill="none">
+  <defs>
+    <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7c873"/>
+      <stop offset="1" stop-color="#bd8f30"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ================= GROOM (left) ================= -->
+  <g fill="url(#gd)">
+    <!-- turban dome -->
+    <path d="M72 56 Q92 24 112 54 Q109 61 102 58 Q92 48 81 58 Q75 61 72 56 Z"/>
+    <!-- kalgi feather -->
+    <path d="M104 51 Q110 33 115 51 Q109 47 104 51 Z"/>
+    <!-- head + neck -->
+    <circle cx="92" cy="63" r="15"/>
+    <rect x="86" y="75" width="12" height="9"/>
+    <!-- sherwani torso -->
+    <path d="M72 85 Q92 76 112 85 L116 106 L110 110 L108 192 Q92 199 76 192 L74 110 L68 106 Z"/>
+    <!-- left arm at side -->
+    <path d="M74 91 Q64 108 67 150 Q69 156 75 154 Q75 114 80 101 Z"/>
+    <!-- right arm at side -->
+    <path d="M110 91 Q120 108 117 150 Q115 156 109 154 Q109 114 104 101 Z"/>
+    <!-- legs (churidar) -->
+    <path d="M77 190 Q92 196 107 190 L105 202 L100 306 L90 306 L92 212 L84 306 L74 306 L79 202 Z"/>
+    <!-- feet -->
+    <path d="M72 306 h17 v7 h-19 q-2 -5 2 -7 Z"/>
+    <path d="M93 306 h15 q4 2 2 7 h-17 Z"/>
+  </g>
+  <g stroke="#946f22" stroke-width="1.4" fill="none" opacity=".85">
+    <path d="M85 84 L92 93 L99 84"/>
+    <path d="M92 93 L92 188"/>
+    <path d="M77 57 Q92 51 107 57"/>
+  </g>
+  <g fill="#946f22"><circle cx="92" cy="110" r="1.6"/><circle cx="92" cy="126" r="1.6"/><circle cx="92" cy="142" r="1.6"/></g>
+
+  <!-- ================= BRIDE (right) ================= -->
+  <g fill="url(#gd)">
+    <!-- low bun -->
+    <circle cx="178" cy="66" r="9"/>
+    <!-- jasmine string along bun -->
+    <circle cx="171" cy="74" r="2.6"/><circle cx="177" cy="77" r="2.6"/><circle cx="184" cy="74" r="2.6"/>
+    <!-- head + neck -->
+    <circle cx="164" cy="63" r="14"/>
+    <rect x="158" y="74" width="12" height="9"/>
+    <!-- saree blouse + skirt -->
+    <path d="M148 85 Q164 77 180 85 L186 112 L181 130 L193 306 Q164 317 135 306 L147 130 L142 112 Z"/>
+    <!-- pallu over shoulder, down front -->
+    <path d="M148 86 Q128 94 126 126 Q125 152 135 166 Q141 164 138 156 Q131 142 135 124 Q139 102 155 96 Q157 88 148 86 Z"/>
+    <!-- right arm at side -->
+    <path d="M180 92 Q190 108 187 150 Q185 156 179 154 Q179 114 174 101 Z"/>
+    <!-- feet -->
+    <path d="M151 306 h18 v7 h-20 q-2 -5 2 -7 Z"/>
+    <path d="M172 306 h15 q4 2 2 7 h-17 Z"/>
+  </g>
+  <g stroke="#946f22" stroke-width="1.2" fill="none" opacity=".8">
+    <path d="M154 152 L147 302 M165 152 L165 302 M176 152 L184 302"/>
+    <path d="M130 128 Q129 150 137 164"/>
+  </g>
+</svg>
