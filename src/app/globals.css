@@ -27,8 +27,8 @@
   --surface-inverse:  var(--color-obsidian);
 
   /* Typography — Families */
-  --font-body:        'Haffer VF', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display:     'Haffer XH', 'Instrument Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-body:        'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display:     'Instrument Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono:        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-hand:        'Caveat', cursive;
 
@@ -100,8 +100,8 @@ ul, ol { list-style: none; }
 .t-display {
   font-family: var(--font-display);
   font-size: clamp(80px, 12vw, 170px);
-  font-weight: 800;
-  line-height: 0.85;
+  font-weight: 700;
+  line-height: 0.88;
   letter-spacing: -0.06em;
   color: var(--color-ink);
 }
@@ -1096,9 +1096,9 @@ ul, ol { list-style: none; }
 
 .os-process-card--03 {
   background: var(--color-volt);
-  color: var(--color-ink);
+  color: #ffffff;
 }
-.os-process-card--03 .os-process-card__num { color: var(--color-obsidian); opacity: 0.2; }
+.os-process-card--03 .os-process-card__num { color: #ffffff; opacity: 0.4; }
 
 /* ─── Footer ───────────────────────────────────────────────────── */
 .os-footer {
