@@ -676,8 +676,8 @@ export default function PortfolioClient() {
           </div>
 
           <div className="os-footer__actions">
-            <a href="/login" className="btn-ink" style={{ borderRadius: "20px", padding: "10px 24px" }}>Dashboard</a>
-            <a href={waUrl()} target="_blank" rel="noopener" className="btn-vermillion" style={{ borderRadius: "20px", padding: "10px 24px", background: "var(--color-vermillion)", color: "#fff" }}>Get Started</a>
+            <a href="/login" className="btn-ink" style={{ borderRadius: "20px", padding: "10px 24px", whiteSpace: "nowrap" }}>Dashboard</a>
+            <a href={waUrl()} target="_blank" rel="noopener" className="btn-vermillion" style={{ borderRadius: "20px", padding: "10px 24px", background: "var(--color-vermillion)", color: "#fff", whiteSpace: "nowrap" }}>Get Started</a>
             
             <a href="#" className="os-footer__social" aria-label="LinkedIn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>

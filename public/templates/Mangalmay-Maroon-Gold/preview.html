@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mangalmay Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Custom overrides for the 3:4 preview card */
+  body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #6c1228;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  .intro, #intro {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    gap: 16px;
+  }
+  .intro-card {
+    position: relative;
+    /* Made it SMALLER and elegantly proportioned */
+    width: 100%;
+    max-width: 220px;
+    height: 280px;
+    border: 1px solid rgba(220, 185, 95, 0.4);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .ic-corner {
+    position: absolute;
+    width: 24px; height: 24px;
+    opacity: 0.8;
+  }
+  .ic-tl { top: -6px; left: -6px; }
+  .ic-tr { top: -6px; right: -6px; transform: rotate(90deg); }
+  .ic-bl { bottom: -6px; left: -6px; transform: rotate(-90deg); }
+  .ic-br { bottom: -6px; right: -6px; transform: rotate(180deg); }
+  
+  .intro-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+  .intro-ganesha {
+    width: 40px;
+    margin-bottom: 4px;
+  }
+  .intro-mantra {
+    font-family: 'Jost', sans-serif;
+    font-size: 8px;
+    color: var(--gold-l);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .intro-bless {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    font-style: italic;
+    color: #e8d0a8;
+    margin-top: 2px;
+  }
+  .intro-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    color: var(--gold);
+    margin: 6px 0;
+    line-height: 1;
+  }
+  .intro-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: 7px;
+    color: var(--gold-d);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+  .intro-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #fff;
+  }
+  .intro-names em {
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+    font-size: 20px;
+    margin: 0 2px;
+  }
+  .open-btn {
+    background: transparent;
+    border: 1px solid var(--gold-l);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold-l);
+    font-weight: 500;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body class="locked">
+  <div class="intro">
+    <div class="intro-card">
+      <img class="ic-corner ic-tl" src="assets/corner.svg" alt="">
+      <img class="ic-corner ic-tr" src="assets/corner.svg" alt="">
+      <img class="ic-corner ic-bl" src="assets/corner.svg" alt="">
+      <img class="ic-corner ic-br" src="assets/corner.svg" alt="">
+      <div class="intro-inner">
+        <img class="intro-ganesha" src="assets/ganesha.svg" alt="Shree Ganesha">
+        <span class="intro-mantra">|| Shree Ganeshaya Namah ||</span>
+        <span class="intro-bless">With the blessings of our families</span>
+        <h1 class="intro-title">Mangalmay</h1>
+        <span class="intro-sub">W E D D I N G&nbsp;&nbsp;I N V I T A T I O N</span>
+        <span class="intro-names">Aarav <em>&amp;</em> Ananya</span>
+      </div>
+    </div>
+    <button class="open-btn">Open Invitation</button>
+  </div>
+</body>
+</html>

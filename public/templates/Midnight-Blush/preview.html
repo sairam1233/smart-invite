@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<title>Midnight Blush Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #181818;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .preview-card {
+    position: relative;
+    width: 220px;
+    height: 320px;
+    background: #181818;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; text-align: center;
+    box-sizing: border-box;
+  }
+  
+  .intro-mono { font-family: 'Jost', sans-serif; font-size: 14px; color: #f4e8df; letter-spacing: 4px; margin-bottom: 8px; }
+  .intro-kicker { font-family: 'Jost', sans-serif; font-size: 8px; color: #a49182; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+  
+  .intro-arch { position: relative; display: flex; align-items: center; justify-content: center; width: 160px; height: 160px; margin-bottom: 12px; }
+  .intro-archline { position: absolute; width: 100%; height: 100%; opacity: 0.8; }
+  .intro-names { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 20px; }
+  .intro-names span { font-family: 'DM Serif Display', serif; font-size: 24px; color: #f4e8df; line-height: 1.1; }
+  .intro-names em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: #a49182; margin: 4px 0; }
+  
+  .intro-date { font-family: 'Jost', sans-serif; font-size: 8px; color: #a49182; letter-spacing: 1px; margin-bottom: 16px; text-transform: uppercase; }
+  
+  .intro-btn {
+    background: transparent; color: #f4e8df; border: 1px solid rgba(244,232,223,0.4); padding: 8px 18px;
+    border-radius: 20px; font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 400; text-transform: uppercase; letter-spacing: 1px;
+    cursor: pointer; transition: all 0.3s ease;
+  }
+</style>
+</head>
+<body>
+  <div class="preview-card">
+    <p class="intro-mono">A &middot; S</p>
+    <p class="intro-kicker">Save the Date</p>
+    <div class="intro-arch">
+      <img src="assets/arch-draw.svg" alt="" class="intro-archline"/>
+      <div class="intro-names">
+        <span>Aditya</span>
+        <em>and</em>
+        <span>Sravani</span>
+      </div>
+    </div>
+    <p class="intro-date">14 . 12 . 2026 &nbsp;·&nbsp; Hyderabad</p>
+    <button class="intro-btn">Open Invitation</button>
+  </div>
+</body>
+</html>

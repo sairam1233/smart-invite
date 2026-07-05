@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amethyst Pearl Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Mulish:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--plum);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .preview-card {
+    position: relative;
+    width: 240px;
+    height: 340px;
+    background: var(--plum);
+    border: 1px solid var(--magenta);
+    border-radius: 140px 140px 12px 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .archcard-content { z-index: 2; display: flex; flex-direction: column; align-items: center; }
+  .kicker { font-family: 'Mulish', sans-serif; font-size: 8px; color: var(--gold-l); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .names { font-family: 'Pinyon Script', cursive; font-size: 32px; color: #fff; line-height: 1; margin-bottom: 4px; }
+  .names .amp { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--gold); margin: 0 4px; }
+  .subnames { font-family: 'Mulish', sans-serif; font-size: 6px; color: rgba(255,255,255,0.7); max-width: 180px; }
+  .cover-rule { display: flex; align-items: center; margin: 12px 0; width: 120px; }
+  .cover-rule span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-l), transparent); }
+  .cover-rule img { width: 16px; margin: 0 8px; opacity: 0.8; }
+  .cover-date { font-family: 'Cormorant Garamond', serif; font-size: 10px; color: #fff; margin-bottom: 16px; }
+  .cover-date b { color: var(--gold-l); font-weight: 500; font-size: 12px; }
+  .open-btn {
+    background: var(--gold-d); color: var(--plum); border: none; padding: 6px 16px;
+    border-radius: 20px; font-family: 'Mulish', sans-serif; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+  <div class="preview-card">
+    <div class="archcard-content">
+      <p class="kicker">The families of</p>
+      <h1 class="names"><span>Aditya</span><span class="amp">&amp;</span><span>Sravani</span></h1>
+      <p class="subnames">D/o Sri Ramesh &amp; Smt. Lalitha &nbsp;·&nbsp; S/o Sri Suresh &amp; Smt. Padma</p>
+      <div class="cover-rule"><span></span><img src="assets/mandala-small.svg" alt=""><span></span></div>
+      <p class="cover-date">request the honour of your presence<br><b>14 December 2026</b></p>
+      <button class="open-btn">Open Invitation</button>
+    </div>
+  </div>
+</body>
+</html>

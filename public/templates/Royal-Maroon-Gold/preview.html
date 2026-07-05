@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Royal Maroon Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Custom overrides for the 3:4 preview card */
+  body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #3c0915; /* Background behind envelope */
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  .intro, #intro {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+  }
+  .env-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 200px; /* Made it SMALLER so it looks elegant */
+    gap: 16px;
+  }
+  .envelope {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #6c1228;
+    border-radius: 8px;
+    border: 1px solid rgba(202,162,74, 0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .env-letter {
+    background: #fdfaf3;
+    width: 85%;
+    height: 90%;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    transform: translateY(-10%); /* Peek out */
+  }
+  .l-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: 7px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #886a34;
+    margin-bottom: 2px;
+  }
+  .l-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: #6c1228;
+    font-weight: 600;
+  }
+  .l-date {
+    font-family: 'Jost', sans-serif;
+    font-size: 7px;
+    color: #444;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 60%;
+    z-index: 2;
+  }
+  .env-seal {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px; height: 32px; /* Smaller seal */
+    background: radial-gradient(circle at top left, #dfc172, #a47d2a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3), inset 0 0 5px rgba(0,0,0,0.2);
+    z-index: 3;
+  }
+  .env-seal span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: #3e2601;
+    font-weight: 600;
+  }
+  .intro-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .ic-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #e8d0a8;
+    margin-bottom: 8px;
+  }
+  .open-btn {
+    background: linear-gradient(135deg, #dfc172, #c79a3b);
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #3e2601;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <div class="env-wrap">
+      <div class="envelope">
+        <div class="env-letter">
+          <span class="l-sub">Together with their families</span>
+          <span class="l-names">Aditya &amp; Sravani</span>
+          <span class="l-date">14 December 2026</span>
+        </div>
+        <div class="env-flap">
+          <svg viewBox="0 0 300 100" preserveAspectRatio="none" style="width:100%; height:100%">
+            <polygon points="0,0 300,0 150,92" fill="#6c1228" stroke="#caa24a" stroke-width="2"/>
+            <polygon points="10,4 290,4 150,82" fill="none" stroke="rgba(202,162,74,.4)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="env-seal"><span>A&amp;S</span></div>
+      </div>
+      <div class="intro-cta">
+        <span class="ic-line">You are cordially invited</span>
+        <button class="open-btn">Open Invitation</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

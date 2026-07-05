@@ -40,16 +40,25 @@ function CardContent({ t }: { t: any }) {
           Click to open interactive preview.
         </p>
       </div>
-      <div className="ts-card__img-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.1)', overflow: 'hidden' }}>
-        <img 
-          src={`/template-previews/${t.folder}.png`} 
-          alt={`${t.name} Preview`}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.95 }}
-          onError={(e) => {
-            e.currentTarget.style.display = 'none';
+      <div className="ts-card__img-wrap" style={{ position: 'relative', overflow: 'hidden', background: 'transparent' }}>
+        <iframe 
+          src={`/templates/${t.folder}/preview.html`}
+          style={{ 
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%', 
+            height: '100%', 
+            border: 'none',
+            display: 'block',
+            pointerEvents: 'none'
           }}
+          title={`${t.name} Thumbnail`}
+          tabIndex={-1}
+          loading="lazy"
         />
-        <span style={{ color: textColor, opacity: 0.3, fontSize: "12px", position: 'absolute', zIndex: -1 }}>Preview</span>
+        {/* Invisible overlay to catch all clicks so the card can still be swiped/clicked */}
+        <div style={{ position: 'absolute', inset: 0, zIndex: 10 }} />
       </div>
     </>
   );
@@ -192,8 +201,11 @@ export default function TemplateShowcase() {
               background: "rgba(0,0,0,0.9)",
               zIndex: 9999,
               display: "flex",
+              flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
+              gap: "24px",
+              padding: "24px"
             }}
           >
             <style>{`
@@ -208,12 +220,13 @@ export default function TemplateShowcase() {
                 position: relative;
                 overflow: hidden;
                 box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+                flex-shrink: 1;
               }
               .ts-preview-title { display: none; }
               @media (min-width: 768px) {
                 .ts-preview-frame {
-                  max-width: 414px;
-                  max-height: 850px;
+                  max-width: 340px;
+                  max-height: 700px;
                   border-radius: 40px;
                   border: 8px solid #222;
                 }
@@ -259,39 +272,41 @@ export default function TemplateShowcase() {
                 style={{ width: "100%", height: "100%", border: "none" }}
                 title={`Preview of ${previewTemplate.name}`}
               />
+            </motion.div>
 
-              {/* Floating Action Pill */}
-              <div style={{
-                position: "absolute",
-                bottom: "32px",
-                left: "50%",
-                transform: "translateX(-50%)",
-                display: "flex",
-                alignItems: "center",
-                gap: "16px",
-                background: "rgba(20,20,20,0.85)",
-                backdropFilter: "blur(12px)",
-                padding: "12px 12px 12px 24px",
-                borderRadius: "100px",
-                border: "1px solid rgba(255,255,255,0.1)",
-                boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
-                zIndex: 10,
-                width: "max-content",
-                maxWidth: "90%"
-              }}>
-                <span className="ts-preview-title" style={{ color: "#fff", fontWeight: 500, fontSize: "15px", whiteSpace: "nowrap" }}>
-                  {previewTemplate.name}
-                </span>
-                <a 
-                  href={`https://wa.me/919999999999?text=Hi, I would like to order the ${previewTemplate.name} template.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-volt"
-                  style={{ padding: "10px 24px", margin: 0, whiteSpace: "nowrap" }}
-                >
-                  Order on WhatsApp
-                </a>
-              </div>
+            {/* Floating Action Pill */}
+            <motion.div 
+              initial={{ y: 50, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 50, opacity: 0 }}
+              transition={{ type: "spring", damping: 20, stiffness: 150, delay: 0.1 }}
+              style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "16px",
+              background: "rgba(20,20,20,0.85)",
+              backdropFilter: "blur(12px)",
+              padding: "12px 12px 12px 24px",
+              borderRadius: "100px",
+              border: "1px solid rgba(255,255,255,0.1)",
+              boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
+              zIndex: 10,
+              width: "max-content",
+              maxWidth: "100%",
+              flexShrink: 0
+            }}>
+              <span className="ts-preview-title" style={{ color: "#fff", fontWeight: 500, fontSize: "15px", whiteSpace: "nowrap" }}>
+                {previewTemplate.name}
+              </span>
+              <a 
+                href={`https://wa.me/919999999999?text=Hi, I would like to order the ${previewTemplate.name} template.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-volt"
+                style={{ padding: "10px 24px", margin: 0, whiteSpace: "nowrap" }}
+              >
+                Order on WhatsApp
+              </a>
             </motion.div>
           </motion.div>
         )}
