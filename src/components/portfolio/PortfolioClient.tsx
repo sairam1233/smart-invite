@@ -7,7 +7,7 @@ import HeroCarousel from "./HeroCarousel";
 import TemplateShowcase from "./TemplateShowcase";
 
 /* ─── WhatsApp helper ──────────────────────────────────────────── */
-const WA_NUMBER = "910000000000";
+const WA_NUMBER = "919676621199";
 function waUrl(template?: string) {
   const msg = template
     ? `Hi, I want to order the *${template}* template.\n\nBride:\nGroom:\nDate:\nVenue:\nTheme:`
