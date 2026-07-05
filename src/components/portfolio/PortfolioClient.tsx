@@ -338,7 +338,7 @@ export default function PortfolioClient() {
             {/* CTAs */}
             <div className="os-hero__cta">
               <a href={waUrl()} target="_blank" rel="noopener" className="btn-volt">Get started →</a>
-              <Link href="/templates" className="btn-ghost">Browse templates</Link>
+              <a href="#templates" className="btn-ghost">Browse templates</a>
             </div>
 
             {/* Card fan — true Ferris-wheel arc */}
