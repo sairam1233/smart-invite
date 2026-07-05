@@ -15,7 +15,7 @@
   --color-charcoal:    #312e2e;
   --color-ink:         #201d1d;
   --color-obsidian:    #151313;
-  --color-volt:        #a1ff62;
+  --color-volt:        #FF4333;
   --color-ultraviolet: #6840ff;
   --color-vermillion:  #f84131;
 
@@ -155,7 +155,7 @@ ul, ol { list-style: none; }
   display: inline-flex; align-items: center; gap: 6px;
   padding: var(--spacing-8) var(--spacing-20);
   background: var(--color-volt);
-  color: var(--color-ink);
+  color: #ffffff;
   font-family: var(--font-body);
   font-size: var(--text-body-sm);
   font-weight: 700;
@@ -218,7 +218,7 @@ ul, ol { list-style: none; }
   display: inline-flex; align-items: center; gap: 4px;
   padding: 3px var(--spacing-8);
   background: var(--color-volt);
-  color: var(--color-ink);
+  color: #ffffff;
   font-family: var(--font-mono);
   font-size: var(--text-mono-label);
   font-weight: 700;
@@ -328,7 +328,7 @@ ul, ol { list-style: none; }
   position: absolute;
   top: 0; left: 0; width: 100%;
   background: var(--color-volt);
-  color: var(--color-ink);
+  color: #ffffff;
   font-family: var(--font-mono);
   font-size: 11px;
   text-transform: uppercase;
@@ -662,7 +662,7 @@ ul, ol { list-style: none; }
   gap: 4px;
   margin-top: var(--spacing-16);
   background: var(--color-volt);
-  color: var(--color-ink);
+  color: #ffffff;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
