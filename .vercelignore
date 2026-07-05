@@ -1,0 +1,6 @@
+Template_Sources/
+node_modules/
+.next/
+*.psd
+*.ai
+*.fig
