@@ -9,19 +9,19 @@ const CATEGORIES = ["All", "Modern", "Traditional", "Baby Shower"];
 const TEMPLATES = [
   // Modern
   { cat: "Modern",      name: "Aanya & Arjun Premium",label: "Premium",      folder: "Aanya-Arjun-Premium", color: "#320b20", theme: "dark" },
-  { cat: "Modern",      name: "Midnight & Blush",  label: "Modern",      folder: "Midnight-Blush", color: "#18181B", theme: "dark" },
-  { cat: "Modern",      name: "Botanical Bliss",   label: "Floral",      folder: "botanical-wedding-invite", color: "#DCFCE7", theme: "light" },
-  { cat: "Modern",      name: "Azure & Gold",      label: "Elegant",     folder: "Azure-Gold",     color: "#1E3A8A", theme: "dark" },
-  { cat: "Modern",      name: "Amethyst & Pearl",  label: "Romantic",    folder: "Amethyst-Pearl", color: "#6D28D9", theme: "dark" },
+  { cat: "Modern",      name: "Midnight & Blush",  label: "Modern",      folder: "Midnight-Blush", color: "#181818", theme: "dark" },
+  { cat: "Modern",      name: "Botanical Bliss",   label: "Floral",      folder: "botanical-wedding-invite", color: "#143b2d", theme: "dark" },
+  { cat: "Modern",      name: "Azure & Gold",      label: "Elegant",     folder: "Azure-Gold",     color: "#1a2b56", theme: "dark" },
+  { cat: "Modern",      name: "Amethyst & Pearl",  label: "Romantic",    folder: "Amethyst-Pearl", color: "#2a0c22", theme: "dark" },
   // Traditional
-  { cat: "Traditional", name: "Marigold & Sage",   label: "Classic",     folder: "Marigold-Sage",  color: "#FEF08A", theme: "light" },
-  { cat: "Traditional", name: "Mangalmay Maroon",  label: "Royal",       folder: "Mangalmay-Maroon-Gold", color: "#831843", theme: "dark" },
-  { cat: "Traditional", name: "Niraja Navy",       label: "Elegant",     folder: "Niraja-Navy-Wedding", color: "#172554", theme: "dark" },
-  { cat: "Traditional", name: "Telugu Vivaham",    label: "Telugu",      folder: "telugu-wedding-invitation", color: "#9F1239", theme: "dark" },
-  { cat: "Traditional", name: "Vrindavan 3D",      label: "Premium",     folder: "Vrindavan-3D-Wedding", color: "#064E3B", theme: "dark" },
-  { cat: "Traditional", name: "Royal Maroon & Gold",label: "Luxury",     folder: "Royal-Maroon-Gold", color: "#450A0A", theme: "dark" },
+  { cat: "Traditional", name: "Marigold & Sage",   label: "Classic",     folder: "Marigold-Sage",  color: "#1b402e", theme: "dark" },
+  { cat: "Traditional", name: "Mangalmay Maroon",  label: "Royal",       folder: "Mangalmay-Maroon-Gold", color: "#5a1320", theme: "dark" },
+  { cat: "Traditional", name: "Niraja Navy",       label: "Elegant",     folder: "Niraja-Navy-Wedding", color: "#111a3b", theme: "dark" },
+  { cat: "Traditional", name: "Telugu Vivaham",    label: "Telugu",      folder: "telugu-wedding-invitation", color: "#8b1c2b", theme: "dark" },
+  { cat: "Traditional", name: "Vrindavan 3D",      label: "Premium",     folder: "Vrindavan-3D-Wedding", color: "#143d2c", theme: "dark" },
+  { cat: "Traditional", name: "Royal Maroon & Gold",label: "Luxury",     folder: "Royal-Maroon-Gold", color: "#3c0915", theme: "dark" },
   // Baby Shower
-  { cat: "Baby Shower", name: "Twinkle Baby",      label: "Soft",        folder: "Twinkle-Baby-Birthday", color: "#FCE7F3", theme: "light" },
+  { cat: "Baby Shower", name: "Twinkle Baby",      label: "Soft",        folder: "Twinkle-Baby-Birthday", color: "#0f1c3f", theme: "dark" },
 ];
 
 function CardContent({ t }: { t: any }) {
