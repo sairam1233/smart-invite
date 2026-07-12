@@ -178,10 +178,140 @@ const serviceSchema = {
   },
 };
 
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Smart Invites",
+  image: `${BASE_URL}/og-image.jpg`,
+  url: BASE_URL,
+  telephone: "+91-9676621199",
+  priceRange: "₹699 - ₹2999",
+  description:
+    "Premium animated digital invitation service for weddings, baby showers, birthdays, and engagements in India.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    addressCountry: "IN",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 17.385044,
+    longitude: 78.486671,
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "21:00",
+  },
+  sameAs: [],
+  servesCuisine: undefined,
+  areaServed: [
+    { "@type": "Country", name: "India" },
+    { "@type": "City", name: "Hyderabad" },
+    { "@type": "City", name: "Bengaluru" },
+    { "@type": "City", name: "Mumbai" },
+    { "@type": "City", name: "Delhi" },
+    { "@type": "City", name: "Chennai" },
+  ],
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Order a Digital Invitation from Smart Invites",
+  description: "Order a premium animated digital invitation for your wedding, birthday, or celebration in 3 simple steps.",
+  totalTime: "PT24H",
+  estimatedCost: {
+    "@type": "MonetaryAmount",
+    currency: "INR",
+    value: "699",
+  },
+  step: [
+    {
+      "@type": "HowToStep",
+      name: "Choose Your Template",
+      text: "Browse our collection of 50+ premium animated templates crafted for weddings, baby showers, birthdays, and engagements. Pick the one that matches your style.",
+      position: 1,
+    },
+    {
+      "@type": "HowToStep",
+      name: "Share Your Details on WhatsApp",
+      text: "Send us your names, event date, venue, and any custom details via WhatsApp at +91 9676621199. Our designers will personalise everything for you.",
+      position: 2,
+    },
+    {
+      "@type": "HowToStep",
+      name: "Receive and Share Your Invitation",
+      text: "Within 24 hours, receive your unique invitation link. Share it directly on WhatsApp, Instagram, or email. Track RSVPs in real time from your dashboard.",
+      position: 3,
+    },
+  ],
+};
+
+const productListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Smart Invites Digital Invitation Packages",
+  description: "Premium animated digital invitation packages for weddings and celebrations",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      item: {
+        "@type": "Product",
+        name: "Wedding Digital Invitation",
+        description: "Premium animated wedding invitation with RSVP tracking, background music, and Google Maps integration.",
+        offers: {
+          "@type": "Offer",
+          price: "1499",
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          seller: { "@type": "Organization", name: "Smart Invites" },
+        },
+      },
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      item: {
+        "@type": "Product",
+        name: "Birthday Digital Invitation",
+        description: "Animated birthday invitation website with music and RSVP tracking.",
+        offers: {
+          "@type": "Offer",
+          price: "699",
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          seller: { "@type": "Organization", name: "Smart Invites" },
+        },
+      },
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      item: {
+        "@type": "Product",
+        name: "Baby Shower Digital Invitation",
+        description: "Beautiful animated baby shower invitation with RSVP and music.",
+        offers: {
+          "@type": "Offer",
+          price: "999",
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          seller: { "@type": "Organization", name: "Smart Invites" },
+        },
+      },
+    },
+  ],
+};
+
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 
 const GA_MEASUREMENT_ID = "G-YYG55P6XXE";
+
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -204,6 +334,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }}
         />
       </head>
       <body>

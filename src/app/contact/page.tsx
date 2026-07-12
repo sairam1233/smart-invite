@@ -1,5 +1,17 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: "Contact Smart Invites — WhatsApp & Email Support",
+  description: "Get in touch with Smart Invites for digital wedding invitations, birthday cards, and more. Chat on WhatsApp +91 9676621199 or email hello@smartinvite.in. Quick responses guaranteed.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact Smart Invites",
+    description: "Chat with us on WhatsApp for your digital invitation. Quick turnaround, premium design.",
+    url: "/contact",
+  },
+};
 
 export default function ContactPage() {
   return (

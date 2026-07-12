@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+public/templates/**/node_modules
+public/templates/**/package-lock.json
 /.pnp
 .pnp.*
 .yarn/*

@@ -1,5 +1,17 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: "About Smart Invites — Our Story & Mission",
+  description: "Smart Invites is a premium digital invitation platform based in India. We create beautiful animated wedding, birthday, and celebration invites shared via WhatsApp. Learn our story.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Smart Invites — Our Story & Mission",
+    description: "Premium animated digital invitations for modern celebrations. Learn about the team behind Smart Invites.",
+    url: "/about",
+  },
+};
 
 export default function AboutPage() {
   return (

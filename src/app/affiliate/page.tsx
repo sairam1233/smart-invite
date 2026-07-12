@@ -1,5 +1,17 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: "Affiliate Program — Earn with Smart Invites",
+  description: "Join the Smart Invites affiliate program. Earn 20% commission on every digital invitation sold. Perfect for wedding photographers, event planners, and lifestyle bloggers in India.",
+  alternates: { canonical: "/affiliate" },
+  openGraph: {
+    title: "Smart Invites Affiliate Program — Earn 20% Commission",
+    description: "Earn money by referring customers to Smart Invites. Ideal for event planners and wedding professionals.",
+    url: "/affiliate",
+  },
+};
 
 export default function AffiliatePage() {
   return (
