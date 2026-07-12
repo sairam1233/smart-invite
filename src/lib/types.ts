@@ -90,6 +90,25 @@ export interface InviteData {
   features?: InviteFeatures;
   meta?: InviteMeta;
 
+  // ── SaaS metadata (set by admin, never by clients) ────────────────────────
+  /** Gates public rendering — only "active" invites are visible to guests */
+  status?: "draft" | "active" | "expired";
+  /** Firebase Auth UID of the client who owns this invitation */
+  clientUid?: string;
+  /** ISO timestamps managed server-side */
+  createdAt?: string;
+  updatedAt?: string;
+  paidAt?: string;
+  /** Aggregate counters — incremented via FieldValue.increment, never client writes */
+  viewCount?: number;
+  rsvpCount?: number;
+  /** Counter maps: { byDay: {"20260712": 5}, byDevice: {"mobile": 12}, byCity: {"Hyderabad": 8} } */
+  views?: {
+    byDay?: Record<string, number>;
+    byDevice?: Record<string, number>;
+    byCity?: Record<string, number>;
+  };
+
   /** Catch-all for template-specific extra fields */
   [key: string]: unknown;
 }

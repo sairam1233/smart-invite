@@ -12,12 +12,11 @@ export const TEMPLATE_SLUGS = [
   "wedding-royal",
   "wedding-mangalmay",
   "wedding-midnight-blush",
-  "wedding-amethyst-pearl",
-  "wedding-azure-gold",
-  "wedding-marigold-sage",
   "birthday-twinkle",
-  "engagement-classic",
   "wedding-aanya-arjun",
+  // NOTE: wedding-amethyst-pearl, wedding-azure-gold, wedding-marigold-sage,
+  // engagement-classic are in TEMPLATE_CATALOGUE (display only) but have no
+  // component file yet — loadTemplate returns null for these → page 404s safely.
 ] as const;
 
 export type TemplateSlug = (typeof TEMPLATE_SLUGS)[number];

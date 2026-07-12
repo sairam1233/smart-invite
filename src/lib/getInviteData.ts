@@ -1,71 +1,80 @@
-import path from "path";
-import fs from "fs";
+/**
+ * Invite data layer — Phase 1 (Firestore).
+ * Reads from Firestore via Admin SDK + Next.js cache.
+ * writeInviteData moved to /api/admin/publish (Phase 2).
+ *
+ * AUDIT A1: Replaced broken filesystem reads (Vercel serverless has no writable FS).
+ * AUDIT A8: Only "active" invites render publicly; draft/expired return null → page 404s.
+ * AUDIT B4: Cached per-slug so guest views don't burn Firestore read quota.
+ */
+import { adminDb } from "@/lib/firebase/admin";
+import { unstable_cache } from "next/cache";
 import type { InviteData } from "./types";
 
-const DATA_DIR = path.join(process.cwd(), "data", "customers");
+// ─── Internal fetch (un-cached) ──────────────────────────────────────────────
 
-/**
- * Load invite data for a given slug.
- * Returns null if not found.
- */
-export async function getInviteData(slug: string): Promise<InviteData | null> {
+async function fetchInviteFromFirestore(slug: string): Promise<InviteData | null> {
   try {
-    const filePath = path.join(DATA_DIR, `${slug}.json`);
-    if (!fs.existsSync(filePath)) return null;
-    const raw = fs.readFileSync(filePath, "utf-8");
-    return JSON.parse(raw) as InviteData;
-  } catch {
+    const snap = await adminDb().collection("invitations").doc(slug).get();
+    if (!snap.exists) return null;
+    const d = snap.data()!;
+    // Only "active" invites are visible to guests (AUDIT A8)
+    if (d.status !== "active") return null;
+    return d as InviteData;
+  } catch (err) {
+    console.error(`[getInviteData] Firestore error for slug "${slug}":`, err);
     return null;
   }
 }
 
-/**
- * List all customer slugs (for generateStaticParams).
- */
-export async function getAllInviteSlugs(): Promise<
-  { template: string; slug: string }[]
-> {
-  try {
-    if (!fs.existsSync(DATA_DIR)) return [];
-    const files = fs.readdirSync(DATA_DIR).filter((f) => f.endsWith(".json"));
-    const params: { template: string; slug: string }[] = [];
+// ─── Public API ───────────────────────────────────────────────────────────────
 
-    for (const file of files) {
-      const raw = fs.readFileSync(path.join(DATA_DIR, file), "utf-8");
-      const data = JSON.parse(raw) as InviteData;
-      if (data.slug && data.template) {
-        params.push({ template: data.template, slug: data.slug });
-      }
-    }
-    return params;
-  } catch {
+/**
+ * Load invite data for a given slug.
+ * Cached per-slug for 1 hour (revalidated by revalidateTag on admin edits).
+ * Returns null if not found OR if status !== "active".
+ */
+export function getInviteData(slug: string): Promise<InviteData | null> {
+  return unstable_cache(
+    () => fetchInviteFromFirestore(slug),
+    ["invite", slug],
+    { tags: [`invite:${slug}`], revalidate: 3600 }
+  )();
+}
+
+/**
+ * List all active invite slugs (used by generateStaticParams).
+ * No cache — runs at build time only.
+ */
+export async function getAllInviteSlugs(): Promise<{ template: string; slug: string }[]> {
+  try {
+    const snap = await adminDb()
+      .collection("invitations")
+      .where("status", "==", "active")
+      .get();
+    return snap.docs.map((doc) => {
+      const d = doc.data();
+      return { template: d.template as string, slug: doc.id };
+    });
+  } catch (err) {
+    console.error("[getAllInviteSlugs] Firestore error:", err);
     return [];
   }
 }
 
 /**
- * List all invites (for admin dashboard).
+ * List ALL invites regardless of status (admin dashboard only).
+ * No cache — always fresh.
  */
 export async function getAllInvites(): Promise<InviteData[]> {
   try {
-    if (!fs.existsSync(DATA_DIR)) return [];
-    const files = fs.readdirSync(DATA_DIR).filter((f) => f.endsWith(".json"));
-    return files.map((file) => {
-      const raw = fs.readFileSync(path.join(DATA_DIR, file), "utf-8");
-      return JSON.parse(raw) as InviteData;
-    });
-  } catch {
+    const snap = await adminDb()
+      .collection("invitations")
+      .orderBy("createdAt", "desc")
+      .get();
+    return snap.docs.map((doc) => doc.data() as InviteData);
+  } catch (err) {
+    console.error("[getAllInvites] Firestore error:", err);
     return [];
   }
-}
-
-/**
- * Write or overwrite a customer JSON file (used by admin API).
- */
-export function writeInviteData(data: InviteData): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  const filePath = path.join(DATA_DIR, `${data.slug}.json`);
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), "utf-8");
 }
