@@ -5,10 +5,10 @@ export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Protect Admin Dashboard
-  if (pathname.startsWith("/admin") && !pathname.startsWith("/api/admin") && !pathname.startsWith("/admin/login")) {
+  if (pathname.startsWith("/admin") && !pathname.startsWith("/api/admin")) {
     const adminSession = req.cookies.get("smartinvite-admin-session");
     if (!adminSession) {
-      const loginUrl = new URL("/admin/login", req.url);
+      const loginUrl = new URL("/login", req.url);
       loginUrl.searchParams.set("from", pathname);
       return NextResponse.redirect(loginUrl);
     }

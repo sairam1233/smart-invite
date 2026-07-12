@@ -7,6 +7,6 @@ export async function GET(req: Request) {
   const cookieStore = await cookies();
   cookieStore.delete(AUTH_COOKIE);
 
-  const loginUrl = new URL("/admin/login", req.url);
+  const loginUrl = new URL("/login", req.url);
   return NextResponse.redirect(loginUrl);
 }

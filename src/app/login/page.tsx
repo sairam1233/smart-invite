@@ -54,8 +54,7 @@ function LoginForm() {
       if (res.ok) {
         const data = await res.json();
         if (data.role === "admin") {
-          // Send admin to admin login, they should not use client login
-          router.push("/admin");
+          router.push(from || "/admin");
         } else {
           router.push(from || "/dashboard");
         }
@@ -95,7 +94,7 @@ function LoginForm() {
           Welcome back
         </h1>
         <p className="t-body-sm" style={{ color: "var(--color-graphite)" }}>
-          Sign in to your client dashboard to manage your invitations.
+          Sign in to your account to manage your invitations.
         </p>
       </div>
 
@@ -198,9 +197,7 @@ function LoginForm() {
         </button>
       </form>
 
-      <div className="login-stagger" style={{ marginTop: "var(--spacing-30)", textAlign: "center", fontSize: "14px", color: "var(--color-graphite)", fontFamily: "var(--font-body)" }}>
-        Are you an administrator? <Link href="/admin/login" style={{ color: "var(--color-ink)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "4px" }}>Admin Portal</Link>
-      </div>
+
 
     </div>
   );
