@@ -126,6 +126,24 @@ public/templates/**/package-lock.json
 
 ---
 
+## Planning Session — SaaS Architecture Review (July 12, 2026)
+
+Full read-through of the code + original SaaS plan. No app code changed — planning docs only.
+
+- **Added `docs/planning/AUDIT.md`** — verification report. Found 8 code bugs + 7 plan-vs-code
+  mismatches. Critical: `getInviteData` reads the wrong folder (every invite 404s), `writeInviteData`
+  can't work on Vercel, the entire `/api` folder is empty (admin login/publish/logout all 404),
+  `loadTemplate` is missing 4 of 9 catalogue templates, and the v1 plan's Firestore schema
+  (`person1Name`, `sections.*`) doesn't match the real `InviteData` contract.
+- **Added `docs/planning/FIREBASE_SETUP.md`** — step-by-step, verify-as-you-go build runbook a
+  smaller model can execute (project setup → SDKs → 6 phases → security rules → DoD).
+- **Rewrote `docs/planning/SAAS_PLAN.md` to v2** — schema now matches `src/lib/types.ts` exactly
+  (`couple`/`features`, not `sections`); added target folder/file structure; each phase now has a
+  Definition of Done; corrected "middleware" → `proxy` (Next 16 rename), FB Storage → Cloudinary,
+  analytics arrays → counter maps.
+
+---
+
 ## Pending (User Action Required — Cannot Be Done via Code)
 
 | Action | Priority | Time |
