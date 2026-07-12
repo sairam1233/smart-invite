@@ -4,14 +4,15 @@
   "description": "Premium animated digital invitations for weddings, baby showers, birthdays & celebrations.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#201d1d",
+  "background_color": "#ffffff",
   "theme_color": "#201d1d",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/inviteaura-logo.png",
-      "sizes": "any",
-      "type": "image/png"
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ],
   "categories": ["business", "lifestyle"],
