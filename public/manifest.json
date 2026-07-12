@@ -1,0 +1,19 @@
+{
+  "name": "Smart Invites",
+  "short_name": "Smart Invites",
+  "description": "Premium animated digital invitations for weddings, baby showers, birthdays & celebrations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#201d1d",
+  "theme_color": "#201d1d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/inviteaura-logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "lifestyle"],
+  "lang": "en-IN"
+}

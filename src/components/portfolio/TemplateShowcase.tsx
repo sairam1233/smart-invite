@@ -8,6 +8,7 @@ const CATEGORIES = ["All", "Modern", "Traditional", "Baby Shower"];
 
 const TEMPLATES = [
   // Modern
+  { cat: "Modern",      name: "Aanya & Arjun Premium",label: "Premium",      folder: "Aanya-Arjun-Premium", color: "#320b20", theme: "dark" },
   { cat: "Modern",      name: "Midnight & Blush",  label: "Modern",      folder: "Midnight-Blush", color: "#18181B", theme: "dark" },
   { cat: "Modern",      name: "Botanical Bliss",   label: "Floral",      folder: "botanical-wedding-invite", color: "#DCFCE7", theme: "light" },
   { cat: "Modern",      name: "Azure & Gold",      label: "Elegant",     folder: "Azure-Gold",     color: "#1E3A8A", theme: "dark" },

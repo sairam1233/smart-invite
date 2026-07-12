@@ -296,7 +296,7 @@ export default function PortfolioClient() {
         <a href="#top" className="os-nav__logo-link">
 
           <span className="os-nav__wordmark-text">
-            <span className="os-nav__wordmark-invite">Invite</span><span className="os-nav__wordmark-aura">Aura</span>
+            <span className="os-nav__wordmark-invite">Smart</span><span className="os-nav__wordmark-aura"> Invites</span>
           </span>
         </a>
         <div className="os-nav__right">
@@ -452,7 +452,7 @@ export default function PortfolioClient() {
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
               >
-                <h3 className="os-pillar__title">InviteAura Digital</h3>
+                <h3 className="os-pillar__title">Smart Invites Digital</h3>
                 <div className="os-pillar__price">Starts at ₹699</div>
                 <div className="os-pillar__sub">One-time flat fee. Unlimited shares.</div>
 

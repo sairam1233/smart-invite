@@ -17,6 +17,7 @@ export const TEMPLATE_SLUGS = [
   "wedding-marigold-sage",
   "birthday-twinkle",
   "engagement-classic",
+  "wedding-aanya-arjun",
 ] as const;
 
 export type TemplateSlug = (typeof TEMPLATE_SLUGS)[number];
@@ -34,6 +35,8 @@ export async function loadTemplate(
       return (await import("@/components/templates/WeddingMidnightBlush")).default;
     case "birthday-twinkle":
       return (await import("@/components/templates/BirthdayTwinkle")).default;
+    case "wedding-aanya-arjun":
+      return (await import("@/components/templates/WeddingAanyaArjun")).default;
     default:
       return null;
   }
@@ -41,6 +44,15 @@ export async function loadTemplate(
 
 // ─── Template catalogue (shown on /templates page) ──────────────────────────
 export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
+  {
+    slug: "wedding-aanya-arjun",
+    name: "Aanya & Arjun Premium",
+    description: "An incredibly lush premium template with smooth scrolling, cinematic animations, and interactive sound.",
+    category: "wedding",
+    previewImage: "/template-assets/wedding-aanya-arjun/couple-hero.webp",
+    price: "₹2,499",
+    tags: ["Premium", "Cinematic", "Modern"],
+  },
   {
     slug: "wedding-royal",
     name: "Wedding Royal",
