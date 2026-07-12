@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import HeroCarousel from "./HeroCarousel";
 import TemplateShowcase from "./TemplateShowcase";
 
@@ -293,8 +294,15 @@ export default function PortfolioClient() {
           <a href="#templates" className="os-nav__link">Templates</a>
           <a href="#how" className="os-nav__link">How it works</a>
         </div>
-        <a href="#top" className="os-nav__logo-link">
-
+        <a href="#top" className="os-nav__logo-link" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <Image
+            src="/favicon-removebg-preview.png"
+            alt="Smart Invites logo"
+            width={34}
+            height={34}
+            style={{ objectFit: "contain", flexShrink: 0 }}
+            priority
+          />
           <span className="os-nav__wordmark-text">
             <span className="os-nav__wordmark-invite">Smart</span><span className="os-nav__wordmark-aura"> Invites</span>
           </span>
@@ -652,7 +660,16 @@ export default function PortfolioClient() {
           <div className="os-footer__top">
 
             <div className="os-footer__col" style={{ paddingRight: "var(--spacing-40)" }}>
-              <h3 style={{ fontSize: "24px", fontWeight: 700, marginBottom: "var(--spacing-16)" }}>Smart Invites</h3>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "var(--spacing-16)" }}>
+                <Image
+                  src="/favicon-removebg-preview.png"
+                  alt="Smart Invites logo"
+                  width={48}
+                  height={48}
+                  style={{ objectFit: "contain", flexShrink: 0 }}
+                />
+                <h3 style={{ fontSize: "24px", fontWeight: 700, margin: 0 }}>Smart Invites</h3>
+              </div>
               <p style={{ color: "var(--color-graphite)", lineHeight: 1.5 }}>
                 Premium animated digital invitations for modern weddings and celebrations. Impress your guests instantly.
               </p>
