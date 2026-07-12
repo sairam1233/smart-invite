@@ -17,9 +17,23 @@ export function proxy(req: NextRequest) {
     }
   }
 
+  // Protect client dashboard routes
+  if (pathname.startsWith("/dashboard")) {
+    const session = req.cookies.get("client-session");
+    if (!session) {
+      const loginUrl = new URL("/login", req.url);
+      loginUrl.searchParams.set("from", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: [
+    "/admin/:path*",
+    "/api/admin/:path*",
+    "/dashboard/:path*"
+  ],
 };

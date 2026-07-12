@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getInviteData, getAllInviteSlugs } from "@/lib/getInviteData";
 import { loadTemplate } from "@/lib/templates";
+import { ViewTracker } from "@/components/ViewTracker";
 import type { Metadata } from "next";
 
 interface Props {
@@ -47,5 +48,10 @@ export default async function InvitePage({ params }: Props) {
     notFound();
   }
 
-  return <TemplateComponent data={data} />;
+  return (
+    <>
+      <ViewTracker slug={slug} />
+      <TemplateComponent data={data} />
+    </>
+  );
 }

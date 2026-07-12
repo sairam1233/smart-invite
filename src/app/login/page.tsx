@@ -3,24 +3,46 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { clientAuth } from '@/lib/firebase/client';
+import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
-    // Simulate network request
-    setTimeout(() => {
+    try {
+      const userCredential = await signInWithEmailAndPassword(clientAuth, email, password);
+      const idToken = await userCredential.user.getIdToken();
+
+      const res = await fetch("/api/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idToken }),
+      });
+
+      if (res.ok) {
+        router.push("/dashboard");
+      } else {
+        setError("Failed to create session. Please try again.");
+        setLoading(false);
+      }
+    } catch (err: any) {
       setLoading(false);
-      // Dummy behavior: Always show a "Not Found" error
-      setError('Account not found. Please check your credentials or create a new account.');
-    }, 800);
+      if (err.code === "auth/invalid-credential" || err.code === "auth/user-not-found" || err.code === "auth/wrong-password") {
+        setError("Invalid email or password.");
+      } else {
+        setError(err.message || "An error occurred during sign in.");
+      }
+    }
   };
 
   return (

@@ -1,6 +1,7 @@
 import { getAllInvites } from "@/lib/getInviteData";
 import { TEMPLATE_CATALOGUE } from "@/lib/templates";
 import Link from "next/link";
+import { CopyButton } from "./CopyButton";
 
 export const dynamic = "force-dynamic";
 
@@ -84,11 +85,7 @@ export default async function AdminDashboard() {
                     <a href={url} target="_blank" rel="noopener" style={{ padding: "7px 16px", border: "1.5px solid #e6ddc9", borderRadius: 999, fontSize: ".82rem", fontWeight: 600, color: "#192019", textDecoration: "none" }}>
                       Preview
                     </a>
-                    <button
-                      onClick={() => navigator.clipboard.writeText(url)}
-                      style={{ padding: "7px 16px", background: "linear-gradient(135deg,#cfa75a,#b6883c)", border: "none", borderRadius: 999, fontSize: ".82rem", fontWeight: 600, color: "#2a2010", cursor: "pointer" }}>
-                      Copy link
-                    </button>
+                    <CopyButton url={url} />
                   </div>
                 </div>
               );

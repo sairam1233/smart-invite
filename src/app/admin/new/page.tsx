@@ -21,6 +21,7 @@ export default function NewInvitationPage() {
   const [error,  setError]  = useState("");
 
   // Form state
+  const [clientEmail, setClientEmail] = useState("");
   const [template, setTemplate] = useState("wedding-royal");
   const [groom,    setGroom]    = useState("");
   const [bride,    setBride]    = useState("");
@@ -64,6 +65,7 @@ export default function NewInvitationPage() {
     setError("");
 
     const data: InviteData = {
+      clientEmail,
       slug,
       template,
       lang,
@@ -138,6 +140,7 @@ export default function NewInvitationPage() {
         </CARD>
 
         <CARD title="Couple Details">
+          {FIELD("Client Email (for login)", <input style={INPUT_STYLE} type="email" value={clientEmail} onChange={(e) => setClientEmail(e.target.value)} placeholder="client@example.com"/>)}
           {FIELD("Groom name", <input style={INPUT_STYLE} required value={groom} onChange={(e) => setGroom(e.target.value)} placeholder="Ram"/>)}
           {FIELD("Bride name", <input style={INPUT_STYLE} required value={bride} onChange={(e) => setBride(e.target.value)} placeholder="Priya"/>)}
           {FIELD("Groom's parents", <input style={INPUT_STYLE} value={groomParents} onChange={(e) => setGroomParents(e.target.value)} placeholder="Son of Mr. & Mrs. ..."/>)}
