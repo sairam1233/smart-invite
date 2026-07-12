@@ -315,7 +315,7 @@ const GA_MEASUREMENT_ID = "G-YYG55P6XXE";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         <meta name="theme-color" content="#201d1d" />
         <link rel="manifest" href="/manifest.json" />

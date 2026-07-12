@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "picsum.photos" },
     ],
   },
+  serverExternalPackages: ["firebase-admin"],
 };
 
 export default nextConfig;

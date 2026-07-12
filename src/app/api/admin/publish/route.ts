@@ -4,9 +4,7 @@ import { adminDb, adminAuth } from "@/lib/firebase/admin";
 import { requireAdmin } from "@/lib/adminGuard";
 import type { InviteData } from "@/lib/types";
 
-function generateRandomPassword() {
-  return Math.random().toString(36).slice(-10) + "A1!";
-}
+
 
 export async function POST(req: Request) {
   const unauthorized = await requireAdmin();
@@ -14,7 +12,7 @@ export async function POST(req: Request) {
 
   try {
     const data = await req.json() as Partial<InviteData>;
-    const { slug, clientEmail } = data as { slug?: string; clientEmail?: string };
+    const { slug, clientEmail, clientPassword, clientMobile } = data as { slug?: string; clientEmail?: string; clientPassword?: string; clientMobile?: string };
 
     if (!slug) {
       return NextResponse.json({ error: "Missing slug" }, { status: 400 });
@@ -31,13 +29,12 @@ export async function POST(req: Request) {
 
     let clientUid = "";
     
-    // Create Firebase Auth user for the client if email is provided
-    if (clientEmail) {
+    // Create Firebase Auth user for the client if email and password are provided
+    if (clientEmail && clientPassword) {
       try {
-        const password = generateRandomPassword();
         const userRecord = await adminAuth().createUser({
           email: clientEmail,
-          password: password,
+          password: clientPassword,
         });
         clientUid = userRecord.uid;
         
@@ -46,11 +43,10 @@ export async function POST(req: Request) {
           role: "client",
           slug: slug,
           email: clientEmail,
+          mobile: clientMobile || "",
         });
         
-        // Return this password in the response so admin can copy it to WhatsApp
         data.clientUid = clientUid;
-        (data as any)._clientPassword = password; 
       } catch (authErr: any) {
         return NextResponse.json({ error: "Failed to create client Auth user: " + authErr.message }, { status: 400 });
       }
@@ -67,8 +63,8 @@ export async function POST(req: Request) {
       rsvpCount: 0,
     };
     
-    // Clean up temporary password field before saving
-    const { _clientPassword, ...docToSave } = data as any;
+    // Clean up before saving
+    const { ...docToSave } = data as any;
     
     await docRef.set({
       ...docToSave,
@@ -84,8 +80,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ 
       success: true, 
-      slug, 
-      clientPassword: _clientPassword 
+      slug 
     });
   } catch (error: any) {
     console.error("[POST /api/admin/publish] Error:", error);

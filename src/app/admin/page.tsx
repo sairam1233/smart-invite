@@ -1,135 +1,121 @@
 import { getAllInvites } from "@/lib/getInviteData";
 import { TEMPLATE_CATALOGUE } from "@/lib/templates";
 import Link from "next/link";
-import { CopyButton } from "./CopyButton";
-import { StatusButton } from "./StatusButton";
+import Image from "next/image";
+import { InviteCard } from "./InviteCard";
 
 export const dynamic = "force-dynamic";
 
-const STATUS_STYLE: Record<string, { bg: string; color: string }> = {
-  active:  { bg: "#d4edda", color: "#155724" },
-  draft:   { bg: "#fff3cd", color: "#856404" },
-  expired: { bg: "#ffe0e0", color: "#c0392b" },
-};
-
 export default async function AdminDashboard() {
   const invites = await getAllInvites();
-
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
-
   const totalViews  = invites.reduce((sum, i) => sum + (i.viewCount  ?? 0), 0);
   const totalRsvps  = invites.reduce((sum, i) => sum + (i.rsvpCount  ?? 0), 0);
   const activeCount = invites.filter((i) => i.status === "active").length;
 
+  const stats = [
+    { label: "Total Invitations", value: invites.length, accent: false },
+    { label: "Active Now",        value: activeCount,    accent: true  },
+    { label: "Total Views",       value: totalViews,     accent: false },
+    { label: "Total RSVPs",       value: totalRsvps,     accent: false },
+  ];
+
   return (
-    <div style={{ minHeight: "100dvh", background: "#f7f2e8", fontFamily: '"Outfit",system-ui,sans-serif' }}>
+    <div style={{ width: "100vw", minHeight: "100vh", background: "var(--color-concrete)", overflowX: "clip" }}>
 
-      <header style={{ background: "#0a2c24", color: "#f7f2e8", padding: "18px 24px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div>
-          <h1 style={{ fontFamily: '"Fraunces",serif', fontSize: "1.5rem", color: "#fff", margin: 0 }}>Smart Invitations</h1>
-          <p style={{ fontSize: ".78rem", color: "rgba(247,242,232,.6)", margin: 0 }}>Admin Dashboard</p>
+      {/* ── Navigation ─────────────────────────────────────────── */}
+      <nav style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        height: "64px",
+        padding: "0 40px",
+        borderBottom: "1px solid var(--color-bone)",
+        background: "var(--color-concrete)",
+      }}>
+        <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
+          <Image src="/favicon-removebg-preview.png" alt="Smart Invites" width={28} height={28} style={{ objectFit: "contain" }} />
+          <span style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, letterSpacing: "-0.04em", color: "var(--color-ink)" }}>
+            Smart Invites
+          </span>
+          <span style={{ color: "var(--color-smoke)", fontSize: "18px", fontWeight: 300 }}>/</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)" }}>
+            Admin
+          </span>
+        </Link>
+        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+          <Link href="/" style={{ padding: "7px 16px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 500, color: "var(--color-graphite)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>
+            ← View site
+          </Link>
+          <a href="/api/admin/logout" style={{ padding: "7px 16px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--color-concrete)", background: "var(--color-obsidian)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>
+            Log out
+          </a>
         </div>
-        <div style={{ display: "flex", gap: 12 }}>
-          <Link href="/" style={{ color: "rgba(247,242,232,.7)", fontSize: ".85rem", textDecoration: "none" }}>← View site</Link>
-          <a href="/api/admin/logout" style={{ color: "#e7d2a0", fontSize: ".85rem", textDecoration: "none" }}>Log out</a>
-        </div>
-      </header>
+      </nav>
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "36px 24px" }}>
+      {/* ── Content ─────────────────────────────────────────────── */}
+      <div style={{ width: "100%", maxWidth: "1200px", margin: "0 auto", padding: "64px 40px", boxSizing: "border-box" }}>
 
-        {/* Stats */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 20, marginBottom: 36 }}>
-          {[
-            { label: "Total Invitations", value: invites.length },
-            { label: "Active Now",        value: activeCount },
-            { label: "Total Views",       value: totalViews },
-            { label: "Total RSVPs",       value: totalRsvps },
-          ].map((s, i) => (
-            <div key={i} style={{ background: "#fff", borderRadius: 14, padding: "24px 22px", border: "1px solid #e6ddc9", boxShadow: "0 4px 14px -6px rgba(22,60,40,.14)" }}>
-              <p style={{ fontSize: ".78rem", color: "#6c6657", letterSpacing: ".15em", textTransform: "uppercase", marginBottom: 6 }}>{s.label}</p>
-              <p style={{ fontFamily: '"Fraunces",serif', fontSize: "2.4rem", lineHeight: 1, color: "#0e3b30" }}>{s.value}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Admin credentials card */}
-        <div style={{ background: "#0a2c24", borderRadius: 14, padding: "20px 24px", marginBottom: 32, display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+        {/* Header */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "40px", flexWrap: "wrap", gap: "20px" }}>
           <div>
-            <p style={{ fontSize: ".72rem", color: "rgba(247,242,232,.5)", letterSpacing: ".15em", textTransform: "uppercase", margin: "0 0 4px 0" }}>Admin Login</p>
-            <p style={{ color: "#e7d2a0", fontFamily: '"Fraunces",serif', fontSize: "1.1rem", margin: 0 }}>
-              {BASE_URL}/admin/login — Password: <code style={{ background: "rgba(255,255,255,.1)", padding: "2px 8px", borderRadius: 4, fontSize: ".9rem" }}>{process.env.ADMIN_SECRET ?? "changeme123"}</code>
+            <p style={{ fontFamily: "var(--font-mono)", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <span style={{ width: "6px", height: "6px", background: "var(--color-volt)", borderRadius: "50%", display: "inline-block", flexShrink: 0 }} />
+              Control Panel
+            </p>
+            <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(40px, 5vw, 64px)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--color-ink)", marginBottom: "12px" }}>
+              Dashboard
+            </h1>
+            <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--color-graphite)", lineHeight: 1.4 }}>
+              Manage your digital invitations and track RSVPs.
             </p>
           </div>
-          <Link href="/admin/new" style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 8, padding: "11px 22px", background: "linear-gradient(135deg,#cfa75a,#b6883c)", color: "#2a2010", borderRadius: 999, fontWeight: 700, fontSize: ".88rem", textDecoration: "none" }}>
+          <Link href="/admin/new" className="btn-volt" style={{ padding: "12px 24px", fontSize: "15px", fontWeight: 700 }}>
             + New Invitation
           </Link>
         </div>
 
-        {/* Invitations list */}
-        <h2 style={{ fontFamily: '"Fraunces",serif', fontSize: "1.6rem", marginBottom: 20 }}>Invitations ({invites.length})</h2>
+        {/* Stats Grid */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px", marginBottom: "64px" }}>
+          {stats.map((s, i) => (
+            <div key={i} style={{ background: "var(--color-ash-gray)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-card)", padding: "24px" }}>
+              <p style={{ fontFamily: "var(--font-mono)", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)", marginBottom: "16px", display: "flex", alignItems: "center", gap: "5px" }}>
+                <span style={{ width: "5px", height: "5px", background: s.accent ? "var(--color-volt)" : "var(--color-smoke)", borderRadius: "50%", display: "inline-block", flexShrink: 0 }} />
+                {s.label}
+              </p>
+              <p style={{ fontFamily: "var(--font-display)", fontSize: "clamp(40px, 4vw, 56px)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--color-ink)" }}>
+                {s.value}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Section header */}
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
+          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "22px", fontWeight: 600, letterSpacing: "-0.03em", color: "var(--color-ink)" }}>
+            Invitations
+          </h2>
+          <span style={{ display: "inline-flex", alignItems: "center", padding: "3px 10px", background: "var(--color-obsidian)", color: "var(--color-concrete)", fontFamily: "var(--font-mono)", fontSize: "11px", fontWeight: 700, borderRadius: "var(--radius-pill)", lineHeight: 1 }}>
+            {invites.length}
+          </span>
+        </div>
 
         {invites.length === 0 ? (
-          <div style={{ background: "#fff", borderRadius: 14, padding: "48px 24px", textAlign: "center", border: "1px solid #e6ddc9" }}>
-            <p style={{ color: "#6c6657", marginBottom: 16 }}>No invitations yet.</p>
-            <Link href="/admin/new" style={{ color: "#b6883c", fontWeight: 600, textDecoration: "none" }}>Create your first invitation →</Link>
+          <div style={{ background: "var(--color-ash-gray)", border: "1px dashed var(--color-smoke)", borderRadius: "var(--radius-card)", padding: "80px 24px", textAlign: "center" }}>
+            <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--color-graphite)", marginBottom: "24px" }}>
+              No invitations yet.
+            </p>
+            <Link href="/admin/new" className="btn-volt">
+              Create your first invitation →
+            </Link>
           </div>
         ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {invites.map((inv) => {
               const url = `${BASE_URL}/invite/${inv.template}/${inv.slug}`;
               const templateInfo = TEMPLATE_CATALOGUE.find((t) => t.slug === inv.template);
-              const statusKey = (inv.status ?? "draft") as string;
-              const statusStyle = STATUS_STYLE[statusKey] ?? STATUS_STYLE.draft;
               return (
-                <div key={inv.slug} style={{ background: "#fff", borderRadius: 14, padding: "20px 22px", border: "1px solid #e6ddc9", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", boxShadow: "0 4px 14px -8px rgba(22,60,40,.12)" }}>
-
-                  {/* Name + date */}
-                  <div style={{ flex: 1, minWidth: 180 }}>
-                    <p style={{ fontFamily: '"Fraunces",serif', fontSize: "1.2rem", marginBottom: 2 }}>
-                      {inv.couple.groom} & {inv.couple.bride}
-                    </p>
-                    <p style={{ fontSize: ".8rem", color: "#6c6657" }}>
-                      {inv.ceremony.date} · {inv.venue.name}
-                    </p>
-                  </div>
-
-                  {/* Template + slug */}
-                  <div style={{ fontSize: ".8rem", color: "#6c6657", minWidth: 130 }}>
-                    <p style={{ marginBottom: 2 }}>{templateInfo?.name ?? inv.template}</p>
-                    <p style={{ fontFamily: "monospace", fontSize: ".75rem" }}>/{inv.slug}</p>
-                  </div>
-
-                  {/* Stats */}
-                  <div style={{ fontSize: ".8rem", color: "#6c6657", textAlign: "center", minWidth: 80 }}>
-                    <p style={{ fontWeight: 700, color: "#0e3b30", fontSize: "1.1rem" }}>{inv.viewCount ?? 0}</p>
-                    <p>views</p>
-                  </div>
-                  <div style={{ fontSize: ".8rem", color: "#6c6657", textAlign: "center", minWidth: 80 }}>
-                    <p style={{ fontWeight: 700, color: "#0e3b30", fontSize: "1.1rem" }}>{inv.rsvpCount ?? 0}</p>
-                    <p>RSVPs</p>
-                  </div>
-
-                  {/* Status badge */}
-                  <span style={{ fontSize: ".72rem", fontWeight: 700, padding: "4px 10px", borderRadius: 999, background: statusStyle.bg, color: statusStyle.color }}>
-                    {statusKey.toUpperCase()}
-                  </span>
-
-                  {/* Actions */}
-                  <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                    {inv.status !== "active" && (
-                      <StatusButton slug={inv.slug} targetStatus="active" label="Activate" />
-                    )}
-                    {inv.status === "active" && (
-                      <a href={url} target="_blank" rel="noopener" style={{ padding: "7px 14px", border: "1.5px solid #e6ddc9", borderRadius: 999, fontSize: ".8rem", fontWeight: 600, color: "#192019", textDecoration: "none" }}>
-                        Preview
-                      </a>
-                    )}
-                    <Link href={`/admin/edit/${inv.slug}`} style={{ padding: "7px 14px", border: "1.5px solid #e6ddc9", borderRadius: 999, fontSize: ".8rem", fontWeight: 600, color: "#192019", textDecoration: "none" }}>
-                      Edit
-                    </Link>
-                    <CopyButton url={url} />
-                  </div>
-                </div>
+                <InviteCard key={inv.slug} inv={inv} url={url} templateName={templateInfo?.name} />
               );
             })}
           </div>

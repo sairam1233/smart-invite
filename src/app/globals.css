@@ -75,7 +75,7 @@
 
 /* ─── Reset ────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; } /* overflow-x removed: html+body both having it causes body BFC width collapse */
 body {
   font-family: var(--font-body);
   font-size: var(--text-body-sm);
@@ -85,7 +85,7 @@ body {
   background: var(--surface-canvas);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip; /* 'clip' prevents scroll without creating BFC — safe replacement for overflow-x:hidden */
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -93,7 +93,7 @@ button { font-family: inherit; cursor: pointer; }
 ul, ol { list-style: none; }
 
 /* ─── Utilities ────────────────────────────────────────────────── */
-.wrap { max-width: var(--page-max-width); margin: 0 auto; padding: 0 var(--spacing-24); }
+.wrap { max-width: var(--page-max-width); margin: 0 auto; padding: 0 var(--spacing-24); width: 100%; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 
 /* ─── Typography ───────────────────────────────────────────────── */
@@ -237,6 +237,27 @@ ul, ol { list-style: none; }
   border-radius: var(--radius-badge);
   line-height: 1;
   text-transform: uppercase;
+}
+
+/* ─── Forms ────────────────────────────────────────────────────── */
+.os-input {
+  padding: 10px 12px;
+  background: var(--color-concrete);
+  border: 1px solid var(--color-charcoal);
+  border-radius: var(--radius-input);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.os-input::placeholder {
+  color: var(--color-steel);
+}
+.os-input:focus {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-volt);
 }
 
 /* ─── Floating Nav Pill ────────────────────────────────────────── */
