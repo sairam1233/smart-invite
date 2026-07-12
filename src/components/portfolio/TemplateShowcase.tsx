@@ -217,7 +217,7 @@ export default function TemplateShowcase() {
                 max-height: 100%;
                 border-radius: 0;
                 border: none;
-                background: #000;
+                background: transparent;
                 position: relative;
                 overflow: hidden;
                 box-shadow: 0 24px 64px rgba(0,0,0,0.5);
@@ -285,12 +285,13 @@ export default function TemplateShowcase() {
               display: "flex",
               alignItems: "center",
               gap: "16px",
-              background: "rgba(20,20,20,0.85)",
-              backdropFilter: "blur(12px)",
+              background: "rgba(255,255,255,0.12)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
               padding: "12px 12px 12px 24px",
               borderRadius: "100px",
-              border: "1px solid rgba(255,255,255,0.1)",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
+              border: "1px solid rgba(255,255,255,0.25)",
+              boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
               zIndex: 10,
               width: "max-content",
               maxWidth: "100%",
@@ -300,7 +301,7 @@ export default function TemplateShowcase() {
                 {previewTemplate.name}
               </span>
               <a 
-                href={`https://wa.me/919999999999?text=Hi, I would like to order the ${previewTemplate.name} template.`}
+                href={`https://wa.me/919676621199?text=Hi, I would like to order the ${previewTemplate.name} template.%0A%0ABride/Name:%0ADate:%0AVenue:`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-volt"
