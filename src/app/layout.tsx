@@ -5,6 +5,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.ve
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
+  applicationName: "Smart Invites",
   title: {
     default: "Smart Invites — Premium Digital Invitations for Weddings & Celebrations",
     template: "%s | Smart Invites",
@@ -32,6 +33,15 @@ export const metadata: Metadata = {
   publisher: "Smart Invites",
   alternates: {
     canonical: BASE_URL,
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [
+      { url: "/favicon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.png",
   },
   openGraph: {
     title: "Smart Invites — Premium Digital Invitations",
@@ -79,7 +89,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: "Smart Invites",
   url: BASE_URL,
-  logo: `${BASE_URL}/inviteaura-logo.png`,
+  logo: `${BASE_URL}/favicon.png`,
   description:
     "Smart Invites creates premium animated digital invitation websites for weddings, baby showers, birthdays and more.",
   contactPoint: {
@@ -96,7 +106,9 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Smart Invites",
+  alternateName: "Smart Invites India",
   url: BASE_URL,
+  description: "Premium animated digital invitations for weddings, baby showers, birthdays & celebrations in India.",
   potentialAction: {
     "@type": "SearchAction",
     target: {
