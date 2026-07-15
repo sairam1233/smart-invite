@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import type { ClientRecord, InviteData } from "@/lib/types";
+import { trackCopyLink } from "@/lib/analytics";
 import { gsap } from "gsap";
 
 interface Props {
@@ -45,10 +46,15 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
     return () => ctx.revert();
   }, [filter]);
 
-  const copyUrl = () => {
-    navigator.clipboard.writeText(inviteUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(inviteUrl);
+      setCopied(true);
+      trackCopyLink(record.slug);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (e) {
+      console.error("Failed to copy", e);
+    }
   };
 
   const logout = async () => {

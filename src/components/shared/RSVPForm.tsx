@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { InviteData } from "@/lib/types";
+import { trackRsvpSubmit } from "@/lib/analytics";
 
 interface Props {
   data: InviteData;
@@ -65,7 +66,8 @@ export default function RSVPForm({ data, className, inputClassName, buttonClassN
         throw new Error("Failed to submit RSVP");
       }
       setDone(true);
-    } catch (err: any) {
+      trackRsvpSubmit(data.slug, attending === "yes");
+    } catch (err: unknown) {
       setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);

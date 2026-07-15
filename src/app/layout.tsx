@@ -3,6 +3,12 @@ import "./globals.css";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
 
+// ── Analytics IDs ───────────────────────────────────────────────────
+// TODO: Replace GTM_CONTAINER_ID with your real container (e.g. GTM-XXXXXXX)
+const GTM_CONTAINER_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
+// TODO: Replace with your real Clarity project ID (e.g. abc123def)
+const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? "";
+
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   applicationName: "Smart Invites",
@@ -277,17 +283,7 @@ const productListSchema = {
         description: "Premium animated wedding invitation with RSVP tracking, background music, and Google Maps integration.",
         image: `${BASE_URL}/og-image.jpg`,
         sku: "SI-WEDDING-001",
-        brand: {
-          "@type": "Brand",
-          name: "Smart Invites",
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.9",
-          reviewCount: "128",
-          bestRating: "5",
-          worstRating: "1",
-        },
+        brand: { "@type": "Brand", name: "Smart Invites" },
         offers: {
           "@type": "Offer",
           price: "1499",
@@ -307,17 +303,7 @@ const productListSchema = {
         description: "Animated birthday invitation website with music and RSVP tracking.",
         image: `${BASE_URL}/og-image.jpg`,
         sku: "SI-BIRTHDAY-001",
-        brand: {
-          "@type": "Brand",
-          name: "Smart Invites",
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.8",
-          reviewCount: "94",
-          bestRating: "5",
-          worstRating: "1",
-        },
+        brand: { "@type": "Brand", name: "Smart Invites" },
         offers: {
           "@type": "Offer",
           price: "699",
@@ -337,17 +323,7 @@ const productListSchema = {
         description: "Beautiful animated baby shower invitation with RSVP and music.",
         image: `${BASE_URL}/og-image.jpg`,
         sku: "SI-BABYSHOWER-001",
-        brand: {
-          "@type": "Brand",
-          name: "Smart Invites",
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.9",
-          reviewCount: "67",
-          bestRating: "5",
-          worstRating: "1",
-        },
+        brand: { "@type": "Brand", name: "Smart Invites" },
         offers: {
           "@type": "Offer",
           price: "999",
@@ -357,6 +333,46 @@ const productListSchema = {
           seller: { "@type": "Organization", name: "Smart Invites" },
         },
       },
+    },
+  ],
+};
+
+/* ── Speakable Schema (AEO — AI Answer Engines) ────────────────────
+   Tells Google AI Overviews, ChatGPT, and Gemini which sections of
+   this page are authoritative answers worth quoting.           */
+const speakableSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Smart Invites — Premium Digital Invitations for Weddings & Celebrations",
+  url: BASE_URL,
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: [".speakable-hero", ".speakable-faq", ".speakable-howto"],
+  },
+};
+
+/* ── BreadcrumbList Schema (GEO + Navigation) ──────────────────── */
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: BASE_URL,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Templates",
+      item: `${BASE_URL}/templates/3d-reveal`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Contact",
+      item: `${BASE_URL}/contact`,
     },
   ],
 };
@@ -373,39 +389,54 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="theme-color" content="#201d1d" />
         <link rel="manifest" href="/manifest.json" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }}
-        />
+
+        {/* ── JSON-LD Structured Data ─────────────────────────────── */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }} />
+        {/* AEO: speakable — tells AI answer engines what to quote */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
+        {/* GEO: breadcrumb — helps AI models understand site hierarchy */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+
+        {/* ── Google Tag Manager (HEAD) ────────────────────────────
+            TODO: Set NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX in .env.local
+            and Vercel Environment Variables to activate.           */}
+        {GTM_CONTAINER_ID && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','${GTM_CONTAINER_ID}');`,
+            }}
+          />
+        )}
+        {/* Initialize dataLayer immediately so events queued before GTM loads are captured */}
+        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || [];` }} />
       </head>
       <body>
+        {/* ── Google Tag Manager (BODY NOSCRIPT) ──────────────────── */}
+        {GTM_CONTAINER_ID && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        )}
+
         {children}
         <Analytics />
-        {/* Google Analytics GA4 */}
+
+        {/* ── GA4 — fires immediately; also receives events from GTM ── */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
@@ -417,9 +448,42 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             gtag('js', new Date());
             gtag('config', '${GA_MEASUREMENT_ID}', {
               page_path: window.location.pathname,
+              send_page_view: true,
+              anonymize_ip: true,
             });
           `}
         </Script>
+
+        {/* ── Web Vitals → GA4 (Core Web Vitals affect SEO ranking) ─ */}
+        <Script id="web-vitals" strategy="afterInteractive">
+          {`
+            (function() {
+              var script = document.createElement('script');
+              script.src = 'https://unpkg.com/web-vitals@3/dist/web-vitals.attribution.iife.js';
+              script.onload = function() {
+                webVitals.onCLS(function(m){gtag('event',m.name,{value:Math.round(m.value*1000),metric_id:m.id,metric_value:m.value,metric_delta:m.delta,metric_rating:m.rating});});
+                webVitals.onINP(function(m){gtag('event',m.name,{value:Math.round(m.value),metric_id:m.id,metric_value:m.value,metric_delta:m.delta,metric_rating:m.rating});});
+                webVitals.onLCP(function(m){gtag('event',m.name,{value:Math.round(m.value),metric_id:m.id,metric_value:m.value,metric_delta:m.delta,metric_rating:m.rating});});
+              };
+              document.head.appendChild(script);
+            })();
+          `}
+        </Script>
+
+        {/* ── Microsoft Clarity (Free heatmaps + session recordings) ─
+            TODO: Set NEXT_PUBLIC_CLARITY_ID=<your-id> in .env.local
+            Get your free ID at clarity.microsoft.com              */}
+        {CLARITY_PROJECT_ID && (
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`
+              (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", "${CLARITY_PROJECT_ID}");
+            `}
+          </Script>
+        )}
       </body>
     </html>
   );

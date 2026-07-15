@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroCarousel from "./HeroCarousel";
 import TemplateShowcase from "./TemplateShowcase";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 /* ─── WhatsApp helper ──────────────────────────────────────────── */
 const WA_NUMBER = "919676621199";
@@ -635,6 +636,7 @@ export default function PortfolioClient() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   style={{ borderRadius: "100px", display: "inline-flex", alignItems: "center", gap: "8px", padding: "14px 28px", fontWeight: 600 }}
+                  onClick={() => trackWhatsAppClick()}
                 >
                   <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.32-1.95 1.36-.5.04-.97.22-3.27-.68-2.76-1.09-4.5-3.92-4.64-4.1-.13-.18-1.1-1.47-1.1-2.8 0-1.33.7-1.98.95-2.25.24-.27.53-.34.7-.34.18 0 .35 0 .5.01.16.01.38-.06.59.45.24.59.81 2.03.88 2.18.07.15.12.32.02.5-.09.18-.14.29-.27.45-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.61-.13.25.09 1.6.75 1.87.89.27.14.45.2.52.32.07.11.07.64-.17 1.32z"/></svg>
                   Chat on WhatsApp
@@ -698,7 +700,7 @@ export default function PortfolioClient() {
 
           <div className="os-footer__actions">
             <a href="/login" className="btn-ink" style={{ borderRadius: "20px", padding: "10px 24px", whiteSpace: "nowrap" }}>Dashboard</a>
-            <a href={waUrl()} target="_blank" rel="noopener" className="btn-vermillion" style={{ borderRadius: "20px", padding: "10px 24px", background: "var(--color-vermillion)", color: "#fff", whiteSpace: "nowrap" }}>Get Started</a>
+            <a href={waUrl()} target="_blank" rel="noopener" className="btn-vermillion" style={{ borderRadius: "20px", padding: "10px 24px", background: "var(--color-vermillion)", color: "#fff", whiteSpace: "nowrap" }} onClick={() => trackWhatsAppClick()}>Get Started</a>
             
             <a href="#" className="os-footer__social" aria-label="LinkedIn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>

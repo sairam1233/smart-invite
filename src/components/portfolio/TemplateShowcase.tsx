@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { trackWhatsAppClick, trackTemplatePreview } from "@/lib/analytics";
 
 const CATEGORIES = ["All", "Modern", "Traditional", "Baby Shower"];
 
@@ -306,6 +307,7 @@ export default function TemplateShowcase() {
                 rel="noopener noreferrer"
                 className="btn-volt"
                 style={{ padding: "10px 24px", margin: 0, whiteSpace: "nowrap" }}
+                onClick={() => trackWhatsAppClick(previewTemplate.name)}
               >
                 Order on WhatsApp
               </a>

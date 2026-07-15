@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { TEMPLATE_CATALOGUE } from "@/lib/templates";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
@@ -6,12 +7,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const now = new Date().toISOString();
 
-  return [
+  // Core pages
+  const corePages: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/templates/3d-reveal`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/about`,
@@ -23,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/contact`,
       lastModified: now,
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.75,
     },
     {
       url: `${baseUrl}/affiliate`,
@@ -35,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/login`,
       lastModified: now,
       changeFrequency: "yearly",
-      priority: 0.5,
+      priority: 0.4,
     },
     {
       url: `${baseUrl}/privacy`,
@@ -56,4 +64,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
   ];
+
+  // Dynamically generate a sitemap entry for each template
+  // These are public-facing "preview" anchor pages Google can crawl and rank
+  const templatePages: MetadataRoute.Sitemap = TEMPLATE_CATALOGUE.map((t) => ({
+    url: `${baseUrl}/templates/3d-reveal#${t.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  return [...corePages, ...templatePages];
 }
