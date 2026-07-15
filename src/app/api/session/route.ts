@@ -18,8 +18,8 @@ export async function POST(req: Request) {
     const userData = userDoc.data();
     const role = userData?.role || "client"; // Default to client if no role found
 
-    // Set session expiration to 5 days
-    const expiresIn = 60 * 60 * 24 * 5 * 1000;
+    // Set session expiration to 7 days
+    const expiresIn = 60 * 60 * 24 * 7 * 1000;
     
     // Create session cookie
     const sessionCookie = await adminAuth().createSessionCookie(idToken, { expiresIn });

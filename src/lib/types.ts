@@ -1,4 +1,4 @@
-﻿// ─── Couple ────────────────────────────────────────────────────────────────
+// ─── Couple ────────────────────────────────────────────────────────────────
 export interface Couple {
   groom: string;
   groomFull?: string;
@@ -137,6 +137,5 @@ export interface TemplateInfo {
   description: string;
   category: "wedding" | "birthday" | "engagement" | "babyshower" | "housewarming";
   previewImage: string;
-  price: string;
   tags?: string[];
 }

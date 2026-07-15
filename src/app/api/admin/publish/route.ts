@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { adminDb, adminAuth } from "@/lib/firebase/admin";
 import { requireAdmin } from "@/lib/adminGuard";
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     // Slug collision guard
     const snap = await docRef.get();
     if (snap.exists) {
-      return NextResponse.json({ error: "Slug already exists. Choose a different URL path." }, { status: 409 });
+      return NextResponse.json({ error: "This URL slug is already taken. Please add a surname or a unique number to make it unique." }, { status: 409 });
     }
 
     // Create Firebase Auth user for the client
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // Build the Firestore ClientRecord � NO invitation content here
+    // Build the Firestore ClientRecord — NO invitation content here
     const record: ClientRecord = {
       slug,
       template,
@@ -86,3 +86,4 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
+

@@ -4,6 +4,15 @@ import type { NextRequest } from "next/server";
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  // If visiting /login, redirect to dashboard if already logged in
+  if (pathname === "/login") {
+    const adminSession = req.cookies.get("smartinvite-admin-session");
+    if (adminSession) return NextResponse.redirect(new URL("/admin", req.url));
+    const clientSession = req.cookies.get("smartinvite-client-session");
+    if (clientSession) return NextResponse.redirect(new URL("/dashboard", req.url));
+  }
+
+
   // Protect Admin Dashboard
   if (pathname.startsWith("/admin") && !pathname.startsWith("/api/admin")) {
     const adminSession = req.cookies.get("smartinvite-admin-session");
@@ -39,6 +48,7 @@ export const config = {
   matcher: [
     "/admin/:path*",
     "/api/admin/:path*",
-    "/dashboard/:path*"
+    "/dashboard/:path*",
+    "/login"
   ],
 };

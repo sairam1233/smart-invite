@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { adminDb, adminAuth } from "@/lib/firebase/admin";
 import { requireAdmin } from "@/lib/adminGuard";
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Record not found" }, { status: 404 });
     }
 
-    // Build update payload � only client metadata fields
+    // Build update payload — only client metadata fields
     const updateData: Record<string, any> = {
       updatedAt: new Date().toISOString(),
     };
@@ -59,3 +59,4 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
+

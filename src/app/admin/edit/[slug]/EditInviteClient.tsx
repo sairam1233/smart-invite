@@ -167,7 +167,7 @@ export default function EditInviteClient({ invite }: Props) {
           <CARD title="Template & Language">
             {FIELD("Template", 
               <select className="os-input" value={template} onChange={(e) => setTemplate(e.target.value)}  >
-                {TEMPLATE_CATALOGUE.map((t) => <option key={t.slug} value={t.slug}>{t.name} — {t.price}</option>)}
+                {TEMPLATE_CATALOGUE.map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}
               </select>
             )}
             {FIELD("Language", 

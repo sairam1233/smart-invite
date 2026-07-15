@@ -21,6 +21,7 @@ export function InviteCard({ inv, url, templateName }: Props) {
 
   const statusColor  = isActive ? "var(--color-volt)" : isExpired ? "#ef4444" : "#f59e0b";
   const statusLabel  = isActive ? "● ACTIVE" : isExpired ? "✕ EXPIRED" : "○ DRAFT";
+  const statusBg     = isActive ? "rgba(161, 255, 98, 0.15)" : isExpired ? "rgba(239, 68, 68, 0.1)" : "rgba(245, 158, 11, 0.1)";
 
   const changeStatus = async (newStatus: string) => {
     const label = newStatus === "active" ? "activate" : newStatus === "expired" ? "mark as expired" : "deactivate";
@@ -38,101 +39,120 @@ export function InviteCard({ inv, url, templateName }: Props) {
   return (
     <div
       style={{
-        background: hovered ? "var(--color-bone)" : "var(--color-ash-gray)",
-        border: `1px solid ${hovered ? "var(--color-graphite)" : isActive ? "var(--color-smoke)" : "var(--color-bone)"}`,
-        borderRadius: "var(--radius-card)",
-        padding: "18px 24px",
-        display: "grid",
-        gridTemplateColumns: "1fr auto auto auto",
+        background: "linear-gradient(135deg, #ffffff 0%, var(--color-concrete) 100%)",
+        border: `1px solid ${hovered ? "var(--color-graphite)" : "var(--color-bone)"}`,
+        borderRadius: "16px",
+        padding: "24px 28px",
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "24px",
         alignItems: "center",
-        gap: "20px",
-        transition: "border-color 0.2s, background 0.2s",
-        boxSizing: "border-box",
+        justifyContent: "space-between",
+        boxShadow: hovered ? "0 8px 30px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)" : "0 4px 15px rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(255, 255, 255, 0.6)",
+        transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+        transform: hovered ? "translateY(-2px)" : "none",
+        position: "relative",
+        overflow: "hidden"
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Name + meta */}
-      <div style={{ minWidth: 0 }}>
-        <p style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600, letterSpacing: "-0.03em", color: "var(--color-ink)", lineHeight: 1.2, marginBottom: 5, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-          {inv.clientName || inv.slug}
-        </p>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "var(--color-steel)" }}>{inv.clientCity || "—"}</span>
-          <span style={{ color: "var(--color-smoke)", fontSize: 12 }}>·</span>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "var(--color-steel)" }}>{inv.clientMobile || "—"}</span>
-          <span style={{ color: "var(--color-smoke)", fontSize: 12 }}>·</span>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-smoke)", display: "flex", alignItems: "center", gap: 4 }}>
+      {/* Decorative left border accent for active invites */}
+      {isActive && (
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "4px", background: "var(--color-volt)" }} />
+      )}
+
+      {/* ── Left Column: Identity & Meta ── */}
+      <div style={{ display: "flex", flexDirection: "column", gap: "8px", minWidth: "260px", flex: "1 1 auto" }}>
+        
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <h3 style={{ fontFamily: "var(--font-display)", fontSize: "22px", fontWeight: 600, letterSpacing: "-0.03em", color: "var(--color-ink)", margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            {inv.clientName || inv.slug}
+          </h3>
+          <span style={{ display: "inline-flex", alignItems: "center", padding: "4px 10px", background: statusBg, color: statusColor, border: `1px solid ${statusColor}40`, fontFamily: "var(--font-mono)", fontSize: "10px", fontWeight: 700, borderRadius: "var(--radius-pill)", letterSpacing: "0.06em" }}>
+            {statusLabel}
+          </span>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--color-steel)", display: "flex", alignItems: "center", gap: "6px", background: "var(--color-ash-gray)", padding: "4px 10px", borderRadius: "6px", border: "1px solid var(--color-bone)" }}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
             /{inv.slug}
             <CopyButton url={url} />
           </span>
+          <span style={{ color: "var(--color-smoke)", fontSize: "14px" }}>•</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", textTransform: "uppercase", color: "var(--color-graphite)" }}>
+            {templateName ?? inv.template}
+          </span>
         </div>
-        {/* Payment row */}
-        <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-steel)", background: "var(--color-concrete)", padding: "2px 8px", borderRadius: "var(--radius-pill)", border: "1px solid var(--color-bone)" }}>
+
+        <div style={{ display: "flex", gap: "8px", marginTop: "4px" }}>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "var(--color-steel)", background: "var(--color-concrete)", padding: "3px 10px", borderRadius: "var(--radius-pill)", border: "1px solid var(--color-bone)" }}>
             {inv.planTier}
           </span>
           {inv.amountPaid > 0 && (
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#10b981", background: "rgba(16,185,129,0.08)", padding: "2px 8px", borderRadius: "var(--radius-pill)", border: "1px solid rgba(16,185,129,0.2)" }}>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#059669", background: "#d1fae5", padding: "3px 10px", borderRadius: "var(--radius-pill)", border: "1px solid #a7f3d0" }}>
               ₹{inv.amountPaid.toLocaleString()}
             </span>
           )}
         </div>
       </div>
 
-      {/* Stats */}
-      <div style={{ display: "flex", gap: 24, flexShrink: 0 }}>
-        {[
-          { label: "VIEWS", value: inv.viewCount ?? 0 },
-          { label: "RSVPS", value: inv.rsvpCount ?? 0 },
-        ].map(s => (
-          <div key={s.label} style={{ textAlign: "right" }}>
-            <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, textTransform: "uppercase", color: "var(--color-steel)", marginBottom: 3, letterSpacing: "0.04em" }}>{s.label}</p>
-            <p style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--color-ink)" }}>{s.value}</p>
-          </div>
-        ))}
+      {/* ── Middle Column: Stats ── */}
+      <div style={{ display: "flex", gap: "32px", padding: "0 24px", borderLeft: "1px solid var(--color-bone)", borderRight: "1px solid var(--color-bone)", flexShrink: 0 }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: "10px", textTransform: "uppercase", color: "var(--color-steel)", margin: "0 0 4px 0", letterSpacing: "0.05em", display: "flex", alignItems: "center", gap: "4px" }}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Views
+          </p>
+          <p style={{ fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--color-ink)", margin: 0 }}>
+            {inv.viewCount ?? 0}
+          </p>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: "10px", textTransform: "uppercase", color: "var(--color-steel)", margin: "0 0 4px 0", letterSpacing: "0.05em", display: "flex", alignItems: "center", gap: "4px" }}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            RSVPs
+          </p>
+          <p style={{ fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--color-ink)", margin: 0 }}>
+            {inv.rsvpCount ?? 0}
+          </p>
+        </div>
       </div>
 
-      {/* Status badge */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 5, alignItems: "flex-end", flexShrink: 0 }}>
-        <span style={{ display: "inline-flex", alignItems: "center", padding: "3px 10px", background: statusColor + "22", color: statusColor, border: `1px solid ${statusColor}`, fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 700, borderRadius: "var(--radius-pill)", lineHeight: 1, letterSpacing: "0.04em" }}>
-          {statusLabel}
-        </span>
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-steel)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
-          {templateName ?? inv.template}
-        </span>
-      </div>
-
-      {/* Actions */}
-      <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0, flexWrap: "wrap" }}>
-        {/* Activate */}
+      {/* ── Right Column: Actions ── */}
+      <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0, flexWrap: "wrap" }}>
+        
+        {/* Secondary Actions */}
+        {isActive && (
+          <a href={url} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: "6px", padding: "10px 16px", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 500, color: "var(--color-graphite)", background: "var(--color-concrete)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none", transition: "background 0.2s" }} onMouseEnter={e => e.currentTarget.style.background="var(--color-ash-gray)"} onMouseLeave={e => e.currentTarget.style.background="var(--color-concrete)"}>
+            Preview <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        )}
+        
+        {/* Status Toggles */}
         {!isActive && !isExpired && (
-          <button onClick={() => changeStatus("active")} disabled={statusLoading} style={{ padding: "6px 12px", background: "#10b981", color: "white", border: "none", borderRadius: "var(--radius-pill)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 12, cursor: "pointer", whiteSpace: "nowrap" }}>
+          <button onClick={() => changeStatus("active")} disabled={statusLoading} style={{ padding: "10px 20px", background: "var(--color-volt)", color: "var(--color-ink)", border: "none", borderRadius: "var(--radius-pill)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "13px", cursor: "pointer", opacity: statusLoading ? 0.7 : 1 }}>
             Activate
           </button>
         )}
-        {/* Preview (active only) */}
         {isActive && (
-          <a href={url} target="_blank" rel="noopener" style={{ padding: "6px 12px", fontFamily: "var(--font-body)", fontSize: 12, fontWeight: 500, color: "var(--color-graphite)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none", whiteSpace: "nowrap" }}>
-            Preview ↗
-          </a>
-        )}
-        {/* Deactivate (active only) */}
-        {isActive && (
-          <button onClick={() => changeStatus("draft")} disabled={statusLoading} style={{ padding: "6px 12px", background: "rgba(245,158,11,0.1)", color: "#f59e0b", border: "1px solid #f59e0b", borderRadius: "var(--radius-pill)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 12, cursor: "pointer", whiteSpace: "nowrap" }}>
+          <button onClick={() => changeStatus("draft")} disabled={statusLoading} style={{ padding: "10px 20px", background: "transparent", color: "#ef4444", border: "1px solid #fca5a5", borderRadius: "var(--radius-pill)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "13px", cursor: "pointer", opacity: statusLoading ? 0.7 : 1 }} onMouseEnter={e => e.currentTarget.style.background="#fef2f2"} onMouseLeave={e => e.currentTarget.style.background="transparent"}>
             Deactivate
           </button>
         )}
-        {/* Re-activate (expired only) */}
         {isExpired && (
-          <button onClick={() => changeStatus("active")} disabled={statusLoading} style={{ padding: "6px 12px", background: "#10b981", color: "white", border: "none", borderRadius: "var(--radius-pill)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 12, cursor: "pointer" }}>
+          <button onClick={() => changeStatus("active")} disabled={statusLoading} style={{ padding: "10px 20px", background: "var(--color-volt)", color: "var(--color-ink)", border: "none", borderRadius: "var(--radius-pill)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "13px", cursor: "pointer", opacity: statusLoading ? 0.7 : 1 }}>
             Re-activate
           </button>
         )}
-        {/* Edit always */}
-        <Link href={`/admin/edit/${inv.slug}`} style={{ padding: "6px 14px", fontFamily: "var(--font-body)", fontSize: 12, fontWeight: 600, color: "var(--color-concrete)", background: "var(--color-obsidian)", borderRadius: "var(--radius-pill)", textDecoration: "none", whiteSpace: "nowrap" }}>
+        
+        {/* Primary Edit Action */}
+        <Link href={`/admin/edit/${inv.slug}`} style={{ display: "flex", alignItems: "center", gap: "6px", padding: "10px 24px", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 600, color: "var(--color-concrete)", background: "var(--color-obsidian)", borderRadius: "var(--radius-pill)", textDecoration: "none", opacity: statusLoading ? 0.7 : 1 }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
           Edit
         </Link>
+        
       </div>
     </div>
   );

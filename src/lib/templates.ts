@@ -45,11 +45,10 @@ export async function loadTemplate(
 export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
   {
     slug: "wedding-aanya-arjun",
-    name: "Aanya & Arjun Premium",
+    name: "Royal Cinematic Premium",
     description: "An incredibly lush premium template with smooth scrolling, cinematic animations, and interactive sound.",
     category: "wedding",
     previewImage: "/template-assets/wedding-aanya-arjun/couple-hero.webp",
-    price: "₹2,499",
     tags: ["Premium", "Cinematic", "Modern"],
   },
   {
@@ -59,7 +58,6 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
       "Traditional maroon & gold with a cusped mandapam arch, bilingual Telugu/English, envelope opening animation.",
     category: "wedding",
     previewImage: "/template-previews/wedding-royal.jpg",
-    price: "₹1,499",
     tags: ["Telugu", "Traditional", "Gold", "Bilingual"],
   },
   {
@@ -69,7 +67,6 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
       "Rich maroon & gold festive palette. Classic Indian design with ornate borders and auspicious motifs.",
     category: "wedding",
     previewImage: "/template-previews/wedding-mangalmay.jpg",
-    price: "₹1,499",
     tags: ["Traditional", "Gold", "Festive"],
   },
   {
@@ -79,7 +76,6 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
       "Modern editorial — navy midnight + dusty rose. Photography-led, bold serif typography, asymmetric layouts.",
     category: "wedding",
     previewImage: "/template-previews/wedding-midnight-blush.jpg",
-    price: "₹1,999",
     tags: ["Modern", "English", "Editorial"],
   },
   {
@@ -89,7 +85,6 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
       "Romantic lavender and pearl tones with floral watercolour accents. Elegant and feminine.",
     category: "wedding",
     previewImage: "/template-previews/wedding-amethyst-pearl.jpg",
-    price: "₹1,999",
     tags: ["Floral", "Romantic", "Pastel"],
   },
   {
@@ -99,7 +94,6 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
       "Deep navy blue with champagne gold. Regal and sophisticated for upscale celebrations.",
     category: "wedding",
     previewImage: "/template-previews/wedding-azure-gold.jpg",
-    price: "₹1,999",
     tags: ["Regal", "Navy", "Gold"],
   },
   {
@@ -109,7 +103,6 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
       "Warm marigold orange with sage green — earthy, vibrant, and perfect for outdoor celebrations.",
     category: "wedding",
     previewImage: "/template-previews/wedding-marigold-sage.jpg",
-    price: "₹1,499",
     tags: ["Boho", "Earthy", "Outdoor"],
   },
   {
@@ -119,7 +112,6 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
       "Playful and colourful birthday invitation with confetti animations. Suits kids and adults alike.",
     category: "birthday",
     previewImage: "/template-previews/birthday-twinkle.jpg",
-    price: "₹999",
     tags: ["Birthday", "Colourful", "Fun"],
   },
   {
@@ -129,7 +121,6 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
       "Clean and minimal engagement invitation. Soft blush tones with elegant gold typography.",
     category: "engagement",
     previewImage: "/template-previews/engagement-classic.jpg",
-    price: "₹999",
     tags: ["Engagement", "Minimal", "Blush"],
   },
 ];
