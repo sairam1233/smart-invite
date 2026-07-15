@@ -3,7 +3,7 @@
 import { useState, Suspense, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { clientAuth } from "@/lib/firebase/client";
 import { useRouter, useSearchParams } from "next/navigation";
 import gsap from "gsap";
@@ -72,19 +72,6 @@ function LoginForm() {
     }
   };
 
-  const handleResetPassword = async () => {
-    if (!email) {
-      setError("Please enter your email address first.");
-      return;
-    }
-    setError("");
-    try {
-      await sendPasswordResetEmail(clientAuth, email);
-      setMessage("Password reset email sent! Check your inbox.");
-    } catch (err: any) {
-      setError(err.message || "Failed to send reset email.");
-    }
-  };
 
   return (
     <div ref={containerRef} style={{ width: "100%", maxWidth: "420px" }}>
@@ -142,9 +129,6 @@ function LoginForm() {
             <label style={{ fontSize: "12px", fontFamily: "var(--font-mono)", textTransform: "uppercase", color: "var(--color-steel)", letterSpacing: "0.05em" }}>
               Password
             </label>
-            <button type="button" onClick={handleResetPassword} style={{ background: "none", border: "none", color: "var(--color-graphite)", fontSize: "12px", textDecoration: "underline", cursor: "pointer", padding: 0 }}>
-              Forgot password?
-            </button>
           </div>
           <div style={{ position: "relative" }}>
             <input
