@@ -1,0 +1,77 @@
+{
+  "slug": "ram-priya",
+  "template": "wedding-royal",
+  "lang": "te",
+
+  "couple": {
+    "groom": "Ram",
+    "groomFull": "Ramesh Kumar",
+    "groomParents": "Son of Mr. & Mrs. Ravi Kumar, Hyderabad",
+    "bride": "Priya",
+    "brideFull": "Priya Sharma",
+    "brideParents": "Daughter of Mr. & Mrs. Suresh Sharma, Visakhapatnam",
+    "hashtag": "#RamWedsPriya"
+  },
+
+  "ceremony": {
+    "date": "20 August 2026",
+    "day": "Thursday",
+    "time": "7:00 PM",
+    "muhurtham": "7:30 PM"
+  },
+
+  "venue": {
+    "name": "Sri Kalyana Mandapam",
+    "address": "Jubilee Hills, Hyderabad, Telangana 500033",
+    "mapUrl": "https://maps.google.com/?q=Jubilee+Hills+Hyderabad"
+  },
+
+  "events": [
+    { "name": "Mehendi",   "date": "18 Aug", "time": "4:00 PM",  "note": "Henna, music & laughter." },
+    { "name": "Haldi",     "date": "19 Aug", "time": "10:00 AM", "note": "A morning of turmeric blessings." },
+    { "name": "Sangeet",   "date": "19 Aug", "time": "7:00 PM",  "note": "An evening of dance & song." },
+    { "name": "Reception", "date": "21 Aug", "time": "8:00 PM",  "note": "Dinner & celebration." },
+    { "name": "Wedding Ceremony", "date": "20 Aug", "time": "7:30 PM", "note": "The sacred vows, witnessed by all we love.", "featured": true }
+  ],
+
+  "story": [
+    { "year": "2019", "title": "How We Met",     "body": "A chance meeting at a family function that grew into a lifetime of laughter." },
+    { "year": "2025", "title": "The Proposal",   "body": "Under a sky full of stars, one question changed everything." },
+    { "year": "2026", "title": "Forever Begins", "body": "Surrounded by our loved ones, we say I do." }
+  ],
+
+  "contacts": [
+    { "role": "Groom's Family", "name": "Mr. Ravi Kumar",    "phone": "+91 90000 00001" },
+    { "role": "Bride's Family", "name": "Mr. Suresh Sharma", "phone": "+91 90000 00002" }
+  ],
+
+  "assets": {
+    "coverImage":  "/customer-assets/ram-priya/cover.jpg",
+    "groomPhoto":  "/customer-assets/ram-priya/groom.jpg",
+    "bridePhoto":  "/customer-assets/ram-priya/bride.jpg",
+    "music":       "/customer-assets/ram-priya/music.mp3",
+    "gallery": [
+      "/customer-assets/ram-priya/gallery/1.jpg",
+      "/customer-assets/ram-priya/gallery/2.jpg",
+      "/customer-assets/ram-priya/gallery/3.jpg",
+      "/customer-assets/ram-priya/gallery/4.jpg",
+      "/customer-assets/ram-priya/gallery/5.jpg",
+      "/customer-assets/ram-priya/gallery/6.jpg"
+    ]
+  },
+
+  "features": {
+    "rsvp":        true,
+    "countdown":   true,
+    "scratchCard": true,
+    "music":       true,
+    "gallery":     true,
+    "story":       true,
+    "bilingual":   true
+  },
+
+  "meta": {
+    "publishedAt": "2026-07-01",
+    "expiresAt":   "2026-09-20"
+  }
+}

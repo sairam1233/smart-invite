@@ -1,28 +1,48 @@
-/**
- * Invite data layer — Phase 1 (Firestore).
- * Reads from Firestore via Admin SDK + Next.js cache.
- * writeInviteData moved to /api/admin/publish (Phase 2).
+﻿/**
+ * Invite data layer — v3 (Hybrid: JSON content + Firestore status/analytics).
  *
- * AUDIT A1: Replaced broken filesystem reads (Vercel serverless has no writable FS).
- * AUDIT A8: Only "active" invites render publicly; draft/expired return null → page 404s.
- * AUDIT B4: Cached per-slug so guest views don't burn Firestore read quota.
+ * Content comes from: src/data/clients/[slug]/invite.json  (bundled in code)
+ * Status gate + counters: Firestore `invitations/{slug}`   (runtime only)
+ *
+ * This keeps Firestore reads minimal (1 read per page load, cached 1hr)
+ * while letting developers hand-craft each invitation JSON file for
+ * pixel-perfect quality.
  */
 import { adminDb } from "@/lib/firebase/admin";
 import { unstable_cache } from "next/cache";
-import type { InviteData } from "./types";
+import type { InviteData, ClientRecord } from "./types";
 
 // ─── Internal fetch (un-cached) ──────────────────────────────────────────────
 
-async function fetchInviteFromFirestore(slug: string): Promise<InviteData | null> {
+async function fetchInviteData(slug: string): Promise<InviteData | null> {
   try {
+    // 1. Check status from Firestore (lightweight — just the metadata doc)
     const snap = await adminDb().collection("invitations").doc(slug).get();
     if (!snap.exists) return null;
-    const d = snap.data()!;
-    // Only "active" invites are visible to guests (AUDIT A8)
-    if (d.status !== "active") return null;
-    return d as InviteData;
+    const meta = snap.data() as ClientRecord;
+    if (meta.status !== "active") return null;
+
+    // 2. Load invitation content from the bundled JSON file
+    let jsonData: InviteData;
+    try {
+      // Dynamic import — Next.js bundles these at build time
+      const mod = await import(`../data/clients/${slug}/invite.json`);
+      jsonData = mod.default as InviteData;
+    } catch {
+      console.error(`[getInviteData] No invite.json found for slug: "${slug}". ` +
+        `Create src/data/clients/${slug}/invite.json to fix this.`);
+      return null;
+    }
+
+    // 3. Merge: rich content from JSON + live counters from Firestore
+    return {
+      ...jsonData,
+      status: meta.status,
+      viewCount: meta.viewCount ?? 0,
+      rsvpCount: meta.rsvpCount ?? 0,
+    };
   } catch (err) {
-    console.error(`[getInviteData] Firestore error for slug "${slug}":`, err);
+    console.error(`[getInviteData] Error for slug "${slug}":`, err);
     return null;
   }
 }
@@ -31,19 +51,19 @@ async function fetchInviteFromFirestore(slug: string): Promise<InviteData | null
 
 /**
  * Load invite data for a given slug.
- * Cached per-slug for 1 hour (revalidated by revalidateTag on admin edits).
- * Returns null if not found OR if status !== "active".
+ * Cached per-slug for 1 hour. Revalidated by revalidateTag on admin changes.
+ * Returns null if: slug not found, status !== "active", or no invite.json.
  */
 export function getInviteData(slug: string): Promise<InviteData | null> {
   return unstable_cache(
-    () => fetchInviteFromFirestore(slug),
+    () => fetchInviteData(slug),
     ["invite", slug],
     { tags: [`invite:${slug}`], revalidate: 3600 }
   )();
 }
 
 /**
- * List all active invite slugs (used by generateStaticParams).
+ * List all active invite slugs (used by generateStaticParams at build time).
  * No cache — runs at build time only.
  */
 export async function getAllInviteSlugs(): Promise<{ template: string; slug: string }[]> {
@@ -53,8 +73,8 @@ export async function getAllInviteSlugs(): Promise<{ template: string; slug: str
       .where("status", "==", "active")
       .get();
     return snap.docs.map((doc) => {
-      const d = doc.data();
-      return { template: d.template as string, slug: doc.id };
+      const d = doc.data() as ClientRecord;
+      return { template: d.template, slug: doc.id };
     });
   } catch (err) {
     console.error("[getAllInviteSlugs] Firestore error:", err);
@@ -63,18 +83,33 @@ export async function getAllInviteSlugs(): Promise<{ template: string; slug: str
 }
 
 /**
- * List ALL invites regardless of status (admin dashboard only).
+ * List ALL client records regardless of status (admin dashboard only).
+ * Returns ClientRecord[] — NOT InviteData (no JSON content loaded here).
  * No cache — always fresh.
  */
-export async function getAllInvites(): Promise<InviteData[]> {
+export async function getAllInvites(): Promise<ClientRecord[]> {
   try {
     const snap = await adminDb()
       .collection("invitations")
       .orderBy("createdAt", "desc")
       .get();
-    return snap.docs.map((doc) => doc.data() as InviteData);
+    return snap.docs.map((doc) => doc.data() as ClientRecord);
   } catch (err) {
     console.error("[getAllInvites] Firestore error:", err);
     return [];
+  }
+}
+
+/**
+ * Get a single client record by slug (admin use — bypasses status gate).
+ */
+export async function getClientRecord(slug: string): Promise<ClientRecord | null> {
+  try {
+    const snap = await adminDb().collection("invitations").doc(slug).get();
+    if (!snap.exists) return null;
+    return snap.data() as ClientRecord;
+  } catch (err) {
+    console.error(`[getClientRecord] Firestore error for slug "${slug}":`, err);
+    return null;
   }
 }

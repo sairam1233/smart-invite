@@ -1,237 +1,261 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { TEMPLATE_CATALOGUE } from "@/lib/templates";
-import type { InviteData, WeddingEvent } from "@/lib/types";
 import Link from "next/link";
 
-const FIELD = (label: string, children: React.ReactNode) => (
-  <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-6)" }}>
-    <label className="t-mono" style={{ color: "var(--color-steel)" }}>{label}</label>
-    {children}
-  </div>
-);
+// ── Helpers ──────────────────────────────────────────────────────────────────
+
+function generatePassword(len = 12): string {
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#";
+  return Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+}
+
+function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      <label style={{ fontSize: 11, fontFamily: "var(--font-mono)", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-steel)" }}>
+        {label}
+      </label>
+      {children}
+      {hint && <p style={{ fontSize: 11, color: "var(--color-smoke)", margin: 0, lineHeight: 1.4 }}>{hint}</p>}
+    </div>
+  );
+}
+
+function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
+  return (
+    <div style={{ background: "var(--color-ash-gray)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-card)", padding: "28px 28px", marginBottom: 20 }}>
+      <div style={{ marginBottom: 20 }}>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600, letterSpacing: "-0.03em", color: "var(--color-ink)", margin: 0 }}>{title}</h2>
+        {subtitle && <p style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "var(--color-steel)", margin: "4px 0 0" }}>{subtitle}</p>}
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ── Page ─────────────────────────────────────────────────────────────────────
 
 export default function NewInvitationPage() {
   const router = useRouter();
   const [saving, setSaving] = useState(false);
-  const [error,  setError]  = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState<{ slug: string; email: string; password: string; url: string } | null>(null);
 
-  // Form state
-  const [clientEmail, setClientEmail] = useState("");
-  const [clientPassword, setClientPassword] = useState("");
-  const [clientMobile, setClientMobile] = useState("");
-  const [template, setTemplate] = useState("wedding-royal");
-  const [groom,    setGroom]    = useState("");
-  const [bride,    setBride]    = useState("");
-  const [groomParents, setGroomParents] = useState("");
-  const [brideParents, setBrideParents] = useState("");
-  const [date,     setDate]     = useState("");
-  const [day,      setDay]      = useState("");
-  const [time,     setTime]     = useState("7:00 PM");
-  const [muhurtham,setMuhurtham]= useState("");
-  const [venueName,setVenueName]= useState("");
-  const [venueAddr,setVenueAddr]= useState("");
-  const [mapUrl,   setMapUrl]   = useState("");
-  const [lang,     setLang]     = useState("te");
-  const [hashtag,  setHashtag]  = useState("");
-  const [customSlug, setCustomSlug] = useState("");
+  // Section 1: Invitation setup
+  const [template, setTemplate]     = useState("wedding-royal");
+  const [slug, setSlug]             = useState("");
+  const [lang, setLang]             = useState("te");
 
-  // Events
-  const [events, setEvents] = useState<Partial<WeddingEvent>[]>([
-    { name: "Wedding Ceremony", date: "", time: "7:30 PM", featured: true },
-  ]);
+  // Section 2: Client details
+  const [clientName, setClientName]       = useState("");
+  const [clientMobile, setClientMobile]   = useState("");
+  const [clientEmail, setClientEmail]     = useState("");
+  const [clientPassword, setClientPassword] = useState(generatePassword());
+  const [clientCity, setClientCity]       = useState("");
+  const [clientAddress, setClientAddress] = useState("");
 
-  // Features
-  const [rsvp,        setRsvp]        = useState(true);
-  const [countdown,   setCountdown]   = useState(true);
-  const [scratchCard, setScratchCard] = useState(true);
-  const [music,       setMusic]       = useState(false);
-  const [gallery,     setGallery]     = useState(true);
-  const [story,       setStory]       = useState(false);
-  const [bilingual,   setBilingual]   = useState(true);
+  // Section 3: Payment
+  const [planTier, setPlanTier]     = useState<"Basic"|"Premium"|"Custom"|"Fully Custom">("Basic");
+  const [amountPaid, setAmountPaid] = useState("");
+  const [paidAt, setPaidAt]         = useState(new Date().toISOString().split("T")[0]);
 
-  const slug = customSlug || `${groom}-${bride}`.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") || "new-invite";
+  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
+  const autoSlug = slug || (clientName ? clientName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "new-client");
+  const inviteUrl = `${BASE_URL}/invite/${template}/${autoSlug}`;
 
-  const addEvent = () => setEvents((ev) => [...ev, { name: "", date: "", time: "", featured: false }]);
-  const removeEvent = (i: number) => setEvents((ev) => ev.filter((_, idx) => idx !== i));
-  const updateEvent = (i: number, key: keyof WeddingEvent, val: string | boolean) =>
-    setEvents((ev) => ev.map((e, idx) => idx === i ? { ...e, [key]: val } : e));
+  const PLAN_PRICES: Record<string, string> = {
+    Basic: "699", Premium: "1499", Custom: "3499", "Fully Custom": "8000",
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!clientEmail || !clientPassword) {
+      setError("Client email and password are required.");
+      return;
+    }
     setSaving(true);
     setError("");
-
-    const data = {
-      clientEmail,
-      clientPassword,
-      clientMobile,
-      slug,
-      template,
-      lang,
-      couple: { groom, bride, groomParents, brideParents, hashtag: hashtag || `#${groom}Weds${bride}` },
-      ceremony: { date, day, time, muhurtham },
-      venue: { name: venueName, address: venueAddr, mapUrl },
-      events: events.filter((e) => e.name) as WeddingEvent[],
-      assets: {
-        coverImage:  `/customer-assets/${slug}/cover.jpg`,
-        groomPhoto:  `/customer-assets/${slug}/groom.jpg`,
-        bridePhoto:  `/customer-assets/${slug}/bride.jpg`,
-        music:       music ? `/customer-assets/${slug}/music.mp3` : undefined,
-        gallery:     gallery ? Array.from({ length: 6 }, (_, i) => `/customer-assets/${slug}/gallery/${i + 1}.jpg`) : [],
-      },
-      features: { rsvp, countdown, scratchCard, music, gallery, story, bilingual },
-      meta: { publishedAt: new Date().toISOString().split("T")[0] },
-    } as any;
 
     const res = await fetch("/api/admin/publish", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+      body: JSON.stringify({
+        slug: autoSlug, template, lang,
+        clientName, clientEmail, clientPassword, clientMobile,
+        clientCity, clientAddress,
+        amountPaid: amountPaid || PLAN_PRICES[planTier],
+        planTier, paidAt,
+      }),
     });
 
     if (res.ok) {
-      router.push("/admin");
+      setSuccess({ slug: autoSlug, email: clientEmail, password: clientPassword, url: inviteUrl });
     } else {
       const { error: msg } = await res.json().catch(() => ({ error: "Unknown error" }));
       setError(msg ?? "Failed to save");
-      setSaving(false);
     }
+    setSaving(false);
   };
 
-  const CARD = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div style={{ background: "var(--surface-card)", borderRadius: "var(--radius-card)", padding: "var(--spacing-30) var(--spacing-24)", border: "1px solid var(--color-bone)", marginBottom: "var(--spacing-24)" }}>
-      <h2 className="t-heading-sm" style={{ fontSize: "28px", marginBottom: "var(--spacing-24)", color: "var(--color-ink)" }}>{title}</h2>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "var(--spacing-16)" }}>{children}</div>
-    </div>
-  );
+  const inputStyle: React.CSSProperties = {
+    width: "100%", padding: "12px 14px", fontFamily: "var(--font-body)", fontSize: 14,
+    background: "var(--color-concrete)", border: "1px solid var(--color-bone)",
+    borderRadius: "var(--radius-input)", color: "var(--color-ink)", outline: "none",
+    boxSizing: "border-box", transition: "border-color 0.2s",
+  };
 
-  const TOGGLE = (label: string, val: boolean, set: (v: boolean) => void) => (
-    <label style={{ display: "flex", alignItems: "center", gap: "var(--spacing-10)", cursor: "pointer", padding: "var(--spacing-12)", background: "var(--color-concrete)", border: "1px solid var(--color-charcoal)", borderRadius: "var(--radius-input)", color: "var(--color-ink)", transition: "border-color 0.2s" }}
-           onMouseEnter={(e) => e.currentTarget.style.borderColor = "var(--color-ink)"}
-           onMouseLeave={(e) => e.currentTarget.style.borderColor = "var(--color-charcoal)"}>
-      <input type="checkbox" checked={val} onChange={(e) => set(e.target.checked)} style={{ width: 18, height: 18, accentColor: "var(--color-volt)" }}/>
-      <span className="t-body-sm">{label}</span>
-    </label>
-  );
+  // ── Success screen ──────────────────────────────────────────────────────────
+  if (success) {
+    return (
+      <div style={{ width: "100vw", minHeight: "100vh", background: "var(--color-concrete)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
+        <div style={{ maxWidth: 560, width: "100%", background: "var(--color-ash-gray)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-card)", padding: "40px 36px" }}>
+          <div style={{ textAlign: "center", marginBottom: 32 }}>
+            <div style={{ width: 56, height: 56, background: "var(--color-volt)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px", fontSize: 26 }}>✓</div>
+            <h1 style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 600, letterSpacing: "-0.03em", color: "var(--color-ink)", margin: "0 0 8px" }}>Client Created!</h1>
+            <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--color-steel)", margin: 0 }}>Invitation is in <strong>Draft</strong> — activate after payment confirmed.</p>
+          </div>
+
+          {/* Credentials box */}
+          <div style={{ background: "var(--color-concrete)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-input)", padding: 20, marginBottom: 20 }}>
+            <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)", marginBottom: 14 }}>Client Login Credentials</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {[
+                { label: "Dashboard URL", val: `${process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app"}/login` },
+                { label: "Email", val: success.email },
+                { label: "Password", val: success.password },
+                { label: "Invite URL", val: success.url },
+              ].map(({ label, val }) => (
+                <div key={label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-steel)", minWidth: 100 }}>{label}</span>
+                  <span style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "var(--color-ink)", flex: 1, wordBreak: "break-all" }}>{val}</span>
+                  <button onClick={() => navigator.clipboard.writeText(val)} style={{ padding: "4px 10px", fontFamily: "var(--font-mono)", fontSize: 11, background: "var(--color-bone)", border: "none", borderRadius: 4, cursor: "pointer", color: "var(--color-ink)", flexShrink: 0 }}>Copy</button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Developer checklist */}
+          <div style={{ background: "rgba(161,255,98,0.08)", border: "1px solid var(--color-volt)", borderRadius: "var(--radius-input)", padding: 16, marginBottom: 24 }}>
+            <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-volt)", marginBottom: 10 }}>Developer Checklist</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {[
+                `Create: src/data/clients/${success.slug}/invite.json`,
+                `Add assets: public/customer-assets/${success.slug}/`,
+                `Activate invitation after payment is confirmed`,
+              ].map((item, i) => (
+                <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontFamily: "var(--font-body)", fontSize: 13, color: "var(--color-graphite)" }}>
+                  <span style={{ color: "var(--color-volt)", flexShrink: 0 }}>○</span>
+                  <code style={{ fontFamily: "var(--font-mono)", fontSize: 12 }}>{item}</code>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: "flex", gap: 12 }}>
+            <Link href="/admin" style={{ flex: 1, padding: "13px 0", background: "var(--color-obsidian)", color: "var(--color-concrete)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 14, textAlign: "center", textDecoration: "none", borderRadius: "var(--radius-pill)" }}>← Back to Dashboard</Link>
+            <button onClick={() => { setSuccess(null); setClientName(""); setClientEmail(""); setSlug(""); setClientMobile(""); setClientCity(""); setAmountPaid(""); setClientPassword(generatePassword()); }} style={{ flex: 1, padding: "13px 0", background: "var(--color-volt)", color: "var(--color-ink)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 14, border: "none", borderRadius: "var(--radius-pill)", cursor: "pointer" }}>+ Add Another</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div style={{ width: "100vw", minHeight: "100vh", background: "var(--surface-canvas)", overflowX: "clip" }}>
+    <div style={{ width: "100vw", minHeight: "100vh", background: "var(--color-concrete)", overflowX: "clip" }}>
 
-      {/* Top Nav */}
-      <nav style={{ padding: "var(--spacing-16) var(--spacing-40)", display: "flex", alignItems: "center", gap: "var(--spacing-16)", borderBottom: "1px solid var(--color-bone)", background: "var(--color-concrete)" }}>
-        <Link href="/admin" className="btn-ghost" style={{ padding: "6px 14px", fontSize: "14px" }}>← Dashboard</Link>
-        <h1 className="t-heading-sm" style={{ fontSize: "24px", color: "var(--color-ink)", margin: 0 }}>New Invitation</h1>
+      {/* Nav */}
+      <nav style={{ padding: "14px 40px", display: "flex", alignItems: "center", gap: 16, borderBottom: "1px solid var(--color-bone)", background: "var(--color-concrete)" }}>
+        <Link href="/admin" style={{ padding: "6px 14px", fontFamily: "var(--font-body)", fontSize: 14, color: "var(--color-graphite)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>← Dashboard</Link>
+        <h1 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600, letterSpacing: "-0.03em", color: "var(--color-ink)", margin: 0 }}>New Invitation</h1>
       </nav>
 
-      <form onSubmit={submit} style={{ maxWidth: "860px", margin: "0 auto", padding: "var(--spacing-40) var(--spacing-24)" }}>
+      <form onSubmit={submit} style={{ maxWidth: 860, margin: "0 auto", padding: "40px 24px" }}>
 
-        <CARD title="Template & Language">
-          {FIELD("Template", 
-            <select className="os-input" value={template} onChange={(e) => setTemplate(e.target.value)}  >
-              {TEMPLATE_CATALOGUE.map((t) => <option key={t.slug} value={t.slug}>{t.name} — {t.price}</option>)}
+        {/* ── Section 1: Invitation Setup ── */}
+        <Section title="Invitation Setup" subtitle="Choose the template and URL for this invitation.">
+          <Field label="Template">
+            <select style={inputStyle} value={template} onChange={e => setTemplate(e.target.value)}>
+              {TEMPLATE_CATALOGUE.map(t => <option key={t.slug} value={t.slug}>{t.name} — {t.price}</option>)}
             </select>
-          )}
-          {FIELD("Language", 
-            <select className="os-input" value={lang} onChange={(e) => setLang(e.target.value)}  >
+          </Field>
+          <Field label="Language">
+            <select style={inputStyle} value={lang} onChange={e => setLang(e.target.value)}>
               <option value="en">English</option>
               <option value="te">Telugu</option>
               <option value="hi">Hindi</option>
             </select>
-          )}
-          {FIELD("Custom URL slug", 
-            <input className="os-input" value={customSlug} onChange={(e) => setCustomSlug(e.target.value.toLowerCase().replace(/\s+/g, "-"))} placeholder={`${groom || "groom"}-${bride || "bride"}`}  />
-          )}
-          <div style={{ gridColumn: "1/-1", padding: "var(--spacing-12) var(--spacing-16)", background: "var(--color-ash-gray)", border: "1px solid var(--color-charcoal)", borderRadius: "var(--radius-input)", display: "flex", alignItems: "center", gap: "8px" }}>
-            <span className="t-mono" style={{ color: "var(--color-steel)" }}>URL:</span>
-            <strong className="t-body-sm" style={{ color: "var(--color-ink)" }}>/invite/{template}/{slug}</strong>
+          </Field>
+          <Field label="URL Slug" hint={`Tip: use first-names like "ram-priya". Auto-fills from client name if left blank.`}>
+            <input style={inputStyle} value={slug} onChange={e => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))} placeholder={autoSlug} />
+          </Field>
+          {/* URL preview */}
+          <div style={{ gridColumn: "1/-1", padding: "10px 14px", background: "var(--color-concrete)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-input)", display: "flex", gap: 8, alignItems: "center" }}>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-steel)", flexShrink: 0 }}>INVITE URL</span>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-graphite)", wordBreak: "break-all" }}>{inviteUrl}</span>
           </div>
-        </CARD>
+        </Section>
 
-        <CARD title="Couple Details">
-          {FIELD("Groom name", <input className="os-input" required value={groom} onChange={(e) => setGroom(e.target.value)} placeholder="Ram"  />)}
-          {FIELD("Bride name", <input className="os-input" required value={bride} onChange={(e) => setBride(e.target.value)} placeholder="Priya"  />)}
-          {FIELD("Groom's parents", <input className="os-input" value={groomParents} onChange={(e) => setGroomParents(e.target.value)} placeholder="Son of Mr. & Mrs. ..."  />)}
-          {FIELD("Bride's parents", <input className="os-input" value={brideParents} onChange={(e) => setBrideParents(e.target.value)} placeholder="Daughter of Mr. & Mrs. ..."  />)}
-          {FIELD("Hashtag", <input className="os-input" value={hashtag} onChange={(e) => setHashtag(e.target.value)} placeholder={`#${groom || "Groom"}Weds${bride || "Bride"}`}  />)}
-        </CARD>
+        {/* ── Section 2: Client Details ── */}
+        <Section title="Client Details" subtitle="This is stored in Firestore and used to generate login credentials.">
+          <Field label="Client Full Name *">
+            <input required style={inputStyle} value={clientName} onChange={e => setClientName(e.target.value)} placeholder="Ram Kumar" />
+          </Field>
+          <Field label="Mobile Number">
+            <input style={inputStyle} type="tel" value={clientMobile} onChange={e => setClientMobile(e.target.value)} placeholder="+91 9876543210" />
+          </Field>
+          <Field label="Email Address *" hint="Used to log into the client dashboard.">
+            <input required style={inputStyle} type="email" value={clientEmail} onChange={e => setClientEmail(e.target.value)} placeholder="ram@example.com" />
+          </Field>
+          <Field label="Login Password *" hint="Show this to the client once. They can not reset it themselves.">
+            <div style={{ display: "flex", gap: 8 }}>
+              <input required style={{ ...inputStyle, flex: 1, fontFamily: "var(--font-mono)" }} value={clientPassword} onChange={e => setClientPassword(e.target.value)} />
+              <button type="button" onClick={() => setClientPassword(generatePassword())} style={{ padding: "12px 14px", background: "var(--color-bone)", border: "none", borderRadius: "var(--radius-input)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-ink)", flexShrink: 0, whiteSpace: "nowrap" }}>↻ Generate</button>
+              <button type="button" onClick={() => navigator.clipboard.writeText(clientPassword)} style={{ padding: "12px 14px", background: "var(--color-bone)", border: "none", borderRadius: "var(--radius-input)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-ink)", flexShrink: 0 }}>Copy</button>
+            </div>
+          </Field>
+          <Field label="City">
+            <input style={inputStyle} value={clientCity} onChange={e => setClientCity(e.target.value)} placeholder="Hyderabad" />
+          </Field>
+          <Field label="Full Address (optional)">
+            <input style={inputStyle} value={clientAddress} onChange={e => setClientAddress(e.target.value)} placeholder="Jubilee Hills, Hyderabad 500033" />
+          </Field>
+        </Section>
 
-        <CARD title="Ceremony Details">
-          {FIELD("Wedding date", <input className="os-input" required value={date} onChange={(e) => setDate(e.target.value)} placeholder="20 August 2026"  />)}
-          {FIELD("Day of week", <input className="os-input" value={day} onChange={(e) => setDay(e.target.value)} placeholder="Thursday"  />)}
-          {FIELD("Ceremony time", <input className="os-input" value={time} onChange={(e) => setTime(e.target.value)} placeholder="7:00 PM"  />)}
-          {FIELD("Muhurtham time", <input className="os-input" value={muhurtham} onChange={(e) => setMuhurtham(e.target.value)} placeholder="7:30 PM"  />)}
-        </CARD>
-
-        <CARD title="Venue">
-          {FIELD("Venue name", <input className="os-input" required value={venueName} onChange={(e) => setVenueName(e.target.value)} placeholder="Sri Kalyana Mandapam"  />)}
-          {FIELD("Address", <input className="os-input" required value={venueAddr} onChange={(e) => setVenueAddr(e.target.value)} placeholder="Jubilee Hills, Hyderabad"  />)}
-          {FIELD("Google Maps URL", <input className="os-input" value={mapUrl} onChange={(e) => setMapUrl(e.target.value)} placeholder="https://maps.google.com/?q=..."  />)}
-        </CARD>
-
-        {/* Events */}
-        <div style={{ background: "var(--surface-card)", borderRadius: "var(--radius-card)", padding: "var(--spacing-30) var(--spacing-24)", border: "1px solid var(--color-bone)", marginBottom: "var(--spacing-24)" }}>
-          <h2 className="t-heading-sm" style={{ fontSize: "28px", marginBottom: "var(--spacing-20)", color: "var(--color-ink)" }}>Events</h2>
-          
-          <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-16)" }}>
-            {events.map((ev, i) => (
-              <div key={i} style={{ display: "flex", flexWrap: "wrap", gap: "var(--spacing-10)", alignItems: "center" }}>
-                <input className="os-input" style={{ flex: "1 1 200px" }} placeholder="Event name" value={ev.name ?? ""} onChange={(e) => updateEvent(i, "name", e.target.value)}  />
-                <input className="os-input" style={{ flex: "1 1 120px" }} placeholder="Date" value={ev.date ?? ""} onChange={(e) => updateEvent(i, "date", e.target.value)}  />
-                <input className="os-input" style={{ flex: "1 1 100px" }} placeholder="Time" value={ev.time ?? ""} onChange={(e) => updateEvent(i, "time", e.target.value)}  />
-                <button type="button" onClick={() => removeEvent(i)} className="btn-ink" style={{ padding: "14px 16px", borderRadius: "var(--radius-input)" }}>✕</button>
-              </div>
-            ))}
-          </div>
-          
-          <button type="button" onClick={addEvent} className="btn-ghost" style={{ marginTop: "var(--spacing-20)", borderStyle: "dashed" }}>
-            + Add event
-          </button>
-        </div>
-
-        {/* Features */}
-        <div style={{ background: "var(--surface-card)", borderRadius: "var(--radius-card)", padding: "var(--spacing-30) var(--spacing-24)", border: "1px solid var(--color-bone)", marginBottom: "var(--spacing-24)" }}>
-          <h2 className="t-heading-sm" style={{ fontSize: "28px", marginBottom: "var(--spacing-20)", color: "var(--color-ink)" }}>Features</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "var(--spacing-12)" }}>
-            {TOGGLE("RSVP form", rsvp, setRsvp)}
-            {TOGGLE("Countdown timer", countdown, setCountdown)}
-            {TOGGLE("Scratch card", scratchCard, setScratchCard)}
-            {TOGGLE("Background music", music, setMusic)}
-            {TOGGLE("Photo gallery", gallery, setGallery)}
-            {TOGGLE("Our Story section", story, setStory)}
-            {TOGGLE("Bilingual (Telugu/English)", bilingual, setBilingual)}
-          </div>
-        </div>
-
-        <CARD title="Client Access">
-          {FIELD("Client Mobile Number", <input className="os-input" type="tel" value={clientMobile} onChange={(e) => setClientMobile(e.target.value)} placeholder="+91 9876543210"  />)}
-          {FIELD("Client Login Email", <input className="os-input" type="email" value={clientEmail} onChange={(e) => setClientEmail(e.target.value)} placeholder="client@example.com"  />)}
-          {FIELD("Client Login Password", <input className="os-input" type="text" value={clientPassword} onChange={(e) => setClientPassword(e.target.value)} placeholder="Create a secure password"  />)}
-          <p className="t-mono" style={{ gridColumn: "1/-1", color: "var(--color-steel)", fontSize: "11px", marginTop: "-8px" }}>
-            * Leaving email/password blank means no client login will be created.
-          </p>
-        </CARD>
+        {/* ── Section 3: Payment ── */}
+        <Section title="Payment" subtitle="Record payment details for this client.">
+          <Field label="Plan Tier">
+            <select style={inputStyle} value={planTier} onChange={e => { const v = e.target.value as any; setPlanTier(v); setAmountPaid(PLAN_PRICES[v]); }}>
+              <option value="Basic">Basic — ₹699</option>
+              <option value="Premium">Premium — ₹1,499</option>
+              <option value="Custom">Custom — ₹3,499</option>
+              <option value="Fully Custom">Fully Custom — ₹8,000+</option>
+            </select>
+          </Field>
+          <Field label="Amount Paid (₹)" hint="Auto-filled from plan. Edit if a different amount was received.">
+            <input style={inputStyle} type="number" min="0" value={amountPaid} onChange={e => setAmountPaid(e.target.value)} placeholder={PLAN_PRICES[planTier]} />
+          </Field>
+          <Field label="Payment Date">
+            <input style={inputStyle} type="date" value={paidAt} onChange={e => setPaidAt(e.target.value)} />
+          </Field>
+        </Section>
 
         {error && (
-          <div style={{ padding: "var(--spacing-16)", marginBottom: "var(--spacing-24)", background: "rgba(248, 65, 49, 0.1)", border: "1px solid var(--color-vermillion)", borderRadius: "var(--radius-input)", color: "var(--color-vermillion)", fontFamily: "var(--font-body)" }}>
+          <div style={{ padding: "14px 20px", marginBottom: 20, background: "rgba(248,65,49,0.08)", border: "1px solid var(--color-vermillion)", borderRadius: "var(--radius-input)", color: "var(--color-vermillion)", fontFamily: "var(--font-body)", fontSize: 14 }}>
             {error}
           </div>
         )}
 
-        <div style={{ display: "flex", gap: "var(--spacing-16)", flexWrap: "wrap" }}>
-          <button type="submit" disabled={saving} className="btn-volt" style={{ flex: "1 1 200px", padding: "16px", fontSize: "16px", justifyContent: "center", borderRadius: "var(--radius-card)" }}>
-            {saving ? "Saving…" : "Publish Invitation"}
+        <div style={{ display: "flex", gap: 14 }}>
+          <button type="submit" disabled={saving} style={{ flex: 1, padding: "15px 0", background: "var(--color-obsidian)", color: "var(--color-concrete)", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: 15, border: "none", borderRadius: "var(--radius-pill)", cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}>
+            {saving ? "Creating…" : "Create Client & Generate Credentials →"}
           </button>
-          <Link href="/admin" className="btn-ghost" style={{ flex: "0 1 120px", padding: "16px", justifyContent: "center", borderRadius: "var(--radius-card)" }}>
-            Cancel
-          </Link>
+          <Link href="/admin" style={{ padding: "15px 28px", fontFamily: "var(--font-body)", fontSize: 14, color: "var(--color-graphite)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none", display: "flex", alignItems: "center" }}>Cancel</Link>
         </div>
-
-        <p className="t-mono" style={{ color: "var(--color-steel)", marginTop: "var(--spacing-24)", textAlign: "center" }}>
-          After publishing, manually add photos to public/customer-assets/{slug}/
-        </p>
       </form>
     </div>
   );

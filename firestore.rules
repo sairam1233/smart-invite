@@ -2,11 +2,13 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
 
-    // ── Public invite pages (read only if active) ──────────────────────────
+    // ── Client invitation records ───────────────────────────────────────────
+    // Collection: invitations/{slug}
+    // Active invitations can be read publicly (guests opening invite link).
+    // Draft/expired: blocked here — server-side code handles those paths.
+    // ALL WRITES via Admin SDK server routes only — never from browser.
     match /invitations/{slug} {
-      // Guests can read only active invitations (gates public rendering)
       allow read: if resource.data.status == 'active';
-      // All writes ONLY via Admin SDK server routes — never from browser
       allow write: if false;
 
       // RSVPs: written only via /api/rsvp (Admin SDK) — no client access
@@ -16,10 +18,11 @@ service cloud.firestore {
     }
 
     // ── User role lookup ────────────────────────────────────────────────────
-    // Created server-side at publish time; never client-writable
+    // Created server-side at onboarding time; never client-writable
     match /users/{uid} {
       allow read, write: if false;
     }
 
   }
 }
+

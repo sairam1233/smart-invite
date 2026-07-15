@@ -2,86 +2,85 @@ import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { adminDb, adminAuth } from "@/lib/firebase/admin";
 import { requireAdmin } from "@/lib/adminGuard";
-import type { InviteData } from "@/lib/types";
-
-
+import type { ClientRecord } from "@/lib/types";
 
 export async function POST(req: Request) {
   const unauthorized = await requireAdmin();
   if (unauthorized) return unauthorized;
 
   try {
-    const data = await req.json() as Partial<InviteData>;
-    const { slug, clientEmail, clientPassword, clientMobile } = data as { slug?: string; clientEmail?: string; clientPassword?: string; clientMobile?: string };
+    const body = await req.json();
+    const {
+      slug, template, lang,
+      clientName, clientEmail, clientPassword, clientMobile, clientCity, clientAddress,
+      amountPaid, planTier, paidAt,
+    } = body;
 
-    if (!slug) {
-      return NextResponse.json({ error: "Missing slug" }, { status: 400 });
+    if (!slug || !template || !clientEmail || !clientPassword) {
+      return NextResponse.json({ error: "Missing required fields: slug, template, clientEmail, clientPassword" }, { status: 400 });
     }
 
     const db = adminDb();
     const docRef = db.collection("invitations").doc(slug);
-    
+
     // Slug collision guard
     const snap = await docRef.get();
     if (snap.exists) {
-      return NextResponse.json({ error: "Slug already exists" }, { status: 409 });
+      return NextResponse.json({ error: "Slug already exists. Choose a different URL path." }, { status: 409 });
     }
 
+    // Create Firebase Auth user for the client
     let clientUid = "";
-    
-    // Create Firebase Auth user for the client if email and password are provided
-    if (clientEmail && clientPassword) {
-      try {
-        const userRecord = await adminAuth().createUser({
-          email: clientEmail,
-          password: clientPassword,
-        });
-        clientUid = userRecord.uid;
-        
-        // Save role lookup
-        await db.collection("users").doc(clientUid).set({
-          role: "client",
-          slug: slug,
-          email: clientEmail,
-          mobile: clientMobile || "",
-        });
-        
-        data.clientUid = clientUid;
-      } catch (authErr: any) {
-        return NextResponse.json({ error: "Failed to create client Auth user: " + authErr.message }, { status: 400 });
-      }
+    try {
+      const userRecord = await adminAuth().createUser({
+        email: clientEmail,
+        password: clientPassword,
+        displayName: clientName || "",
+      });
+      clientUid = userRecord.uid;
+
+      // Save role lookup in users/{uid}
+      await db.collection("users").doc(clientUid).set({
+        role: "client",
+        slug,
+        email: clientEmail,
+      });
+    } catch (authErr: any) {
+      return NextResponse.json(
+        { error: "Failed to create client login: " + authErr.message },
+        { status: 400 }
+      );
     }
 
-    // Build the full invitation document
-    const inviteDoc: InviteData = {
-      ...(data as InviteData),
+    // Build the Firestore ClientRecord — NO invitation content here
+    const record: ClientRecord = {
+      slug,
+      template,
+      lang: lang || "en",
       status: "draft",
+      // Client info
+      clientName: clientName || "",
+      clientEmail,
+      clientMobile: clientMobile || "",
+      clientCity: clientCity || "",
+      clientAddress: clientAddress || "",
       clientUid,
+      // Payment
+      amountPaid: Number(amountPaid) || 0,
+      planTier: planTier || "Basic",
+      paidAt: paidAt || "",
+      // Timestamps
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+      // Analytics (start at zero)
       viewCount: 0,
       rsvpCount: 0,
     };
-    
-    // Clean up before saving
-    const { ...docToSave } = data as any;
-    
-    await docRef.set({
-      ...docToSave,
-      status: "draft",
-      clientUid,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      viewCount: 0,
-      rsvpCount: 0,
-    });
 
+    await docRef.set(record);
     revalidateTag(`invite:${slug}`, "default");
 
-    return NextResponse.json({ 
-      success: true, 
-      slug 
-    });
+    return NextResponse.json({ success: true, slug });
   } catch (error: any) {
     console.error("[POST /api/admin/publish] Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

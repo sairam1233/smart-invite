@@ -13,31 +13,27 @@ export async function POST(req: Request) {
     if (!slug || !status) {
       return NextResponse.json({ error: "Missing slug or status" }, { status: 400 });
     }
-
     if (!["draft", "active", "expired"].includes(status)) {
-      return NextResponse.json({ error: "Invalid status" }, { status: 400 });
+      return NextResponse.json({ error: "Invalid status. Must be: draft, active, or expired" }, { status: 400 });
     }
 
     const db = adminDb();
     const docRef = db.collection("invitations").doc(slug);
-    
     const snap = await docRef.get();
     if (!snap.exists) {
       return NextResponse.json({ error: "Invitation not found" }, { status: 404 });
     }
 
-    const updateData: Record<string, any> = { 
-      status, 
-      updatedAt: new Date().toISOString() 
+    const updateData: Record<string, any> = {
+      status,
+      updatedAt: new Date().toISOString(),
     };
 
     if (status === "active") {
-      updateData.paidAt = new Date().toISOString();
+      updateData.activatedAt = new Date().toISOString();
     }
 
     await docRef.update(updateData);
-
-    // Revalidate the cached page for this slug
     revalidateTag(`invite:${slug}`, "default");
 
     return NextResponse.json({ success: true, status });

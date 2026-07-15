@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getInviteData, getAllInviteSlugs } from "@/lib/getInviteData";
+import { getInviteData, getAllInviteSlugs, getClientRecord } from "@/lib/getInviteData";
 import { loadTemplate } from "@/lib/templates";
 import { ViewTracker } from "@/components/ViewTracker";
 import type { Metadata } from "next";
@@ -38,6 +38,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // ─── Page ────────────────────────────────────────────────────────────────────
 export default async function InvitePage({ params }: Props) {
   const { template, slug } = await params;
+
+  // Check client record first to handle expired gracefully (not 404)
+  const record = await getClientRecord(slug);
+
+  if (record?.status === "expired") {
+    return (
+      <div style={{
+        width: "100vw", minHeight: "100vh",
+        background: "#fafaf9",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontFamily: "Georgia, serif",
+        padding: 24,
+      }}>
+        <div style={{ textAlign: "center", maxWidth: 480 }}>
+          <div style={{ fontSize: 48, marginBottom: 20 }}>🕊️</div>
+          <h1 style={{ fontSize: 28, fontWeight: 400, color: "#1a1a1a", marginBottom: 12, letterSpacing: "-0.02em" }}>
+            This invitation has expired
+          </h1>
+          <p style={{ fontSize: 16, color: "#666", lineHeight: 1.6, margin: 0 }}>
+            The celebration has passed. We hope you were able to join us and share in the joy of this special occasion.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   const [data, TemplateComponent] = await Promise.all([
     getInviteData(slug),

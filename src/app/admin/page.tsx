@@ -12,13 +12,17 @@ export default async function AdminDashboard() {
   const totalViews  = invites.reduce((sum, i) => sum + (i.viewCount  ?? 0), 0);
   const totalRsvps  = invites.reduce((sum, i) => sum + (i.rsvpCount  ?? 0), 0);
   const activeCount = invites.filter((i) => i.status === "active").length;
+  const totalRevenue = invites.reduce((sum, i) => sum + (i.amountPaid ?? 0), 0);
+
 
   const stats = [
-    { label: "Total Invitations", value: invites.length, accent: false },
-    { label: "Active Now",        value: activeCount,    accent: true  },
-    { label: "Total Views",       value: totalViews,     accent: false },
-    { label: "Total RSVPs",       value: totalRsvps,     accent: false },
+    { label: "Total Invitations", value: invites.length,              accent: false },
+    { label: "Active Now",        value: activeCount,                  accent: true  },
+    { label: "Total Views",       value: totalViews,                   accent: false },
+    { label: "Total RSVPs",       value: totalRsvps,                   accent: false },
+    { label: "Revenue (₹)",       value: `₹${totalRevenue.toLocaleString()}`, accent: false },
   ];
+
 
   return (
     <div style={{ width: "100vw", minHeight: "100vh", background: "var(--color-concrete)", overflowX: "clip" }}>
@@ -76,7 +80,7 @@ export default async function AdminDashboard() {
         </div>
 
         {/* Stats Grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px", marginBottom: "64px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "12px", marginBottom: "64px" }}>
           {stats.map((s, i) => (
             <div key={i} style={{ background: "var(--color-ash-gray)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-card)", padding: "24px" }}>
               <p style={{ fontFamily: "var(--font-mono)", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)", marginBottom: "16px", display: "flex", alignItems: "center", gap: "5px" }}>

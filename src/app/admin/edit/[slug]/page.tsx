@@ -1,20 +1,12 @@
-import { getInviteData } from "@/lib/getInviteData";
+import { getClientRecord } from "@/lib/getInviteData";
 import { notFound } from "next/navigation";
-import EditInviteClient from "./EditInviteClient";
-import { adminDb } from "@/lib/firebase/admin";
+import EditClientForm from "./EditClientForm";
 
-interface Props {
-  params: Promise<{ slug: string }>;
-}
+interface Props { params: Promise<{ slug: string }>; }
 
-export default async function EditInvitePage({ params }: Props) {
+export default async function EditClientPage({ params }: Props) {
   const { slug } = await params;
-
-  // Admin edit needs the raw doc (any status), bypassing the public cache
-  const snap = await adminDb().collection("invitations").doc(slug).get();
-  if (!snap.exists) notFound();
-
-  const invite = { ...snap.data(), slug } as any;
-
-  return <EditInviteClient invite={invite} />;
+  const record = await getClientRecord(slug);
+  if (!record) notFound();
+  return <EditClientForm record={record} />;
 }
