@@ -300,6 +300,8 @@ export default function PortfolioClient() {
             alt="Smart Invites logo"
             width={34}
             height={34}
+            quality={100}
+            sizes="68px"
             style={{ objectFit: "contain", flexShrink: 0 }}
             priority
           />
@@ -666,6 +668,8 @@ export default function PortfolioClient() {
                   alt="Smart Invites logo"
                   width={48}
                   height={48}
+                  quality={100}
+                  sizes="96px"
                   style={{ objectFit: "contain", flexShrink: 0 }}
                 />
                 <h3 style={{ fontSize: "24px", fontWeight: 700, margin: 0 }}>Smart Invites</h3>

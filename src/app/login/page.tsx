@@ -210,7 +210,7 @@ export default function LoginPage() {
       {/* Top Nav (Minimal) */}
       <nav style={{ padding: "var(--spacing-30) var(--spacing-40)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "12px" }}>
-          <Image src="/favicon-removebg-preview.png" alt="Smart Invites Logo" width={32} height={32} style={{ objectFit: "contain" }} />
+          <Image src="/favicon-removebg-preview.png" alt="Smart Invites Logo" width={32} height={32} quality={100} sizes="64px" style={{ objectFit: "contain" }} />
           <div style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 600, letterSpacing: "-0.03em", color: "var(--color-ink)" }}>
             Smart Invites
           </div>

@@ -34,7 +34,7 @@ export default async function AdminDashboard() {
         background: "var(--color-concrete)",
       }}>
         <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
-          <Image src="/favicon-removebg-preview.png" alt="Smart Invites" width={28} height={28} style={{ objectFit: "contain" }} />
+          <Image src="/favicon-removebg-preview.png" alt="Smart Invites" width={28} height={28} quality={100} sizes="56px" style={{ objectFit: "contain" }} />
           <span style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, letterSpacing: "-0.04em", color: "var(--color-ink)" }}>
             Smart Invites
           </span>
