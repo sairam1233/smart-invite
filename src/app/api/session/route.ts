@@ -44,6 +44,7 @@ export async function POST(req: Request) {
 
 export async function DELETE() {
   const cookieStore = await cookies();
+  cookieStore.delete("admin-auth");
   cookieStore.delete("smartinvite-admin-session");
   cookieStore.delete("smartinvite-client-session");
   return NextResponse.json({ success: true });

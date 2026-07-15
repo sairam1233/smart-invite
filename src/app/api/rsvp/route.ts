@@ -33,7 +33,7 @@ export async function POST(req: Request) {
 
   try {
     const data = await req.json();
-    const { slug, guestName, attending, guestCount, phone, customFieldValues, honeypot } = data;
+    const { slug, guestName, attending, guestCount, message, customFieldValues, honeypot } = data;
 
     // Honeypot field for basic bot protection
     if (honeypot) {
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
       guestName,
       attending: Boolean(attending),
       guestCount: Number(guestCount) || (attending ? 1 : 0),
-      phone: phone || null,
+      message: message || null,
       customFieldValues: customFieldValues || {},
       submittedAt: new Date().toISOString(),
     });
@@ -86,8 +86,8 @@ export async function POST(req: Request) {
               guest_name: guestName,
               attending: attending ? "Yes" : "No",
               guest_count: guestCount,
-              phone: phone || "Not provided",
-              note: customFieldValues?.note || "None",
+              phone: "Removed per privacy policy",
+              note: message || customFieldValues?.note || "None",
               slug: slug,
             }
           })

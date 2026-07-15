@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import Image from "next/image";
 import type { ClientRecord } from "@/lib/types";
+import { getInviteData } from "@/lib/getInviteData";
 import DashboardClient from "./DashboardClient";
 
 export const dynamic = "force-dynamic";
@@ -61,8 +62,9 @@ export default async function DashboardPage() {
   }
 
   const rsvps = await getRsvps(record.slug);
+  const inviteData = await getInviteData(record.slug);
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
   const inviteUrl = `${BASE_URL}/invite/${record.template}/${record.slug}`;
 
-  return <DashboardClient record={record} rsvps={rsvps} inviteUrl={inviteUrl} />;
+  return <DashboardClient record={record} rsvps={rsvps} inviteUrl={inviteUrl} inviteData={inviteData} />;
 }

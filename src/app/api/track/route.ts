@@ -1,6 +1,9 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
 import { FieldValue } from "firebase-admin/firestore";
+import geoip from "geoip-lite";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
   try {
@@ -19,14 +22,17 @@ export async function POST(req: Request) {
     const isMobile = /Mobile|Android|iP(hone|od)|IEMobile|BlackBerry|Kindle|Silk-Accelerated|(hpw|web)OS|Opera M(obi|ini)/i.test(ua);
     const device = isMobile ? "mobile" : "desktop";
 
-    // City tracking via Vercel geo headers (free, built into every Vercel request)
-    // Falls back to "Unknown" in localhost dev mode
-    const city    = req.headers.get("x-vercel-ip-city")    || "";
-    const region  = req.headers.get("x-vercel-ip-region")  || "";
-    // Build a readable city key: "Hyderabad, Telangana" or just "Hyderabad" or "Unknown"
-    const cityKey = city
-      ? (region ? `${decodeURIComponent(city)}, ${decodeURIComponent(region)}` : decodeURIComponent(city))
-      : "Unknown";
+    // Manual IP tracking using geoip-lite (no Vercel dependency)
+    const forwarded = req.headers.get("x-forwarded-for");
+    const ip = forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip") || "127.0.0.1";
+    
+    let cityKey = "Unknown";
+    if (ip && ip !== "127.0.0.1" && ip !== "::1") {
+      const geo = geoip.lookup(ip);
+      if (geo && geo.city) {
+        cityKey = geo.region ? `${geo.city}, ${geo.region}` : geo.city;
+      }
+    }
 
     await adminDb().doc(`invitations/${slug}`).update({
       viewCount:                             FieldValue.increment(1),
@@ -36,7 +42,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ success: true });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[POST /api/track] Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

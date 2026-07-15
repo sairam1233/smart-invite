@@ -57,8 +57,17 @@ export interface InviteAssets {
 }
 
 // ─── Features (optional toggles) ──────────────────────────────────────────
+export interface RsvpField {
+  id: string;
+  label: string;
+  type: "text" | "number" | "select" | "radio" | "checkbox";
+  required?: boolean;
+  options?: string[]; // for select/radio
+}
+
 export interface InviteFeatures {
   rsvp?: boolean;
+  rsvpFields?: RsvpField[];
   countdown?: boolean;
   scratchCard?: boolean;
   music?: boolean;

@@ -1,43 +1,49 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import type { ClientRecord } from "@/lib/types";
+import type { ClientRecord, InviteData } from "@/lib/types";
+import { gsap } from "gsap";
 
 interface Props {
   record: ClientRecord;
   rsvps: Array<Record<string, any>>;
   inviteUrl: string;
+  inviteData?: InviteData | null;
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+type TimeFilter = "today" | "7days" | "month";
 
-function StatCard({ label, value, accent }: { label: string; value: string | number; accent?: boolean }) {
-  return (
-    <div style={{ background: "var(--color-concrete)", border: `1px solid ${accent ? "var(--color-volt)" : "var(--color-bone)"}`, borderRadius: "var(--radius-card)", padding: "20px 22px" }}>
-      <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, textTransform: "uppercase", letterSpacing: "0.05em", color: accent ? "var(--color-volt)" : "var(--color-steel)", marginBottom: 10, display: "flex", alignItems: "center", gap: 5 }}>
-        {accent && <span style={{ width: 5, height: 5, background: "var(--color-volt)", borderRadius: "50%", display: "inline-block" }} />}
-        {label}
-      </p>
-      <p style={{ fontFamily: "var(--font-display)", fontSize: 36, fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--color-ink)", margin: 0 }}>
-        {value}
-      </p>
-    </div>
-  );
-}
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600, letterSpacing: "-0.03em", color: "var(--color-ink)", margin: "0 0 16px" }}>
-      {children}
-    </h2>
-  );
-}
-
-// ── Main ─────────────────────────────────────────────────────────────────────
-
-export default function DashboardClient({ record, rsvps, inviteUrl }: Props) {
+export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }: Props) {
   const [copied, setCopied] = useState(false);
+  const [filter, setFilter] = useState<TimeFilter>("7days");
+  
+  const containerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+
+  // GSAP Entrance Animations
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // 1. Grid Cells Stagger
+      gsap.fromTo(".bento-cell", 
+        { y: 40, opacity: 0, scale: 0.98 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.1, ease: "power4.out" }
+      );
+    }, containerRef);
+    return () => ctx.revert();
+  }, []);
+
+  // GSAP Chart Bar Animation on Filter Change
+  useEffect(() => {
+    if (!chartRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(".chart-bar-fill", 
+        { height: "0%" },
+        { height: (i, el) => el.dataset.h, duration: 1.2, stagger: 0.05, ease: "expo.out", overwrite: true }
+      );
+    }, chartRef);
+    return () => ctx.revert();
+  }, [filter]);
 
   const copyUrl = () => {
     navigator.clipboard.writeText(inviteUrl);
@@ -45,15 +51,13 @@ export default function DashboardClient({ record, rsvps, inviteUrl }: Props) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const logout = () => {
-    document.cookie = "smartinvite-client-session=; max-age=0; path=/";
-    document.cookie = "client-session=; max-age=0; path=/";
-    window.location.href = "/login";
+  const logout = async () => {
+    await fetch("/api/session", { method: "DELETE" });
+    window.location.href = "/";
   };
 
   const status = record.status ?? "draft";
   const isActive = status === "active";
-  const statusColor = isActive ? "#10b981" : status === "expired" ? "#ef4444" : "#f59e0b";
 
   // ── Analytics ─────────────────────────────────────────────────────────────
   const byCity = record.views?.byCity ?? {};
@@ -62,38 +66,53 @@ export default function DashboardClient({ record, rsvps, inviteUrl }: Props) {
 
   const totalViews   = record.viewCount ?? 0;
   const mobileViews  = byDevice["mobile"] ?? 0;
-  const desktopViews = byDevice["desktop"] ?? 0;
   const mobilePct    = totalViews > 0 ? Math.round((mobileViews / totalViews) * 100) : 0;
 
   // Sort cities by views desc
   const cityEntries = Object.entries(byCity).sort((a, b) => b[1] - a[1]);
   const maxCityViews = cityEntries[0]?.[1] ?? 1;
 
-  // Last 7 days bar chart
-  const last7Days = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (6 - i));
-    const key = d.toISOString().split("T")[0].replace(/-/g, "");
-    const label = d.toLocaleDateString("en-IN", { weekday: "short" });
-    return { key, label, count: byDay[key] ?? 0 };
-  });
-  const maxDayViews = Math.max(...last7Days.map(d => d.count), 1);
+  // Chart Data based on Filter
+  const getChartData = () => {
+    const days = filter === "today" ? 1 : filter === "7days" ? 7 : 30;
+    return Array.from({ length: days }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - ((days - 1) - i));
+      const key = d.toISOString().split("T")[0].replace(/-/g, "");
+      const label = filter === "month" && i % 5 !== 0 ? "" : d.toLocaleDateString("en-IN", { day: "numeric", month: filter === "today" ? "long" : "short" });
+      return { key, label, count: byDay[key] ?? 0 };
+    });
+  };
+  const chartData = getChartData();
+  const maxDayViews = Math.max(...chartData.map(d => d.count), 1);
+  const totalInFilter = chartData.reduce((sum, d) => sum + d.count, 0);
 
   // RSVPs summary
   const confirmed  = rsvps.filter(r => r.attending === true || r.attending === "yes" || r.attending === "Yes").length;
   const declined   = rsvps.filter(r => r.attending === false || r.attending === "no"  || r.attending === "No").length;
   const totalGuests = rsvps.reduce((s, r) => s + (Number(r.guestCount) || 0), 0);
 
+  // Dynamic Custom RSVP Fields
+  const customConfig = inviteData?.features?.rsvpFields || [];
+
   // CSV export
   const exportCsv = () => {
-    const header = ["Name", "Attending", "Guests", "Phone", "Date"].join(",");
-    const rows = rsvps.map(r => [
-      `"${r.guestName ?? ""}"`,
-      r.attending === true || r.attending === "yes" || r.attending === "Yes" ? "Yes" : "No",
-      r.guestCount ?? 0,
-      `"${r.phone ?? ""}"`,
-      r.submittedAt ? new Date(r.submittedAt).toLocaleDateString("en-IN") : "",
-    ].join(","));
+    const baseHeaders = ["Name", "Attending", "Guests", "Message", "Date"];
+    const customHeaders = customConfig.map(f => f.label);
+    const header = [...baseHeaders, ...customHeaders].join(",");
+
+    const rows = rsvps.map(r => {
+      const customVals = customConfig.map(f => `"${r.customFieldValues?.[f.id] || ""}"`);
+      return [
+        `"${r.guestName ?? ""}"`,
+        r.attending === true || r.attending === "yes" || r.attending === "Yes" ? "Yes" : "No",
+        r.guestCount ?? 0,
+        `"${r.message ?? ""}"`,
+        r.submittedAt ? new Date(r.submittedAt).toLocaleDateString("en-IN") : "",
+        ...customVals
+      ].join(",");
+    });
+
     const csv = [header, ...rows].join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const a = document.createElement("a");
@@ -102,164 +121,279 @@ export default function DashboardClient({ record, rsvps, inviteUrl }: Props) {
     a.click();
   };
 
-  const card: React.CSSProperties = {
-    background: "var(--color-ash-gray)",
-    border: "1px solid var(--color-bone)",
-    borderRadius: "var(--radius-card)",
-    padding: "24px 26px",
-    marginBottom: 18,
-  };
-
   return (
-    <div style={{ width: "100vw", minHeight: "100vh", background: "var(--color-concrete)", overflowX: "clip" }}>
+    <div style={{ width: "100vw", minHeight: "100vh", background: "#f8f9fa", overflowX: "clip", fontFamily: "var(--font-body)" }}>
+      
+      {/* Global CSS for Bento Grid */}
+      <style dangerouslySetInnerHTML={{ __html: `
+        :root {
+          --bento-bg: #ffffff;
+          --bento-border: #eef0f2;
+          --bento-radius: 28px;
+          --bento-accent: #ff5138;
+          --bento-dark: #111111;
+        }
+        
+        .bento-wrapper { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+        
+        .bento-grid {
+          display: grid;
+          grid-template-columns: repeat(12, 1fr);
+          gap: 20px;
+        }
+
+        .bento-cell {
+          background: var(--bento-bg);
+          border: 1px solid var(--bento-border);
+          border-radius: var(--bento-radius);
+          padding: 32px;
+          box-shadow: 0 10px 40px -10px rgba(0,0,0,0.03);
+          position: relative;
+          overflow: hidden;
+          transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .bento-cell:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 20px 40px -10px rgba(0,0,0,0.06);
+        }
+
+        .bento-hero { grid-column: span 8; display: flex; flex-direction: column; justify-content: space-between; }
+        .bento-pulse { grid-column: span 4; background: var(--bento-dark); color: white; border: none; display: flex; flex-direction: column; justify-content: center; }
+        .bento-locations { grid-column: span 4; display: flex; flex-direction: column; }
+        .bento-chart { grid-column: span 8; display: flex; flex-direction: column; }
+        .bento-rsvps { grid-column: span 12; }
+
+        .bento-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 24px; color: var(--bento-dark); }
+        .bento-pulse .bento-title { color: rgba(255,255,255,0.6); }
+
+        /* Chart specific */
+        .filter-btn { padding: 6px 14px; font-family: var(--font-body); font-size: 13px; font-weight: 500; border-radius: 20px; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; background: transparent; color: #666; }
+        .filter-btn.active { background: var(--bento-dark); color: white; }
+        .filter-btn:not(.active):hover { background: #f0f0f0; }
+
+        .chart-bar-wrap { position: relative; width: 100%; border-radius: 6px 6px 0 0; background: #f4f5f7; overflow: hidden; }
+        .chart-bar-fill { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(180deg, var(--bento-accent) 0%, #ff735c 100%); border-radius: 6px 6px 0 0; transform-origin: bottom; }
+
+        /* Table */
+        .rsvps-table-container { overflow-x: auto; margin: 0 -32px -32px; padding: 0 32px 32px; }
+        .rsvps-table { width: 100%; min-width: 700px; border-collapse: collapse; font-family: var(--font-body); font-size: 14px; }
+        .rsvps-table th { padding: 16px; text-align: left; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; font-weight: 600; border-bottom: 1px solid var(--bento-border); white-space: nowrap; }
+        .rsvps-table td { padding: 16px; border-bottom: 1px solid var(--bento-border); color: var(--bento-dark); white-space: nowrap; }
+
+        @media (max-width: 900px) {
+          .bento-wrapper { padding: 24px 16px; }
+          .bento-hero { grid-column: span 12; }
+          .bento-pulse { grid-column: span 12; }
+          .bento-chart { grid-column: span 12; order: 3; }
+          .bento-locations { grid-column: span 12; order: 4; }
+          .bento-rsvps { grid-column: span 12; order: 5; }
+          
+          .bento-cell { padding: 24px; border-radius: 20px; }
+          .rsvps-table-container { margin: 0 -24px -24px; padding: 0 24px 24px; }
+        }
+      ` }} />
 
       {/* Nav */}
-      <nav style={{ padding: "0 40px", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid var(--color-bone)", background: "var(--color-concrete)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Image src="/favicon-removebg-preview.png" alt="Smart Invites" width={26} height={26} quality={100} style={{ objectFit: "contain" }} />
-          <span style={{ fontFamily: "var(--font-display)", fontSize: 17, fontWeight: 700, letterSpacing: "-0.04em", color: "var(--color-ink)" }}>Smart Invites</span>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-steel)", marginLeft: 4 }}>/ My Dashboard</span>
+      <nav style={{ padding: "0 clamp(16px, 5vw, 40px)", height: 72, display: "flex", alignItems: "center", justifyContent: "space-between", background: "#f8f9fa" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <Image src="/favicon-removebg-preview.png" alt="Smart Invites" width={32} height={32} quality={100} style={{ objectFit: "contain" }} />
+          <span style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, letterSpacing: "-0.04em", color: "#111" }}>Smart Invites</span>
         </div>
-        <button onClick={logout} style={{ padding: "7px 18px", background: "var(--color-obsidian)", color: "var(--color-concrete)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 13, border: "none", borderRadius: "var(--radius-pill)", cursor: "pointer" }}>
+        <button onClick={logout} style={{ padding: "8px 24px", background: "rgba(0,0,0,0.04)", color: "#111", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 13, border: "none", borderRadius: 40, cursor: "pointer", transition: "all 0.2s" }} onMouseOver={e => e.currentTarget.style.background="rgba(0,0,0,0.08)"} onMouseOut={e => e.currentTarget.style.background="rgba(0,0,0,0.04)"}>
           Log out
         </button>
       </nav>
 
-      {/* Content */}
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px" }}>
+      {/* Grid Container */}
+      <div className="bento-wrapper" ref={containerRef}>
+        <div className="bento-grid">
 
-        {/* ── Invitation card ── */}
-        <div style={{ ...card, marginBottom: 20 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                <span style={{ padding: "3px 12px", background: statusColor + "22", color: statusColor, border: `1px solid ${statusColor}`, borderRadius: "var(--radius-pill)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 700 }}>
-                  {status.toUpperCase()}
-                </span>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-steel)", background: "var(--color-concrete)", padding: "3px 10px", borderRadius: "var(--radius-pill)", border: "1px solid var(--color-bone)" }}>
-                  {record.planTier}
-                </span>
-              </div>
-              <h1 style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 600, letterSpacing: "-0.04em", color: "var(--color-ink)", margin: "0 0 4px" }}>
+          {/* 1. Hero Cell */}
+          <div className="bento-cell bento-hero">
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 24 }}>
+              <span style={{ padding: "4px 14px", background: isActive ? "rgba(16,185,129,0.1)" : "rgba(245,158,11,0.1)", color: isActive ? "#10b981" : "#f59e0b", borderRadius: 20, fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 700, letterSpacing: "0.05em" }}>
+                {status.toUpperCase()}
+              </span>
+              <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "#888", background: "#f4f5f7", padding: "4px 12px", borderRadius: 20, letterSpacing: "0.05em", fontWeight: 600 }}>
+                {record.planTier}
+              </span>
+            </div>
+            
+            <div style={{ marginBottom: 32 }}>
+              <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(32px, 4vw, 44px)", fontWeight: 600, letterSpacing: "-0.04em", color: "#111", margin: "0 0 8px" }}>
                 Your Invitation
               </h1>
-              <p style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-steel)", margin: 0, wordBreak: "break-all" }}>
+              <p style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(12px, 2vw, 14px)", color: "#666", margin: 0, wordBreak: "break-all" }}>
                 {inviteUrl}
               </p>
             </div>
-            <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
-              <button onClick={copyUrl} style={{ padding: "9px 18px", background: copied ? "#10b981" : "var(--color-obsidian)", color: "var(--color-concrete)", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 13, border: "none", borderRadius: "var(--radius-pill)", cursor: "pointer", transition: "background 0.2s" }}>
+
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <button onClick={copyUrl} style={{ padding: "14px 28px", background: copied ? "#10b981" : "var(--bento-dark)", color: "#fff", fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 14, border: "none", borderRadius: 40, cursor: "pointer", transition: "all 0.2s", display: "flex", alignItems: "center", gap: 8 }}>
                 {copied ? "✓ Copied!" : "Copy Link"}
               </button>
               {isActive && (
-                <a href={inviteUrl} target="_blank" rel="noopener" style={{ padding: "9px 18px", fontFamily: "var(--font-body)", fontSize: 13, color: "var(--color-graphite)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>
-                  Open ↗
+                <a href={inviteUrl} target="_blank" rel="noopener" style={{ padding: "14px 28px", fontFamily: "var(--font-body)", fontSize: 14, fontWeight: 600, color: "#111", background: "transparent", border: "1px solid #ddd", borderRadius: 40, textDecoration: "none", display: "flex", alignItems: "center", gap: 8, transition: "background 0.2s" }} onMouseOver={e => e.currentTarget.style.background="#f4f5f7"} onMouseOut={e => e.currentTarget.style.background="transparent"}>
+                  Open Live ↗
                 </a>
               )}
             </div>
           </div>
-        </div>
 
-        {/* ── Stats ── */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginBottom: 20 }}>
-          <StatCard label="Total Views"  value={totalViews} accent />
-          <StatCard label="Total RSVPs"  value={record.rsvpCount ?? 0} />
-          <StatCard label="Mobile Views" value={`${mobilePct}%`} />
-          <StatCard label="Desktop Views" value={`${100 - mobilePct}%`} />
-        </div>
+          {/* 2. Pulse Cell (Total Views) */}
+          <div className="bento-cell bento-pulse">
+            <h2 className="bento-title" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--bento-accent)", boxShadow: "0 0 12px var(--bento-accent)" }} />
+              Total Views
+            </h2>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(56px, 6vw, 72px)", fontWeight: 600, letterSpacing: "-0.05em", lineHeight: 1, margin: "0 0 16px" }}>
+              {totalViews.toLocaleString()}
+            </div>
+            <div style={{ display: "flex", gap: 16 }}>
+              <div>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "rgba(255,255,255,0.5)", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: 4 }}>Mobile</span>
+                <span style={{ fontSize: 18, fontWeight: 500 }}>{mobilePct}%</span>
+              </div>
+              <div>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "rgba(255,255,255,0.5)", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: 4 }}>Desktop</span>
+                <span style={{ fontSize: 18, fontWeight: 500 }}>{100 - mobilePct}%</span>
+              </div>
+            </div>
+          </div>
 
-        {/* ── Views by city ── */}
-        {cityEntries.length > 0 && (
-          <div style={card}>
-            <SectionTitle>Views by Location</SectionTitle>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {cityEntries.map(([city, count], i) => (
-                <div key={city} style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-steel)", width: 22, textAlign: "right", flexShrink: 0 }}>{i + 1}</span>
-                  <span style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--color-ink)", minWidth: 160, flex: "0 0 auto" }}>{city}</span>
-                  <div style={{ flex: 1, height: 8, background: "var(--color-bone)", borderRadius: 4, overflow: "hidden" }}>
-                    <div style={{ height: "100%", width: `${(count / maxCityViews) * 100}%`, background: "var(--color-volt)", borderRadius: 4, transition: "width 0.6s ease" }} />
+          {/* 3. Location Heatmap Cell */}
+          <div className="bento-cell bento-locations">
+            <h2 className="bento-title">Top Locations</h2>
+            {cityEntries.length === 0 ? (
+              <p style={{ color: "#888", fontSize: 14 }}>No location data yet.</p>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1, justifyContent: "center" }}>
+                {cityEntries.slice(0, 4).map(([city, count], i) => (
+                  <div key={city}>
+                    <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6, fontSize: 13, fontWeight: 500 }}>
+                      <span style={{ color: "#111" }}>{city}</span>
+                      <span style={{ color: "#888", fontFamily: "var(--font-mono)" }}>{count.toLocaleString()}</span>
+                    </div>
+                    <div style={{ height: 6, background: "#f4f5f7", borderRadius: 4, overflow: "hidden" }}>
+                      <div style={{ height: "100%", width: `${(count / maxCityViews) * 100}%`, background: "var(--bento-accent)", borderRadius: 4 }} />
+                    </div>
                   </div>
-                  <span style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600, letterSpacing: "-0.04em", color: "var(--color-ink)", width: 40, textAlign: "right", flexShrink: 0 }}>{count}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── Views last 7 days ── */}
-        <div style={card}>
-          <SectionTitle>Views — Last 7 Days</SectionTitle>
-          <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: 100 }}>
-            {last7Days.map(d => (
-              <div key={d.key} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, height: "100%" }}>
-                <div style={{ flex: 1, width: "100%", display: "flex", alignItems: "flex-end" }}>
-                  <div style={{ width: "100%", height: `${d.count > 0 ? Math.max((d.count / maxDayViews) * 100, 8) : 4}%`, background: d.count > 0 ? "var(--color-volt)" : "var(--color-bone)", borderRadius: "4px 4px 0 0", transition: "height 0.4s ease" }} />
-                </div>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-steel)", textAlign: "center" }}>{d.label}</span>
-                <span style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 600, color: "var(--color-ink)" }}>{d.count}</span>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── RSVPs ── */}
-        <div style={card}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 10 }}>
-            <div>
-              <SectionTitle>RSVP Responses</SectionTitle>
-              <div style={{ display: "flex", gap: 14, marginTop: -8 }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "#10b981" }}>✓ {confirmed} Confirmed</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "#ef4444" }}>✗ {declined} Declined</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "var(--color-steel)" }}>Total guests: {totalGuests}</span>
-              </div>
-            </div>
-            {rsvps.length > 0 && (
-              <button onClick={exportCsv} style={{ padding: "8px 18px", background: "var(--color-concrete)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", fontFamily: "var(--font-body)", fontSize: 13, fontWeight: 500, color: "var(--color-graphite)", cursor: "pointer" }}>
-                Export CSV ↓
-              </button>
             )}
           </div>
 
-          {rsvps.length === 0 ? (
-            <div style={{ padding: "40px 20px", textAlign: "center", background: "var(--color-concrete)", borderRadius: "var(--radius-input)", border: "1px dashed var(--color-bone)" }}>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--color-steel)", margin: 0 }}>No RSVPs yet. Share your invitation link to start receiving them!</p>
+          {/* 4. Analytics Chart Cell */}
+          <div className="bento-cell bento-chart">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16, marginBottom: 32 }}>
+              <div>
+                <h2 className="bento-title" style={{ marginBottom: 8 }}>Views Analytics</h2>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+                  <span style={{ fontFamily: "var(--font-display)", fontSize: 36, fontWeight: 600, color: "#111", lineHeight: 1 }}>{totalInFilter.toLocaleString()}</span>
+                  <span style={{ fontSize: 13, color: "#888" }}>in this period</span>
+                </div>
+              </div>
+              <div style={{ display: "flex", gap: 4, background: "#f4f5f7", padding: 4, borderRadius: 24 }}>
+                <button className={`filter-btn ${filter === "today" ? "active" : ""}`} onClick={() => setFilter("today")}>Today</button>
+                <button className={`filter-btn ${filter === "7days" ? "active" : ""}`} onClick={() => setFilter("7days")}>7 Days</button>
+                <button className={`filter-btn ${filter === "month" ? "active" : ""}`} onClick={() => setFilter("month")}>Month</button>
+              </div>
             </div>
-          ) : (
-            <div style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-body)", fontSize: 13 }}>
-                <thead>
-                  <tr style={{ borderBottom: "2px solid var(--color-bone)" }}>
-                    {["Name", "Attending", "Guests", "Phone", "Date"].map(h => (
-                      <th key={h} style={{ padding: "8px 12px", textAlign: "left", fontFamily: "var(--font-mono)", fontSize: 10, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)", fontWeight: 400 }}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rsvps.map((r, i) => {
-                    const yes = r.attending === true || r.attending === "yes" || r.attending === "Yes";
-                    return (
-                      <tr key={r.id || i} style={{ borderBottom: "1px solid var(--color-bone)" }}>
-                        <td style={{ padding: "10px 12px", color: "var(--color-ink)", fontWeight: 500 }}>{r.guestName ?? "—"}</td>
-                        <td style={{ padding: "10px 12px" }}>
-                          <span style={{ padding: "2px 10px", borderRadius: "var(--radius-pill)", background: yes ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)", color: yes ? "#10b981" : "#ef4444", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 700 }}>
-                            {yes ? "Yes" : "No"}
-                          </span>
-                        </td>
-                        <td style={{ padding: "10px 12px", color: "var(--color-graphite)" }}>{r.guestCount ?? "—"}</td>
-                        <td style={{ padding: "10px 12px", color: "var(--color-graphite)", fontFamily: "var(--font-mono)", fontSize: 12 }}>{r.phone ?? "—"}</td>
-                        <td style={{ padding: "10px 12px", color: "var(--color-steel)", fontFamily: "var(--font-mono)", fontSize: 11 }}>
-                          {r.submittedAt ? new Date(r.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "—"}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
 
+            <div ref={chartRef} style={{ display: "flex", alignItems: "flex-end", gap: filter === "month" ? "1%" : "3%", height: 160, flex: 1 }}>
+              {chartData.map((d, i) => {
+                // Ensure minimal height for 0 count to show the bar structure
+                const hPct = d.count > 0 ? Math.max((d.count / maxDayViews) * 100, 4) : 0;
+                return (
+                  <div key={d.key} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, height: "100%" }}>
+                    <div className="chart-bar-wrap" style={{ flex: 1 }}>
+                      {/* data-h allows GSAP to animate to this percentage */}
+                      <div className="chart-bar-fill" data-h={`${hPct}%`} />
+                    </div>
+                    {d.label && (
+                      <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#888", whiteSpace: "nowrap" }}>
+                        {d.label}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 5. RSVPs Full Width Cell */}
+          <div className="bento-cell bento-rsvps">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 32 }}>
+              <div>
+                <h2 className="bento-title" style={{ marginBottom: 12 }}>Guest RSVPs</h2>
+                <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <div style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(16,185,129,0.1)", color: "#10b981", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 18 }}>{confirmed}</div>
+                    <span style={{ fontSize: 13, fontWeight: 500, color: "#666" }}>Confirmed</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <div style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(239,68,68,0.1)", color: "#ef4444", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 18 }}>{declined}</div>
+                    <span style={{ fontSize: 13, fontWeight: 500, color: "#666" }}>Declined</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <div style={{ width: 40, height: 40, borderRadius: "50%", background: "#f4f5f7", color: "#111", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 18 }}>{totalGuests}</div>
+                    <span style={{ fontSize: 13, fontWeight: 500, color: "#666" }}>Total Guests</span>
+                  </div>
+                </div>
+              </div>
+              
+              {rsvps.length > 0 && (
+                <button onClick={exportCsv} style={{ padding: "10px 20px", background: "#fff", border: "1px solid #ddd", borderRadius: 40, fontFamily: "var(--font-body)", fontSize: 13, fontWeight: 600, color: "#111", cursor: "pointer", transition: "all 0.2s", display: "flex", alignItems: "center", gap: 6 }} onMouseOver={e => e.currentTarget.style.background="#f4f5f7"} onMouseOut={e => e.currentTarget.style.background="#fff"}>
+                  Export CSV ↓
+                </button>
+              )}
+            </div>
+
+            {rsvps.length === 0 ? (
+              <div style={{ padding: "60px 20px", textAlign: "center", background: "#f4f5f7", borderRadius: 16 }}>
+                <p style={{ fontSize: 14, color: "#888", margin: 0 }}>No RSVPs yet. Share your invitation link to start receiving them!</p>
+              </div>
+            ) : (
+              <div className="rsvps-table-container">
+                <table className="rsvps-table">
+                  <thead>
+                    <tr>
+                      {["Name", "Attending", "Guests", "Message", "Date"].map(h => <th key={h}>{h}</th>)}
+                      {customConfig.map(f => <th key={f.id} style={{ color: "var(--bento-accent)" }}>{f.label}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rsvps.map((r, i) => {
+                      const yes = r.attending === true || r.attending === "yes" || r.attending === "Yes";
+                      return (
+                        <tr key={r.id || i}>
+                          <td style={{ fontWeight: 500 }}>{r.guestName ?? "—"}</td>
+                          <td>
+                            <span style={{ padding: "4px 12px", borderRadius: 20, background: yes ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)", color: yes ? "#10b981" : "#ef4444", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 700, letterSpacing: "0.05em" }}>
+                              {yes ? "YES" : "NO"}
+                            </span>
+                          </td>
+                          <td style={{ color: "#666" }}>{r.guestCount ?? "—"}</td>
+                          <td style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "#666" }}>{r.message ?? "—"}</td>
+                          <td style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "#888" }}>
+                            {r.submittedAt ? new Date(r.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "—"}
+                          </td>
+                          {customConfig.map(f => (
+                            <td key={f.id} style={{ color: "#111", fontWeight: 500 }}>
+                              {r.customFieldValues?.[f.id] || "—"}
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+
+        </div>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { InviteData, WeddingEvent } from "@/lib/types";
+import RSVPForm from "@/components/shared/RSVPForm";
 import "./styles.css";
 
 // ─── Translation helper ───────────────────────────────────────────────────────
@@ -240,14 +241,12 @@ function useMusicPlayer(src?: string) {
 // ─── Main template component ──────────────────────────────────────────────────
 export default function WeddingRoyal({ data }: { data: InviteData }) {
   const lang = (data.lang === "te" ? "te" : "en") as Lang;
-  const t    = T[lang];
   const { couple, ceremony, venue, events, story, contacts, assets, features } = data;
 
   // State
   const [isOpen,     setIsOpen]     = useState(false);
   const [siteVisible,setSiteVisible]= useState(false);
   const [siteLift,   setSiteLift]   = useState(false);
-  const [rsvpDone,   setRsvpDone]   = useState(false);
   const [activeLang, setActiveLang] = useState<Lang>(lang);
 
   const t2 = T[activeLang]; // current UI language
@@ -256,7 +255,7 @@ export default function WeddingRoyal({ data }: { data: InviteData }) {
   const countdown = useCountdown(ceremony.date, ceremony.muhurtham ?? ceremony.time);
 
   // Scratch card
-  const scratch = useScratch(features?.scratchCard ?? false);
+  const { cardRef, canvasRef, hintRef, reset: resetScratch } = useScratch(features?.scratchCard ?? false);
 
   // Music
   const music = useMusicPlayer(features?.music ? assets?.music : undefined);
@@ -443,7 +442,7 @@ export default function WeddingRoyal({ data }: { data: InviteData }) {
               <p className="sec-note">{t2.scratchNote}</p>
             </div>
             <div className="reveal">
-              <div className="scratch-card" ref={scratch.cardRef} id="scratchCard">
+              <div className="scratch-card" ref={cardRef} id="scratchCard">
                 <div className="scratch-reveal">
                   <span className="sr-deco">{t2.saveDate}</span>
                   <span className="sr-day">{ceremony.day ?? ""}</span>
@@ -451,10 +450,10 @@ export default function WeddingRoyal({ data }: { data: InviteData }) {
                   <span className="sr-month">{ceremony.date.split(" ").slice(1).join(" ")}</span>
                   <span className="sr-time">{t2.saveDate} · {ceremony.muhurtham ?? ceremony.time}</span>
                 </div>
-                <canvas className="scratch-canvas" ref={scratch.canvasRef} id="scratchCanvas"/>
-                <div className="scratch-hint" ref={scratch.hintRef} id="scratchHint">{t2.scratchHint}</div>
+                <canvas className="scratch-canvas" ref={canvasRef} id="scratchCanvas"/>
+                <div className="scratch-hint" ref={hintRef} id="scratchHint">{t2.scratchHint}</div>
               </div>
-              <button className="reset-scratch" onClick={scratch.reset}>{t2.revealAgain}</button>
+              <button className="reset-scratch" onClick={resetScratch}>{t2.revealAgain}</button>
             </div>
           </section>
         )}
@@ -534,18 +533,20 @@ export default function WeddingRoyal({ data }: { data: InviteData }) {
               <p className="sec-kicker">{t2.respond}</p>
               <h2 className="sec-title">{t2.joinUs}</h2>
             </div>
-            <form className="rsvp-form reveal" onSubmit={(e) => { e.preventDefault(); setRsvpDone(true); }}>
-              <input type="text"   required placeholder={t2.yourName}   aria-label={t2.yourName}/>
-              <input type="number" required placeholder={t2.guestCount} aria-label={t2.guestCount} min="1"/>
-              <select required aria-label={t2.willAttend}>
-                <option value="">{t2.willAttend}</option>
-                <option value="yes">{t2.yes}</option>
-                <option value="no">{t2.no}</option>
-              </select>
-              <textarea rows={3} placeholder={t2.note} aria-label={t2.note}/>
-              <button type="submit" className="rsvp-btn">{t2.sendRsvp}</button>
-              {rsvpDone && <p className="rsvp-thanks show">{t2.thanks}</p>}
-            </form>
+            <div className="reveal">
+              <RSVPForm 
+                data={data}
+                labels={{
+                  yourName: t2.yourName,
+                  guestCount: t2.guestCount,
+                  willAttend: t2.willAttend,
+                  yes: t2.yes,
+                  no: t2.no,
+                  sendRsvp: t2.sendRsvp,
+                  thanks: t2.thanks
+                }}
+              />
+            </div>
           </section>
         )}
 
