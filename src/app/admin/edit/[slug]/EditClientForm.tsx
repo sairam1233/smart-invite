@@ -153,7 +153,72 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
 
   return (
     <div style={{ width: "100vw", minHeight: "100vh", background: "var(--color-concrete)", overflowX: "clip" }}>
-      
+      <style dangerouslySetInnerHTML={{__html: `
+        .admin-nav {
+          position: fixed;
+          top: 0; left: 0; width: 100%; z-index: 50;
+          display: flex; justify-content: space-between; align-items: center;
+          height: 64px;
+          padding: 0 clamp(16px, 5vw, 40px);
+          border-bottom: 1px solid var(--color-bone);
+          background: var(--color-concrete);
+        }
+        .bento-container {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 24px;
+          margin-bottom: 40px;
+        }
+        .form-grid-2 {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        .stats-container {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+          margin-bottom: 40px;
+        }
+        .header-actions {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        @media (max-width: 768px) {
+          .bento-container {
+            grid-template-columns: 1fr;
+          }
+          .stats-container {
+            grid-template-columns: 1fr;
+          }
+          .form-grid-2 {
+            grid-template-columns: 1fr;
+          }
+          .form-container {
+            padding: 100px 16px 64px !important;
+          }
+          .action-btns {
+            flex-direction: column;
+            align-items: center !important;
+          }
+          .submit-btn {
+            width: 100%;
+            padding: 16px 24px !important;
+            font-size: 15px !important;
+            line-height: 1.3 !important;
+            justify-content: center;
+          }
+          .cancel-btn {
+            display: block !important;
+            width: 100%;
+            text-align: center !important;
+            padding: 12px 24px !important;
+          }
+          .desktop-only { display: none !important; }
+        }
+      `}} />
+
       {/* ── Custom UI Confirmation Modal ── */}
       {confirmModal && confirmModal.isOpen && (
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.4)", backdropFilter: "blur(4px)", zIndex: 999, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -169,32 +234,19 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
       )}
 
       {/* ── Global Admin Navigation ─────────────────────────────────────────── */}
-      <nav style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        zIndex: 50,
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        height: "64px",
-        padding: "0 40px",
-        borderBottom: "1px solid var(--color-bone)",
-        background: "var(--color-concrete)",
-      }}>
+      <nav className="admin-nav">
         <Link href="/admin" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
           <Image src="/favicon-removebg-preview.png" alt="Smart Invites" width={28} height={28} quality={100} sizes="56px" style={{ objectFit: "contain" }} />
           <span style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, letterSpacing: "-0.04em", color: "var(--color-ink)" }}>
             Smart Invites
           </span>
-          <span style={{ color: "var(--color-smoke)", fontSize: "18px", fontWeight: 300 }}>/</span>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)" }}>
+          <span style={{ color: "var(--color-smoke)", fontSize: "18px", fontWeight: 300 }} className="desktop-only">/</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)" }} className="desktop-only">
             Admin
           </span>
         </Link>
         <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-          <Link href="/admin" style={{ padding: "7px 16px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 500, color: "var(--color-graphite)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>
+          <Link href="/admin" className="desktop-only" style={{ padding: "7px 16px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 500, color: "var(--color-graphite)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>
             ← Back to Dashboard
           </Link>
           <a href="/api/admin/logout" style={{ padding: "7px 16px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--color-concrete)", background: "var(--color-obsidian)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>
@@ -203,7 +255,7 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
         </div>
       </nav>
 
-      <form onSubmit={save} style={{ width: "100%", maxWidth: "1400px", margin: "0 auto", padding: "100px 40px 64px", boxSizing: "border-box" }}>
+      <form onSubmit={save} className="form-container" style={{ width: "100%", maxWidth: "1400px", margin: "0 auto", padding: "100px 40px 64px", boxSizing: "border-box" }}>
         
         {/* Header Section */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 40, flexWrap: "wrap", gap: 20 }}>
@@ -223,7 +275,7 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
             </p>
           </div>
           
-          <div style={{ display: "flex", gap: 10 }}>
+          <div className="header-actions">
             {record.status !== "active" && (
               <button type="button" onClick={() => changeStatus("active")} disabled={statusLoading} style={{ padding: "12px 24px", background: "var(--color-volt)", color: "var(--color-ink)", border: "none", borderRadius: "var(--radius-pill)", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: 15, cursor: "pointer", opacity: statusLoading ? 0.7 : 1 }}>
                 Activate (Go Live)
@@ -248,7 +300,7 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
         </div>
 
         {/* Analytics Top Row */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, marginBottom: 40 }}>
+        <div className="stats-container">
           {[
             { label: "Total Views", value: record.viewCount ?? 0, icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-volt)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> },
             { label: "Total RSVPs", value: record.rsvpCount ?? 0, icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
@@ -265,11 +317,11 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
         </div>
 
         {/* Bento Grid (2x2 Layout to balance height) */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(400px, 1fr))", gap: 24, marginBottom: 40 }}>
+        <div className="bento-container">
           
           {/* Row 1, Col 1: Client Details */}
           <BentoCard title="Client Details" icon={ClientIcon} iconColor="#10b981" iconBg="rgba(16,185,129,0.1)">
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <div className="form-grid-2">
               <div style={{ gridColumn: "1/-1" }}>
                 <Field label="Client Full Name">
                   <input style={inputStyle} value={clientName} onChange={e => setClientName(e.target.value)} placeholder="Ram Kumar" />
@@ -343,7 +395,7 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
           {/* Row 2, Col 2: Payment Details */}
           <BentoCard title="Payment Details" icon={PaymentIcon} iconColor="#8b5cf6" iconBg="rgba(139,92,246,0.1)">
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 16 }}>
+              <div className="form-grid-2">
                 <Field label="Plan Tier">
                   <select style={inputStyle} value={planTier} onChange={e => setPlanTier(e.target.value as any)}>
                     <option value="Basic">Basic</option>
@@ -371,12 +423,12 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
         )}
 
         {/* Action Bar */}
-        <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-          <button type="submit" disabled={saving} style={{ display: "flex", alignItems: "center", gap: 8, padding: "18px 48px", background: "var(--color-volt)", color: "var(--color-ink)", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: 16, border: "none", borderRadius: "var(--radius-pill)", cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1, transition: "transform 0.1s" }}>
+        <div className="action-btns">
+          <button type="submit" disabled={saving} className="submit-btn" style={{ display: "flex", alignItems: "center", gap: 8, padding: "18px 48px", background: "var(--color-volt)", color: "var(--color-ink)", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: 16, border: "none", borderRadius: "var(--radius-pill)", cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1, transition: "transform 0.1s" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
             {saving ? "Saving…" : "Save Changes"}
           </button>
-          <Link href="/admin" style={{ padding: "18px 32px", fontFamily: "var(--font-body)", fontSize: 15, fontWeight: 500, color: "var(--color-graphite)", textDecoration: "none", borderRadius: "var(--radius-pill)" }}>Cancel</Link>
+          <Link href="/admin" className="cancel-btn" style={{ padding: "18px 32px", fontFamily: "var(--font-body)", fontSize: 15, fontWeight: 500, color: "var(--color-graphite)", textDecoration: "none", borderRadius: "var(--radius-pill)" }}>Cancel</Link>
         </div>
         
       </form>
