@@ -564,15 +564,15 @@ export default function PortfolioClient() {
            ══════════════════════════════════════════════════════════ */}
         <section style={{ background: "#fff", borderTop: "1px solid rgba(32,29,29,0.06)" }}>
           <div className="wrap" style={{ padding: "var(--spacing-80) 0" }}>
-            <div className="os-section__head os-reveal" style={{ marginBottom: "var(--spacing-40)" }}>
+            <div className="os-section__head os-reveal" style={{ marginBottom: "var(--spacing-64)", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
               <p className="os-section__mono"><span className="dot" />Invitation types</p>
               <h2 className="t-heading-sm">What we create for you</h2>
-              <p style={{ maxWidth: "60ch", color: "var(--color-graphite)", marginTop: 12, fontSize: 17, lineHeight: 1.6 }}>
+              <p style={{ maxWidth: "60ch", color: "var(--color-graphite)", marginTop: 16, fontSize: 18, lineHeight: 1.6 }}>
                 From animated digital wedding invitations shared on WhatsApp to bilingual Telugu ceremony cards — every invitation is a custom website, not a PDF or image file.
               </p>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16, marginBottom: 48 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24, marginBottom: 64 }}>
               {[
                 {
                   href: "/digital-wedding-invitation",
@@ -609,27 +609,64 @@ export default function PortfolioClient() {
                   body: "Animated birthday invitations for all ages — kids parties, milestone birthdays, and adult celebrations. Delivered within 24 hours.",
                   tag: null,
                 },
-              ].map((item) => (
-                <a
+              ].map((item, i) => (
+                <motion.a
                   key={item.href}
                   href={item.href}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover="hover"
                   style={{
-                    display: "block", textDecoration: "none", color: "inherit",
-                    border: "1px solid rgba(32,29,29,0.1)", borderRadius: 16,
-                    padding: 24, background: "#fafaf9",
-                    transition: "border-color 0.2s, background 0.2s",
+                    display: "flex", flexDirection: "column", textDecoration: "none", color: "inherit",
+                    border: "1px solid rgba(32,29,29,0.06)", borderRadius: 24,
+                    padding: "32px", background: "#fff",
+                    boxShadow: "0 12px 32px -12px rgba(0,0,0,0.04)",
+                    position: "relative", overflow: "hidden",
                   }}
-                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = "#FF5138"; (e.currentTarget as HTMLElement).style.background = "rgba(255,81,56,0.03)"; }}
-                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(32,29,29,0.1)"; (e.currentTarget as HTMLElement).style.background = "#fafaf9"; }}
                 >
-                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 10 }}>
-                    <span style={{ fontSize: 28 }}>{item.icon}</span>
-                    {item.tag && <span style={{ fontSize: 11, fontFamily: "var(--font-mono)", background: "#FF5138", color: "#fff", padding: "3px 10px", borderRadius: 100, letterSpacing: "0.05em" }}>{item.tag}</span>}
+                  <motion.div 
+                    style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(255,81,56,0.03) 0%, rgba(255,81,56,0) 100%)", opacity: 0 }}
+                    variants={{ hover: { opacity: 1 } }}
+                    transition={{ duration: 0.3 }}
+                  />
+                  
+                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 24, position: "relative", zIndex: 1 }}>
+                    <motion.div 
+                      variants={{ 
+                        hover: { 
+                          y: -8, 
+                          rotate: [-8, 8, -5, 0], 
+                          scale: 1.15,
+                          transition: { duration: 0.6, ease: "easeOut" }
+                        } 
+                      }}
+                      style={{ fontSize: 36, filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.08))", transformOrigin: "bottom center" }}
+                    >
+                      {item.icon}
+                    </motion.div>
+                    {item.tag && (
+                      <motion.span 
+                        variants={{ hover: { scale: 1.05 } }}
+                        style={{ fontSize: 11, fontFamily: "var(--font-mono)", background: "#FF5138", color: "#fff", padding: "4px 12px", borderRadius: 100, letterSpacing: "0.05em", fontWeight: 600 }}
+                      >
+                        {item.tag}
+                      </motion.span>
+                    )}
                   </div>
-                  <h3 style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 700, letterSpacing: "-0.03em", color: "var(--color-ink)", marginBottom: 8 }}>{item.title}</h3>
-                  <p style={{ fontSize: 14, color: "var(--color-graphite)", lineHeight: 1.55, marginBottom: 14 }}>{item.body}</p>
-                  <span style={{ fontSize: 13, color: "#FF5138", fontWeight: 600 }}>Learn more →</span>
-                </a>
+                  <h3 style={{ fontFamily: "'Instrument Sans', sans-serif", fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em", color: "var(--color-ink)", marginBottom: 12, position: "relative", zIndex: 1 }}>{item.title}</h3>
+                  <p style={{ fontSize: 15, color: "var(--color-graphite)", lineHeight: 1.6, marginBottom: 24, position: "relative", zIndex: 1, flex: 1 }}>{item.body}</p>
+                  
+                  <motion.div 
+                    style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, color: "#FF5138", fontWeight: 600, position: "relative", zIndex: 1, marginTop: "auto" }}
+                    variants={{ hover: { x: 4 } }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  >
+                    Learn more 
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </motion.div>
+                </motion.a>
               ))}
             </div>
 
