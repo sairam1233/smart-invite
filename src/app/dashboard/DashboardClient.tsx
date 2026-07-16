@@ -18,6 +18,7 @@ type TimeFilter = "today" | "7days" | "month";
 export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }: Props) {
   const [copied, setCopied] = useState(false);
   const [filter, setFilter] = useState<TimeFilter>("7days");
+  const [showLocations, setShowLocations] = useState(false);
   
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<HTMLDivElement>(null);
@@ -178,7 +179,7 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
         .filter-btn.active { background: var(--bento-dark); color: white; }
         .filter-btn:not(.active):hover { background: #f0f0f0; }
 
-        .chart-bar-wrap { position: relative; width: 100%; border-radius: 6px 6px 0 0; background: #f4f5f7; overflow: hidden; }
+        .chart-bar-wrap { position: relative; width: 100%; border-radius: 6px 6px 0 0; background: #f4f5f7; }
         .chart-bar-fill { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(180deg, var(--bento-accent) 0%, #ff735c 100%); border-radius: 6px 6px 0 0; transform-origin: bottom; }
 
         /* Table */
@@ -270,7 +271,14 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
 
           {/* 3. Location Heatmap Cell */}
           <div className="bento-cell bento-locations">
-            <h2 className="bento-title">Top Locations</h2>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+              <h2 className="bento-title" style={{ margin: 0 }}>Top Locations</h2>
+              {cityEntries.length > 4 && (
+                <button onClick={() => setShowLocations(true)} style={{ background: "none", border: "none", color: "var(--bento-accent)", fontSize: 13, fontWeight: 600, cursor: "pointer", padding: "4px 8px" }}>
+                  More
+                </button>
+              )}
+            </div>
             {cityEntries.length === 0 ? (
               <p style={{ color: "#888", fontSize: 14 }}>No location data yet.</p>
             ) : (
@@ -315,7 +323,11 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
                   <div key={d.key} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, height: "100%" }}>
                     <div className="chart-bar-wrap" style={{ flex: 1 }}>
                       {/* data-h allows GSAP to animate to this percentage */}
-                      <div className="chart-bar-fill" data-h={`${hPct}%`} />
+                      <div className="chart-bar-fill" data-h={`${hPct}%`}>
+                        <div style={{ position: "absolute", top: -20, left: 0, width: "100%", textAlign: "center", fontSize: 11, fontWeight: 600, color: "#111" }}>
+                          {d.count > 0 ? d.count : ""}
+                        </div>
+                      </div>
                     </div>
                     {d.label && (
                       <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#888", whiteSpace: "nowrap" }}>
@@ -401,6 +413,32 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
 
         </div>
       </div>
+
+      {/* Locations Modal */}
+      {showLocations && (
+        <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)", zIndex: 999, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
+          <div style={{ background: "white", borderRadius: 24, padding: 32, width: "100%", maxWidth: 480, maxHeight: "80vh", overflowY: "auto", boxShadow: "0 20px 40px rgba(0,0,0,0.2)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 600, margin: 0, color: "#111" }}>All Locations</h2>
+              <button onClick={() => setShowLocations(false)} style={{ background: "#f4f5f7", border: "none", width: 32, height: 32, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#111", fontSize: 16 }}>✕</button>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              {cityEntries.map(([city, count]) => (
+                <div key={city}>
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6, fontSize: 13, fontWeight: 500 }}>
+                    <span style={{ color: "#111" }}>{city}</span>
+                    <span style={{ color: "#888", fontFamily: "var(--font-mono)" }}>{count.toLocaleString()}</span>
+                  </div>
+                  <div style={{ height: 6, background: "#f4f5f7", borderRadius: 4, overflow: "hidden" }}>
+                    <div style={{ height: "100%", width: `${(count / maxCityViews) * 100}%`, background: "var(--bento-accent)", borderRadius: 4 }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
