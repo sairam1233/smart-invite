@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 interface Faq {
@@ -63,11 +64,17 @@ export default function SeoPage({
           padding: 0 clamp(16px,5vw,48px);
           height: 64px;
           display: flex; align-items: center; justify-content: space-between;
+          gap: 16px;
         }
-        .seo-nav__brand { font-family: 'Instrument Sans', sans-serif; font-size: 18px; font-weight: 700; color: #201d1d; text-decoration: none; letter-spacing: -0.04em; }
-        .seo-nav__links { display: flex; align-items: center; gap: 24px; }
-        .seo-nav__link { font-size: 14px; color: #4f4c4c; text-decoration: none; font-weight: 500; }
-        .seo-nav__cta { background: #FF5138; color: #fff; padding: 8px 20px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity .2s; }
+        .seo-nav__left { display: flex; align-items: center; gap: 24px; }
+        .seo-nav__link { font-size: 14px; color: #4f4c4c; text-decoration: none; font-weight: 500; white-space: nowrap; }
+        .seo-nav__link:hover { color: #201d1d; }
+        .seo-nav__logo { display: flex; align-items: center; gap: 8px; text-decoration: none; flex-shrink: 0; }
+        .seo-nav__wordmark { font-family: 'Instrument Sans', sans-serif; font-size: 18px; font-weight: 700; color: #201d1d; letter-spacing: -0.04em; }
+        .seo-nav__right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+        .seo-nav__login { font-size: 14px; color: #4f4c4c; text-decoration: none; font-weight: 500; }
+        .seo-nav__login:hover { color: #201d1d; }
+        .seo-nav__cta { background: #FF5138; color: #fff; padding: 8px 20px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity .2s; white-space: nowrap; }
         .seo-nav__cta:hover { opacity: .88; }
 
         /* ── Hero ────────────────────────────────────────── */
@@ -180,22 +187,41 @@ export default function SeoPage({
         .seo-footer a:hover { color: #201d1d; }
 
         @media (max-width: 640px) {
-          .seo-nav__links { display: none; }
+          .seo-nav__left { display: none; }
         }
       `}</style>
 
       <div className="seo-page">
         {/* Nav */}
         <nav className="seo-nav">
-          <Link href="/" className="seo-nav__brand">Smart Invites</Link>
-          <div className="seo-nav__links">
+          {/* Left — nav links */}
+          <div className="seo-nav__left">
             <Link href="/#templates" className="seo-nav__link">Templates</Link>
-            <Link href="/about" className="seo-nav__link">About</Link>
-            <Link href="/contact" className="seo-nav__link">Contact</Link>
+            <Link href="/#how" className="seo-nav__link" style={{ display: "none" }}>How it works</Link>
           </div>
-          <a href={WA} target="_blank" rel="noopener noreferrer" className="seo-nav__cta">
-            Order Now
-          </a>
+
+          {/* Centre — logo */}
+          <Link href="/" className="seo-nav__logo">
+            <Image
+              src="/favicon-removebg-preview.png"
+              alt="Smart Invites logo"
+              width={34}
+              height={34}
+              quality={100}
+              sizes="68px"
+              style={{ objectFit: "contain", flexShrink: 0 }}
+              priority
+            />
+            <span className="seo-nav__wordmark">Smart Invites</span>
+          </Link>
+
+          {/* Right — login + CTA */}
+          <div className="seo-nav__right">
+            <Link href="/login" className="seo-nav__login">Login</Link>
+            <a href={WA} target="_blank" rel="noopener noreferrer" className="seo-nav__cta">
+              Get started
+            </a>
+          </div>
         </nav>
 
         {/* Hero */}
