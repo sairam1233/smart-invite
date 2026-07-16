@@ -78,6 +78,11 @@ const FAQS = [
   { q: "Do my guests need to download an app to view it?", a: "No app required. The invitation is a responsive website that opens instantly in any mobile or desktop browser." },
   { q: "Can I track RSVPs through the digital invitation?", a: "Absolutely. Every template includes an integrated RSVP form that pings you the moment a guest responds." },
   { q: "What if I need to make changes after it's sent?", a: "No problem. Since it's a live web link, any updates you make (like a venue change or time adjustment) will reflect instantly for all guests." },
+  { q: "How much does a digital wedding invitation cost in India?", a: "Smart Invites digital wedding invitations start at ₹699 for a standard animated package and go up to ₹2,999 for premium cinematic packages with bilingual content and custom music. All packages include unlimited sharing and RSVP tracking." },
+  { q: "Can I send the invitation as a WhatsApp card?", a: "Yes. You receive a single web link that you can paste into any WhatsApp group, broadcast list, or individual chat. Guests open the animated invitation directly in their phone browser — no app, no file download." },
+  { q: "Do you make Telugu wedding digital invitations?", a: "Yes — we specialise in bilingual Telugu and English digital wedding invitations. We include muhurtham timings, multiple ceremony sections (Pellikoduku, Pellikuthuru, Reception), and traditional design elements in both scripts." },
+  { q: "What cities in India do you serve?", a: "Smart Invites is a fully digital service — we work with couples across all of India including Hyderabad, Bengaluru, Mumbai, Delhi, Chennai, Pune, Visakhapatnam, Vijayawada and more. Everything is delivered digitally within 24 hours regardless of location." },
+  { q: "Can you make a digital birthday invitation?", a: "Absolutely. We create animated digital birthday invitations for all ages — from colourful kids birthday parties to elegant adult milestone celebrations. Each includes RSVP tracking, music, and a venue map." },
 ];
 
 const TOP_TAGS = [
@@ -550,6 +555,90 @@ export default function PortfolioClient() {
                 Have another question? <a href={waUrl()} target="_blank" rel="noopener" style={{ color: "var(--color-vermillion)", fontWeight: 600, textDecoration: "none" }}>Chat with us</a>
               </p>
             </motion.div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════════════
+           SEO ANCHOR SECTION — keyword-rich internal links
+           Helps Google understand what we do beyond just the brand name
+           ══════════════════════════════════════════════════════════ */}
+        <section style={{ background: "#fff", borderTop: "1px solid rgba(32,29,29,0.06)" }}>
+          <div className="wrap" style={{ padding: "var(--spacing-80) 0" }}>
+            <div className="os-section__head os-reveal" style={{ marginBottom: "var(--spacing-40)" }}>
+              <p className="os-section__mono"><span className="dot" />Invitation types</p>
+              <h2 className="t-heading-sm">What we create for you</h2>
+              <p style={{ maxWidth: "60ch", color: "var(--color-graphite)", marginTop: 12, fontSize: 17, lineHeight: 1.6 }}>
+                From animated digital wedding invitations shared on WhatsApp to bilingual Telugu ceremony cards — every invitation is a custom website, not a PDF or image file.
+              </p>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16, marginBottom: 48 }}>
+              {[
+                {
+                  href: "/digital-wedding-invitation",
+                  icon: "💍",
+                  title: "Digital Wedding Invitation",
+                  body: "Animated invitation websites for Indian weddings. Share on WhatsApp with one link. RSVP tracking and music included. Starts at ₹699.",
+                  tag: "Most popular",
+                },
+                {
+                  href: "/whatsapp-wedding-card",
+                  icon: "💬",
+                  title: "WhatsApp Wedding Card",
+                  body: "Share your entire animated wedding invitation on WhatsApp in one link. Works on every phone, no app needed.",
+                  tag: null,
+                },
+                {
+                  href: "/animated-wedding-invitation",
+                  icon: "🎬",
+                  title: "Animated Wedding Invitation",
+                  body: "Cinematic envelope reveals, parallax scrolling, and auto-playing music — your guests will feel the excitement before the wedding.",
+                  tag: "Premium",
+                },
+                {
+                  href: "/telugu-wedding-invitation",
+                  icon: "🪔",
+                  title: "Telugu Wedding Invitation",
+                  body: "Bilingual Telugu & English digital invitations with muhurtham timings, Pellikoduku, Pellikuthuru and all traditional sections.",
+                  tag: null,
+                },
+                {
+                  href: "/birthday-invitation",
+                  icon: "🎂",
+                  title: "Digital Birthday Invitation",
+                  body: "Animated birthday invitations for all ages — kids parties, milestone birthdays, and adult celebrations. Delivered within 24 hours.",
+                  tag: null,
+                },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  style={{
+                    display: "block", textDecoration: "none", color: "inherit",
+                    border: "1px solid rgba(32,29,29,0.1)", borderRadius: 16,
+                    padding: 24, background: "#fafaf9",
+                    transition: "border-color 0.2s, background 0.2s",
+                  }}
+                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = "#FF5138"; (e.currentTarget as HTMLElement).style.background = "rgba(255,81,56,0.03)"; }}
+                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(32,29,29,0.1)"; (e.currentTarget as HTMLElement).style.background = "#fafaf9"; }}
+                >
+                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 10 }}>
+                    <span style={{ fontSize: 28 }}>{item.icon}</span>
+                    {item.tag && <span style={{ fontSize: 11, fontFamily: "var(--font-mono)", background: "#FF5138", color: "#fff", padding: "3px 10px", borderRadius: 100, letterSpacing: "0.05em" }}>{item.tag}</span>}
+                  </div>
+                  <h3 style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 700, letterSpacing: "-0.03em", color: "var(--color-ink)", marginBottom: 8 }}>{item.title}</h3>
+                  <p style={{ fontSize: 14, color: "var(--color-graphite)", lineHeight: 1.55, marginBottom: 14 }}>{item.body}</p>
+                  <span style={{ fontSize: 13, color: "#FF5138", fontWeight: 600 }}>Learn more →</span>
+                </a>
+              ))}
+            </div>
+
+            <p style={{ fontSize: 14, color: "var(--color-steel)", maxWidth: "70ch", lineHeight: 1.65 }}>
+              Smart Invites creates <strong>digital invitation websites</strong> — not PDFs or images — for <strong>weddings, birthdays, baby showers, engagements, and housewarmings</strong> across India.
+              We serve couples in <strong>Hyderabad, Bengaluru, Mumbai, Delhi, Chennai, Pune, Visakhapatnam, Vijayawada</strong> and all major cities.
+              Every invitation includes animated scroll effects, background music, RSVP tracking, and a Google Maps link.
+              Delivered within 24 hours via WhatsApp. <a href={waUrl()} target="_blank" rel="noopener" style={{ color: "#FF5138", textDecoration: "none", fontWeight: 600 }}>Order now →</a>
+            </p>
           </div>
         </section>
 

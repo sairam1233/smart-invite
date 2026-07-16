@@ -21,6 +21,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.95,
     },
+    // ── SEO landing pages — high priority, low competition keywords ──
+    {
+      url: `${baseUrl}/digital-wedding-invitation`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/whatsapp-wedding-card`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/animated-wedding-invitation`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/telugu-wedding-invitation`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/birthday-invitation`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.88,
+    },
     {
       url: `${baseUrl}/about`,
       lastModified: now,
