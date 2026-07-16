@@ -209,7 +209,19 @@ export default function NewInvitationPage() {
           }
           .action-btns {
             flex-direction: column;
-            align-items: stretch !important;
+            align-items: center !important;
+          }
+          .submit-btn {
+            width: 100%;
+            padding: 16px 24px !important;
+            font-size: 15px !important;
+            line-height: 1.3 !important;
+          }
+          .cancel-btn {
+            display: block !important;
+            width: 100%;
+            text-align: center !important;
+            padding: 12px 24px !important;
           }
           .desktop-only { display: none !important; }
         }
@@ -339,10 +351,10 @@ export default function NewInvitationPage() {
         )}
 
         <div className="action-btns">
-          <button type="submit" disabled={saving} style={{ padding: "18px 48px", background: "var(--color-volt)", color: "var(--color-ink)", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: 16, border: "none", borderRadius: "var(--radius-pill)", cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1, transition: "transform 0.1s" }}>
+          <button type="submit" className="submit-btn" disabled={saving} style={{ padding: "18px 48px", background: "var(--color-volt)", color: "var(--color-ink)", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: 16, border: "none", borderRadius: "var(--radius-pill)", cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1, transition: "transform 0.1s" }}>
             {saving ? "Creating…" : "Create Client & Generate Credentials →"}
           </button>
-          <Link href="/admin" style={{ padding: "18px 32px", fontFamily: "var(--font-body)", fontSize: 15, fontWeight: 500, color: "var(--color-graphite)", textDecoration: "none", borderRadius: "var(--radius-pill)" }}>Cancel</Link>
+          <Link href="/admin" className="cancel-btn" style={{ padding: "18px 32px", fontFamily: "var(--font-body)", fontSize: 15, fontWeight: 500, color: "var(--color-graphite)", textDecoration: "none", borderRadius: "var(--radius-pill)" }}>Cancel</Link>
         </div>
       </form>
     </div>
