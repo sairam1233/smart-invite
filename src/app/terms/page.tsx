@@ -27,7 +27,7 @@ export default function TermsPage() {
           <p>We reserve the right to modify these terms at any time. Your continued use of the service constitutes acceptance of any changes.</p>
           
           <div style={{ marginTop: '40px', paddingTop: '40px', borderTop: '1px solid rgba(0,0,0,0.1)' }}>
-            <p>If you have any questions about these Terms, please contact us at hello@smartinvite.in.</p>
+            <p>If you have any questions about these Terms, please contact us at <a href="mailto:vinaysairam1233@gmail.com" style={{ color: 'var(--color-volt)', textDecoration: 'none', fontWeight: 600 }}>vinaysairam1233@gmail.com</a> or on WhatsApp at <a href="https://wa.me/919676621199" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-volt)', textDecoration: 'none', fontWeight: 600 }}>+91 96766 21199</a>.</p>
           </div>
         </div>
       </div>
