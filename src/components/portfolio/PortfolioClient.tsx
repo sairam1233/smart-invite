@@ -732,7 +732,7 @@ export default function PortfolioClient() {
                 </motion.a>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Link 
-                    href="/templates" 
+                    href="/#templates" 
                     className="btn-ghost" 
                     style={{ color: "rgba(244,244,244,0.9)", borderColor: "rgba(244,244,244,0.3)", borderRadius: "100px", padding: "14px 28px" }}
                   >
