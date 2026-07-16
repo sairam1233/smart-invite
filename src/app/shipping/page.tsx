@@ -1,20 +1,25 @@
 import React from 'react';
-import Link from 'next/link';
+import SimplePageLayout from '@/components/shared/SimplePageLayout';
 
 export default function ShippingPage() {
   return (
-    <main style={{ backgroundColor: 'var(--color-bone)', minHeight: '100vh', paddingTop: '120px', paddingBottom: '120px' }}>
-      <div className="wrap" style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '40px', color: 'var(--color-charcoal)', textDecoration: 'none', fontWeight: 500 }}>
-          ? Back to home
-        </Link>
-        <h1 style={{ fontSize: '48px', fontWeight: 700, letterSpacing: '-0.04em', color: 'var(--color-ink)', marginBottom: '40px' }}>
-          Shipping & Delivery
-        </h1>
-        <div style={{ color: 'var(--color-graphite)', fontSize: '18px', lineHeight: 1.6, display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <p>Last updated: 06-29-2026</p><h2 style={{ color: 'var(--color-ink)', fontSize: '24px', fontWeight: 600, marginTop: '20px' }}>1. Instant Delivery</h2><p>All of our templates are delivered digitally. As soon as your payment is confirmed, you will receive an email with a link to access your invitation template.</p><h2 style={{ color: 'var(--color-ink)', fontSize: '24px', fontWeight: 600, marginTop: '20px' }}>2. Custom Orders</h2><p>For custom design requests, delivery times vary depending on the complexity of the project. A typical turnaround is 3-5 business days.</p><h2 style={{ color: 'var(--color-ink)', fontSize: '24px', fontWeight: 600, marginTop: '20px' }}>3. Missing Emails</h2><p>If you do not receive your delivery email within 15 minutes, please check your spam folder or contact support.</p>
-        </div>
+    <SimplePageLayout title="Shipping & Delivery">
+      <p>Last updated: {new Date().toLocaleDateString()}</p>
+      
+      <h2>1. Instant Digital Delivery</h2>
+      <p>All of our templates and invitations are delivered 100% digitally. As soon as your payment is confirmed, you will receive a WhatsApp message and an email with a link to access your invitation template. <strong>No physical items are shipped.</strong></p>
+      
+      <h2>2. Custom Orders & Turnaround Time</h2>
+      <p>For custom design requests or personalised templates, delivery times vary depending on the complexity of the project. A typical turnaround is within 24 hours of receiving all your details (names, dates, photos). We deliver the final live link directly to your WhatsApp.</p>
+      
+      <h2>3. Missing Delivery</h2>
+      <p>If you do not receive your delivery link within the agreed timeframe, please check your email spam folder, or contact our support team immediately.</p>
+      
+      <div className="sp-card">
+        <p style={{ margin: 0 }}>
+          <strong>Support:</strong> You can reach us on WhatsApp at <a href="https://wa.me/919676621199" target="_blank" rel="noopener noreferrer">+91 96766 21199</a> or email <a href="mailto:vinaysairam1233@gmail.com">vinaysairam1233@gmail.com</a>.
+        </p>
       </div>
-    </main>
+    </SimplePageLayout>
   );
 }
