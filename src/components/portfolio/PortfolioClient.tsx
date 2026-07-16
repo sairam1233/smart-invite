@@ -572,39 +572,58 @@ export default function PortfolioClient() {
               </p>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24, marginBottom: 64 }}>
+            <style dangerouslySetInnerHTML={{__html: `
+              .bento-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 24px;
+                margin-bottom: 64px;
+              }
+              @media (min-width: 800px) {
+                .bento-grid {
+                  grid-template-columns: repeat(3, 1fr);
+                }
+                .bento-item-0 { grid-column: span 2; }
+                .bento-item-1 { grid-column: span 1; }
+                .bento-item-2 { grid-column: span 1; }
+                .bento-item-3 { grid-column: span 1; }
+                .bento-item-4 { grid-column: span 1; }
+              }
+            `}} />
+
+            <div className="bento-grid">
               {[
                 {
                   href: "/digital-wedding-invitation",
-                  icon: "💍",
+                  icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>,
                   title: "Digital Wedding Invitation",
                   body: "Animated invitation websites for Indian weddings. Share on WhatsApp with one link. RSVP tracking and music included. Starts at ₹699.",
                   tag: "Most popular",
                 },
                 {
                   href: "/whatsapp-wedding-card",
-                  icon: "💬",
+                  icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>,
                   title: "WhatsApp Wedding Card",
                   body: "Share your entire animated wedding invitation on WhatsApp in one link. Works on every phone, no app needed.",
                   tag: null,
                 },
                 {
                   href: "/animated-wedding-invitation",
-                  icon: "🎬",
+                  icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M3 5h4"/></svg>,
                   title: "Animated Wedding Invitation",
                   body: "Cinematic envelope reveals, parallax scrolling, and auto-playing music — your guests will feel the excitement before the wedding.",
                   tag: "Premium",
                 },
                 {
                   href: "/telugu-wedding-invitation",
-                  icon: "🪔",
+                  icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>,
                   title: "Telugu Wedding Invitation",
                   body: "Bilingual Telugu & English digital invitations with muhurtham timings, Pellikoduku, Pellikuthuru and all traditional sections.",
                   tag: null,
                 },
                 {
                   href: "/birthday-invitation",
-                  icon: "🎂",
+                  icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>,
                   title: "Digital Birthday Invitation",
                   body: "Animated birthday invitations for all ages — kids parties, milestone birthdays, and adult celebrations. Delivered within 24 hours.",
                   tag: null,
@@ -613,6 +632,7 @@ export default function PortfolioClient() {
                 <motion.a
                   key={item.href}
                   href={item.href}
+                  className={`bento-item-${i}`}
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
@@ -637,12 +657,13 @@ export default function PortfolioClient() {
                       variants={{ 
                         hover: { 
                           y: -8, 
-                          rotate: [-8, 8, -5, 0], 
+                          rotate: [-4, 4, -2, 0], 
                           scale: 1.15,
+                          color: "#FF5138",
                           transition: { duration: 0.6, ease: "easeOut" }
                         } 
                       }}
-                      style={{ fontSize: 36, filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.08))", transformOrigin: "bottom center" }}
+                      style={{ color: "var(--color-ink)", transformOrigin: "bottom left" }}
                     >
                       {item.icon}
                     </motion.div>
@@ -656,7 +677,7 @@ export default function PortfolioClient() {
                     )}
                   </div>
                   <h3 style={{ fontFamily: "'Instrument Sans', sans-serif", fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em", color: "var(--color-ink)", marginBottom: 12, position: "relative", zIndex: 1 }}>{item.title}</h3>
-                  <p style={{ fontSize: 15, color: "var(--color-graphite)", lineHeight: 1.6, marginBottom: 24, position: "relative", zIndex: 1, flex: 1 }}>{item.body}</p>
+                  <p style={{ fontSize: 15, color: "var(--color-graphite)", lineHeight: 1.6, marginBottom: 24, position: "relative", zIndex: 1, flex: 1, maxWidth: i === 0 ? "80%" : "100%" }}>{item.body}</p>
                   
                   <motion.div 
                     style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, color: "#FF5138", fontWeight: 600, position: "relative", zIndex: 1, marginTop: "auto" }}
@@ -670,11 +691,14 @@ export default function PortfolioClient() {
               ))}
             </div>
 
-            <p style={{ fontSize: 14, color: "var(--color-steel)", maxWidth: "70ch", lineHeight: 1.65 }}>
+            <p style={{ margin: "0 auto", textAlign: "center", fontSize: 15, color: "var(--color-graphite)", maxWidth: "800px", lineHeight: 1.65 }}>
               Smart Invites creates <strong>digital invitation websites</strong> — not PDFs or images — for <strong>weddings, birthdays, baby showers, engagements, and housewarmings</strong> across India.
               We serve couples in <strong>Hyderabad, Bengaluru, Mumbai, Delhi, Chennai, Pune, Visakhapatnam, Vijayawada</strong> and all major cities.
               Every invitation includes animated scroll effects, background music, RSVP tracking, and a Google Maps link.
-              Delivered within 24 hours via WhatsApp. <a href={waUrl()} target="_blank" rel="noopener" style={{ color: "#FF5138", textDecoration: "none", fontWeight: 600 }}>Order now →</a>
+              Delivered within 24 hours via WhatsApp. <br/><br/>
+              <a href={waUrl()} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#fff", background: "#FF5138", textDecoration: "none", fontWeight: 600, padding: "10px 24px", borderRadius: "100px" }}>
+                Order now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
             </p>
           </div>
         </section>
