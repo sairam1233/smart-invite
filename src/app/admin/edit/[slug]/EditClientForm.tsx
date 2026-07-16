@@ -199,21 +199,26 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
             padding: 100px 16px 64px !important;
           }
           .action-btns {
-            flex-direction: column;
-            align-items: center !important;
+            flex-direction: row !important;
+            gap: 12px !important;
+            align-items: stretch !important;
           }
           .submit-btn {
-            width: 100%;
-            padding: 16px 24px !important;
+            flex: 2;
+            width: auto !important;
+            padding: 16px 12px !important;
             font-size: 15px !important;
             line-height: 1.3 !important;
             justify-content: center;
           }
           .cancel-btn {
-            display: block !important;
-            width: 100%;
+            flex: 1;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: auto !important;
             text-align: center !important;
-            padding: 12px 24px !important;
+            padding: 16px 12px !important;
           }
           .desktop-only { display: none !important; }
         }
@@ -423,12 +428,12 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
         )}
 
         {/* Action Bar */}
-        <div className="action-btns">
+        <div className="action-btns" style={{ display: "flex", gap: 16, alignItems: "center" }}>
           <button type="submit" disabled={saving} className="submit-btn" style={{ display: "flex", alignItems: "center", gap: 8, padding: "18px 48px", background: "var(--color-volt)", color: "var(--color-ink)", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: 16, border: "none", borderRadius: "var(--radius-pill)", cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1, transition: "transform 0.1s" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
             {saving ? "Saving…" : "Save Changes"}
           </button>
-          <Link href="/admin" className="cancel-btn" style={{ padding: "18px 32px", fontFamily: "var(--font-body)", fontSize: 15, fontWeight: 500, color: "var(--color-graphite)", textDecoration: "none", borderRadius: "var(--radius-pill)" }}>Cancel</Link>
+          <Link href="/admin" className="cancel-btn" style={{ padding: "18px 32px", fontFamily: "var(--font-body)", fontSize: 15, fontWeight: 600, color: "var(--color-ink)", background: "var(--color-bone)", border: "1px solid var(--color-ash-gray)", textDecoration: "none", borderRadius: "var(--radius-pill)" }}>Cancel</Link>
         </div>
         
       </form>
