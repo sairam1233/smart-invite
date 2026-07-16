@@ -171,33 +171,64 @@ export default function NewInvitationPage() {
 
   return (
     <div style={{ width: "100vw", minHeight: "100vh", background: "var(--color-concrete)", overflowX: "clip" }}>
+      <style dangerouslySetInnerHTML={{__html: `
+        .admin-nav {
+          position: fixed;
+          top: 0; left: 0; width: 100%; z-index: 50;
+          display: flex; justify-content: space-between; align-items: center;
+          height: 64px;
+          padding: 0 clamp(16px, 5vw, 40px);
+          border-bottom: 1px solid var(--color-bone);
+          background: var(--color-concrete);
+        }
+        .bento-container {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 24px;
+          margin-bottom: 40px;
+        }
+        .form-grid-2 {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        .form-grid-1-2 {
+          display: grid;
+          grid-template-columns: 1fr 2fr;
+          gap: 16px;
+        }
+        @media (max-width: 768px) {
+          .bento-container {
+            grid-template-columns: 1fr;
+          }
+          .form-grid-2, .form-grid-1-2 {
+            grid-template-columns: 1fr;
+          }
+          .form-container {
+            padding: 100px 16px 64px !important;
+          }
+          .action-btns {
+            flex-direction: column;
+            align-items: stretch !important;
+          }
+          .desktop-only { display: none !important; }
+        }
+      `}} />
+
       {/* ── Global Admin Navigation ─────────────────────────────────────────── */}
-      <nav style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        zIndex: 50,
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        height: "64px",
-        padding: "0 40px",
-        borderBottom: "1px solid var(--color-bone)",
-        background: "var(--color-concrete)",
-      }}>
+      <nav className="admin-nav">
         <Link href="/admin" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
           <Image src="/favicon-removebg-preview.png" alt="Smart Invites" width={28} height={28} quality={100} sizes="56px" style={{ objectFit: "contain" }} />
           <span style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, letterSpacing: "-0.04em", color: "var(--color-ink)" }}>
             Smart Invites
           </span>
-          <span style={{ color: "var(--color-smoke)", fontSize: "18px", fontWeight: 300 }}>/</span>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)" }}>
+          <span style={{ color: "var(--color-smoke)", fontSize: "18px", fontWeight: 300 }} className="desktop-only">/</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)" }} className="desktop-only">
             Admin
           </span>
         </Link>
         <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-          <Link href="/admin" style={{ padding: "7px 16px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 500, color: "var(--color-graphite)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>
+          <Link href="/admin" className="desktop-only" style={{ padding: "7px 16px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 500, color: "var(--color-graphite)", border: "1px solid var(--color-bone)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>
             ← Back to Dashboard
           </Link>
           <a href="/api/admin/logout" style={{ padding: "7px 16px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--color-concrete)", background: "var(--color-obsidian)", borderRadius: "var(--radius-pill)", textDecoration: "none" }}>
@@ -206,7 +237,7 @@ export default function NewInvitationPage() {
         </div>
       </nav>
 
-      <form onSubmit={submit} style={{ width: "100%", maxWidth: "1400px", margin: "0 auto", padding: "100px 40px 64px", boxSizing: "border-box" }}>
+      <form onSubmit={submit} className="form-container" style={{ width: "100%", maxWidth: "1400px", margin: "0 auto", padding: "100px 40px 64px", boxSizing: "border-box" }}>
         
         <div style={{ marginBottom: 40 }}>
           <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(36px, 4vw, 56px)", fontWeight: 600, letterSpacing: "-0.04em", color: "var(--color-ink)", marginBottom: 12 }}>
@@ -218,16 +249,11 @@ export default function NewInvitationPage() {
         </div>
 
         {/* Bento Grid */}
-        <div style={{ 
-          display: "grid", 
-          gridTemplateColumns: "repeat(auto-fit, minmax(400px, 1fr))", 
-          gap: 24,
-          marginBottom: 40
-        }}>
+        <div className="bento-container">
           
           {/* Column 1: Client Details */}
           <BentoCard title="Client Details" icon={ClientIcon} colSpan={1}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <div className="form-grid-2">
               <div style={{ gridColumn: "1/-1" }}>
                 <Field label="Client Full Name *">
                   <input required style={inputStyle} value={clientName} onChange={e => setClientName(e.target.value)} placeholder="Ram Kumar" />
@@ -265,7 +291,7 @@ export default function NewInvitationPage() {
                     {TEMPLATE_CATALOGUE.map(t => <option key={t.slug} value={t.slug}>{t.name}</option>)}
                   </select>
                 </Field>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: 16 }}>
+                <div className="form-grid-1-2">
                   <Field label="Language">
                     <select style={inputStyle} value={lang} onChange={e => setLang(e.target.value)}>
                       <option value="en">English</option>
@@ -285,7 +311,7 @@ export default function NewInvitationPage() {
             </BentoCard>
 
             <BentoCard title="Payment Details" icon={PaymentIcon}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 16 }}>
+              <div className="form-grid-2">
                 <Field label="Plan Tier">
                   <select style={inputStyle} value={planTier} onChange={e => { const v = e.target.value as any; setPlanTier(v); setAmountPaid(PLAN_PRICES[v]); }}>
                     <option value="Basic">Basic</option>
@@ -312,7 +338,7 @@ export default function NewInvitationPage() {
           </div>
         )}
 
-        <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+        <div className="action-btns">
           <button type="submit" disabled={saving} style={{ padding: "18px 48px", background: "var(--color-volt)", color: "var(--color-ink)", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: 16, border: "none", borderRadius: "var(--radius-pill)", cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1, transition: "transform 0.1s" }}>
             {saving ? "Creating…" : "Create Client & Generate Credentials →"}
           </button>
