@@ -4,7 +4,7 @@ import SeoPage from "@/components/seo/SeoPage";
 export const metadata: Metadata = {
   title: "Digital Wedding Invitation India — Animated, Instant & Affordable | Smart Invites",
   description:
-    "Create a stunning digital wedding invitation for India. Animated, mobile-friendly, shareable on WhatsApp in one link. Includes RSVP tracking, background music & Google Maps. Starts at ₹699.",
+    "Create a stunning digital wedding invitation for India. Animated, mobile-friendly, shareable on WhatsApp in one link. Includes RSVP tracking, background music & Google Maps. Starts at ₹999.",
   alternates: { canonical: "/digital-wedding-invitation" },
   keywords: [
     "digital wedding invitation India",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Digital Wedding Invitation India — Smart Invites",
     description:
-      "Premium animated digital wedding invitations for India. Share on WhatsApp, track RSVPs, add music. From ₹699.",
+      "Premium animated digital wedding invitations for India. Share on WhatsApp, track RSVPs, add music. From ₹999.",
     url: "/digital-wedding-invitation",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: "How much does a digital wedding invitation cost in India?",
-    a: "At Smart Invites, digital wedding invitations start at ₹699 for a standard package. Premium cinematic packages with custom animations, bilingual content (Telugu/Hindi/English), and music start from ₹1,499. All packages include unlimited guest sharing and a real-time RSVP dashboard.",
+    a: "At Smart Invites, digital wedding invitations start at ₹999 for a standard package. Premium cinematic packages with custom animations, bilingual content (Telugu/Hindi/English), and music start from ₹1,499. All packages include unlimited guest sharing and a real-time RSVP dashboard.",
   },
   {
     q: "How long does it take to receive my digital wedding invitation?",
@@ -148,7 +148,7 @@ export default function DigitalWeddingInvitationPage() {
       badge="✦ Digital Wedding Invitations India"
       headline='<span>Digital Wedding</span> Invitations<br/>That Impress Every Guest'
       subheadline="Animated · Shareable on WhatsApp · RSVP Tracking Included"
-      intro="Create a stunning animated digital wedding invitation — delivered within 24 hours, shared on WhatsApp, and loved by guests across India. Starting at ₹699."
+      intro="Create a stunning animated digital wedding invitation — delivered within 24 hours, shared on WhatsApp, and loved by guests across India. Starting at ₹999."
       features={features}
       bodyContent={body}
       faqs={faqs}

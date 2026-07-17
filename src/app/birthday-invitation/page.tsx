@@ -4,7 +4,7 @@ import SeoPage from "@/components/seo/SeoPage";
 export const metadata: Metadata = {
   title: "Digital Birthday Invitation India — Animated, Instant, Affordable | Smart Invites",
   description:
-    "Create a beautiful animated digital birthday invitation for any age. Share on WhatsApp instantly, no app needed. RSVP tracking, music & animated effects included. Starts at ₹699.",
+    "Create a beautiful animated digital birthday invitation for any age. Share on WhatsApp instantly, no app needed. RSVP tracking, music & animated effects included. Starts at ₹999.",
   alternates: { canonical: "/birthday-invitation" },
   keywords: [
     "digital birthday invitation India",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Digital Birthday Invitation India — Animated & Instant | Smart Invites",
     description:
-      "Animated digital birthday invitations for kids and adults. Share on WhatsApp. RSVP tracking included. From ₹699.",
+      "Animated digital birthday invitations for kids and adults. Share on WhatsApp. RSVP tracking included. From ₹999.",
     url: "/birthday-invitation",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
@@ -67,7 +67,7 @@ const faqs = [
   },
   {
     q: "How much does a digital birthday invitation cost in India?",
-    a: "Smart Invites digital birthday invitations start at ₹699. This includes the animated design, RSVP tracking, background music, and Google Maps link. We deliver within 24 hours of receiving your details.",
+    a: "Smart Invites digital birthday invitations start at ₹999. This includes the animated design, RSVP tracking, background music, and Google Maps link. We deliver within 24 hours of receiving your details.",
   },
   {
     q: "Can I make a digital invitation for a 1st birthday party?",
@@ -126,7 +126,7 @@ const body = (
 
     <h2>Digital birthday invitation vs printed card in India</h2>
     <p>
-      For a birthday party with 100 guests, printed invitations cost ₹2,000–₹8,000 including printing and delivery. A Smart Invites digital birthday invitation costs ₹699 total and reaches all 100 guests in seconds via WhatsApp. It also looks far more impressive than a printed card — guests share it with their friends as a preview of how good the party will be.
+      For a birthday party with 100 guests, printed invitations cost ₹2,000–₹8,000 including printing and delivery. A Smart Invites digital birthday invitation costs ₹999 total and reaches all 100 guests in seconds via WhatsApp. It also looks far more impressive than a printed card — guests share it with their friends as a preview of how good the party will be.
     </p>
 
     <h2>How to order a digital birthday invitation</h2>
@@ -142,7 +142,7 @@ export default function BirthdayInvitationPage() {
       badge="🎂 Digital Birthday Invitations"
       headline='<span>Birthday Invitations</span><br/>They&apos;ll Love Before the Party'
       subheadline="Animated · WhatsApp Shareable · RSVP Tracking · All Ages"
-      intro="Create a stunning animated digital birthday invitation delivered within 24 hours. Share on WhatsApp, know who's coming, and set the excitement before the party even starts. From ₹699."
+      intro="Create a stunning animated digital birthday invitation delivered within 24 hours. Share on WhatsApp, know who's coming, and set the excitement before the party even starts. From ₹999."
       features={features}
       bodyContent={body}
       faqs={faqs}

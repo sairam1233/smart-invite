@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     q: "How much does an animated wedding invitation cost?",
-    a: "Standard animated wedding invitations start at ₹699. Our premium cinematic packages — featuring envelope reveals, parallax scrolling, multiple event sections, and custom music — start at ₹1,499. Contact us on WhatsApp for a quote based on your specific requirements.",
+    a: "Standard animated wedding invitations start at ₹999. Our premium cinematic packages — featuring envelope reveals, parallax scrolling, multiple event sections, and custom music — start at ₹1,499. Contact us on WhatsApp for a quote based on your specific requirements.",
   },
 ];
 

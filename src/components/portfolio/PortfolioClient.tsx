@@ -78,7 +78,7 @@ const FAQS = [
   { q: "Do my guests need to download an app to view it?", a: "No app required. The invitation is a responsive website that opens instantly in any mobile or desktop browser." },
   { q: "Can I track RSVPs through the digital invitation?", a: "Absolutely. Every template includes an integrated RSVP form that pings you the moment a guest responds." },
   { q: "What if I need to make changes after it's sent?", a: "No problem. Since it's a live web link, any updates you make (like a venue change or time adjustment) will reflect instantly for all guests." },
-  { q: "How much does a digital wedding invitation cost in India?", a: "Smart Invites digital wedding invitations start at ₹699 for a standard animated package and go up to ₹2,999 for premium cinematic packages with bilingual content and custom music. All packages include unlimited sharing and RSVP tracking." },
+  { q: "How much does a digital wedding invitation cost in India?", a: "Smart Invites digital wedding invitations start at ₹999 for a standard animated package and go up to ₹2,999 for premium cinematic packages with bilingual content and custom music. All packages include unlimited sharing and RSVP tracking." },
   { q: "Can I send the invitation as a WhatsApp card?", a: "Yes. You receive a single web link that you can paste into any WhatsApp group, broadcast list, or individual chat. Guests open the animated invitation directly in their phone browser — no app, no file download." },
   { q: "Do you make Telugu wedding digital invitations?", a: "Yes — we specialise in bilingual Telugu and English digital wedding invitations. We include muhurtham timings, multiple ceremony sections (Pellikoduku, Pellikuthuru, Reception), and traditional design elements in both scripts." },
   { q: "What cities in India do you serve?", a: "Smart Invites is a fully digital service — we work with couples across all of India including Hyderabad, Bengaluru, Mumbai, Delhi, Chennai, Pune, Visakhapatnam, Vijayawada and more. Everything is delivered digitally within 24 hours regardless of location." },
@@ -469,8 +469,8 @@ export default function PortfolioClient() {
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
               >
                 <h3 className="os-pillar__title">Smart Invites Digital</h3>
-                <div className="os-pillar__price">Starts at ₹699</div>
-                <div className="os-pillar__sub">One-time flat fee. Unlimited shares.</div>
+                <div className="os-pillar__price">Starts at ₹999</div>
+                <div className="os-pillar__sub">One-time flat fee (customizations charged extra). Unlimited shares.</div>
 
                 <ul className="os-pillar__list">
                   {[
@@ -597,7 +597,7 @@ export default function PortfolioClient() {
                   href: "/digital-wedding-invitation",
                   icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>,
                   title: "Digital Wedding Invitation",
-                  body: "Animated invitation websites for Indian weddings. Share on WhatsApp with one link. RSVP tracking and music included. Starts at ₹699.",
+                  body: "Animated invitation websites for Indian weddings. Share on WhatsApp with one link. RSVP tracking and music included. Starts at ₹999.",
                   tag: "Most popular",
                 },
                 {

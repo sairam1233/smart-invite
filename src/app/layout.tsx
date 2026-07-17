@@ -190,9 +190,9 @@ const serviceSchema = {
   },
   offers: {
     "@type": "Offer",
-    price: "699",
+    price: "999",
     priceCurrency: "INR",
-    description: "Digital invitation starting at ₹699",
+    description: "Digital invitation starting at ₹999",
   },
 };
 
@@ -203,7 +203,7 @@ const localBusinessSchema = {
   image: `${BASE_URL}/og-image.jpg`,
   url: BASE_URL,
   telephone: "+91-9676621199",
-  priceRange: "₹699 - ₹2999",
+  priceRange: "₹999 - ₹2999",
   description:
     "Premium animated digital invitation service for weddings, baby showers, birthdays, and engagements in India.",
   address: {
@@ -244,7 +244,7 @@ const howToSchema = {
   estimatedCost: {
     "@type": "MonetaryAmount",
     currency: "INR",
-    value: "699",
+    value: "999",
   },
   step: [
     {
@@ -306,7 +306,7 @@ const productListSchema = {
         brand: { "@type": "Brand", name: "Smart Invites" },
         offers: {
           "@type": "Offer",
-          price: "699",
+          price: "999",
           priceCurrency: "INR",
           availability: "https://schema.org/InStock",
           url: BASE_URL,

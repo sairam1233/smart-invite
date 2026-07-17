@@ -234,7 +234,7 @@ export default function SeoPage({
             <a href={ctaHref} target={ctaHref.startsWith("http") ? "_blank" : undefined} rel={ctaHref.startsWith("http") ? "noopener noreferrer" : undefined} className="seo-btn-primary">{ctaLabel}</a>
             <Link href="/#templates" className="seo-btn-ghost">Browse templates</Link>
           </div>
-          <p className="seo-price-note">Starts at <strong>₹699</strong> · Delivered within 24 hours · No app needed</p>
+          <p className="seo-price-note">Starts at <strong>₹999</strong> (customizations charged extra) · Delivered within 24 hours · No app needed</p>
         </section>
 
         {/* Features */}

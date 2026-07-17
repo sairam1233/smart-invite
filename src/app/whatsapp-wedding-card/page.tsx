@@ -4,7 +4,7 @@ import SeoPage from "@/components/seo/SeoPage";
 export const metadata: Metadata = {
   title: "WhatsApp Wedding Card — Send Your Invitation via WhatsApp | Smart Invites",
   description:
-    "Share your wedding invitation on WhatsApp instantly. One link, animated, mobile-friendly, no app needed. Guests open it right in WhatsApp. RSVP tracking included. From ₹699.",
+    "Share your wedding invitation on WhatsApp instantly. One link, animated, mobile-friendly, no app needed. Guests open it right in WhatsApp. RSVP tracking included. From ₹999.",
   alternates: { canonical: "/whatsapp-wedding-card" },
   keywords: [
     "WhatsApp wedding card",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "WhatsApp Wedding Card — Send Your Invitation Instantly | Smart Invites",
     description:
-      "One link. Share your animated wedding invitation on WhatsApp. No app, no download. Works on every phone. From ₹699.",
+      "One link. Share your animated wedding invitation on WhatsApp. No app, no download. Works on every phone. From ₹999.",
     url: "/whatsapp-wedding-card",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
@@ -72,7 +72,7 @@ const faqs = [
   },
   {
     q: "Is a WhatsApp wedding card cheaper than a printed card?",
-    a: "Yes, dramatically. Printed wedding cards in India cost ₹20–₹150 per card depending on quality, plus delivery. For 500 guests, that is ₹10,000–₹75,000 just for cards. A Smart Invites digital invitation starts at ₹699 total — regardless of how many guests you share it with.",
+    a: "Yes, dramatically. Printed wedding cards in India cost ₹20–₹150 per card depending on quality, plus delivery. For 500 guests, that is ₹10,000–₹75,000 just for cards. A Smart Invites digital invitation starts at ₹999 total — regardless of how many guests you share it with.",
   },
   {
     q: "Can I send the WhatsApp wedding invitation in Hindi or Telugu?",
@@ -130,7 +130,7 @@ const body = (
     </p>
     <ul>
       <li><strong>Paper cards:</strong> ₹20,000–₹60,000 (printing + delivery) + 2–3 weeks lead time</li>
-      <li><strong>Smart Invites digital card:</strong> From ₹699 total + ready in 24 hours</li>
+      <li><strong>Smart Invites digital card:</strong> From ₹999 total + ready in 24 hours</li>
     </ul>
     <p>
       Many couples use both — Smart Invites for instant WhatsApp sharing to all guests, and a small premium print run for close family. You get the best of both worlds at a fraction of the total cost.

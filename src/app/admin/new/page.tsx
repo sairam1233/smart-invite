@@ -91,7 +91,7 @@ export default function NewInvitationPage() {
   const inviteUrl = `${BASE_URL}/invite/${template}/${autoSlug}`;
 
   const PLAN_PRICES: Record<string, string> = {
-    Basic: "699", Premium: "1499", Custom: "3499", "Fully Custom": "8000",
+    Basic: "999", Premium: "1499", Custom: "3499", "Fully Custom": "8000",
   };
 
   const submit = async (e: React.FormEvent) => {
