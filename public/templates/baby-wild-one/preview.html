@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild One Preview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #e28e3b; /* Mustard/Terracotta vibe */
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    font-family: 'Arial Black', Impact, sans-serif;
+  }
+  .card {
+    position: relative;
+    width: 210px; height: 310px;
+    background: #fdfaf3; /* Cream */
+    border-radius: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+  
+  /* Decorative dark green foliage at top */
+  .foliage {
+    position: absolute; top: -10px; left: -10px; right: -10px; height: 110px;
+    background: #1b4d24; /* Jungle green */
+    border-bottom-left-radius: 50% 30px;
+    border-bottom-right-radius: 50% 30px;
+    box-shadow: inset 0 -10px 0 rgba(0,0,0,0.15);
+    z-index: 2;
+  }
+  
+  /* Big Monstera leaf */
+  .monstera {
+    position: absolute; top: -20px; right: -15px; width: 80px; height: 80px;
+    z-index: 3; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+    transform: rotate(-15deg);
+  }
+  
+  /* Sun / badge */
+  .sun-badge {
+    position: absolute; top: 75px; left: 50%; transform: translateX(-50%);
+    width: 50px; height: 50px;
+    background: #e28e3b; /* Mustard */
+    border-radius: 50%;
+    z-index: 4;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 10px; font-weight: 900;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2), inset 0 0 0 3px #fdfaf3;
+    animation: spin 8s linear infinite;
+  }
+  .sun-badge span { animation: spin-rev 8s linear infinite; }
+  @keyframes spin { 100% { transform: translateX(-50%) rotate(360deg); } }
+  @keyframes spin-rev { 100% { transform: rotate(-360deg); } }
+  
+  /* Elephant SVG */
+  .elephant {
+    position: absolute; bottom: 85px; left: -15px; width: 60px;
+    z-index: 3; opacity: 0.9;
+  }
+  
+  /* Giraffe SVG */
+  .giraffe {
+    position: absolute; bottom: 80px; right: -10px; width: 55px;
+    z-index: 3; opacity: 0.9;
+  }
+
+  /* Content */
+  .inner { position: relative; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 5px; }
+  
+  .name { font-size: 38px; font-weight: 900; color: #1b4d24; line-height: 1; letter-spacing: -1px; text-transform: uppercase; }
+  .sub { font-family: 'Trebuchet MS', Arial, sans-serif; font-size: 11px; color: #a35025; font-weight: bold; }
+  .sub b { color: #e28e3b; font-size: 13px; font-weight: 900; text-transform: uppercase; }
+  
+  .btn {
+    background: #1b4d24; 
+    color: #fff; border: none; padding: 10px 22px; border-radius: 25px;
+    font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px;
+    cursor: pointer; margin-top: 5px;
+    box-shadow: 0 5px 15px rgba(27,77,36,0.4);
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <!-- Top green foliage -->
+  <div class="foliage"></div>
+  
+  <!-- Monstera Leaf -->
+  <svg class="monstera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <path d="M50 95 C 20 95, 0 65, 10 35 C 15 20, 30 10, 50 10 C 70 10, 85 20, 90 35 C 100 65, 80 95, 50 95 Z" fill="#2a7a35"/>
+    <path d="M50 95 L50 15" stroke="#1b4d24" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- leaf cuts -->
+    <path d="M10 45 Q 25 45 35 55" stroke="#fdfaf3" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M90 45 Q 75 45 65 55" stroke="#fdfaf3" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M15 65 Q 30 65 40 75" stroke="#fdfaf3" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M85 65 Q 70 65 60 75" stroke="#fdfaf3" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+  
+  <!-- Spinning sun badge -->
+  <div class="sun-badge">
+    <span>WILD<br>ONE</span>
+  </div>
+  
+  <!-- Elephant -->
+  <svg class="elephant" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+    <path d="M40 70 C 20 70, 10 50, 10 30 C 10 10, 30 10, 45 20 C 60 10, 70 20, 70 35 C 70 50, 60 60, 50 50" fill="#90a4ae" stroke="#546e7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="30" cy="30" r="3" fill="#263238"/>
+    <!-- trunk -->
+    <path d="M45 40 Q 60 60 45 75 Q 35 85 25 75" fill="none" stroke="#90a4ae" stroke-width="12" stroke-linecap="round"/>
+    <path d="M45 40 Q 60 60 45 75 Q 35 85 25 75" fill="none" stroke="#546e7a" stroke-width="14" stroke-linecap="round" z-index="-1"/>
+    <!-- ear -->
+    <ellipse cx="25" cy="35" rx="15" ry="20" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+  </svg>
+  
+  <!-- Giraffe -->
+  <svg class="giraffe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 120">
+    <path d="M40 120 L 40 40 C 40 20, 20 10, 20 30" fill="none" stroke="#ffb300" stroke-width="16" stroke-linecap="round"/>
+    <path d="M40 120 L 40 40 C 40 20, 20 10, 20 30" fill="none" stroke="#ff8f00" stroke-width="20" stroke-linecap="round" style="z-index:-1"/>
+    <circle cx="28" cy="28" r="3" fill="#3e2723"/>
+    <!-- spots -->
+    <rect x="35" y="55" width="8" height="12" rx="3" fill="#ff8f00"/>
+    <rect x="33" y="75" width="12" height="10" rx="3" fill="#ff8f00"/>
+    <rect x="37" y="95" width="6" height="12" rx="3" fill="#ff8f00"/>
+    <!-- ear & horn -->
+    <ellipse cx="45" cy="15" rx="6" ry="3" fill="#ffb300" stroke="#ff8f00" stroke-width="2" transform="rotate(-30 45 15)"/>
+    <line x1="38" y1="18" x2="42" y2="5" stroke="#ff8f00" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="42" cy="5" r="2" fill="#3e2723"/>
+  </svg>
+
+  <div class="inner">
+    <div class="name">Leo</div>
+    <div class="sub">is a <b>Wild One</b></div>
+    <button class="btn">View Safari</button>
+  </div>
+</div>
+</body>
+</html>

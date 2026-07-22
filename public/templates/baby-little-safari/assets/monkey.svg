@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 170">
+  <!-- monkey hanging from a vine -->
+  <path d="M75 0 L75 26" stroke="#5C8A4E" stroke-width="5" stroke-linecap="round"/>
+  <!-- tail arm holding vine -->
+  <path d="M75 24 Q60 34 62 52" fill="none" stroke="#8C5A3A" stroke-width="9" stroke-linecap="round"/>
+  <!-- head -->
+  <circle cx="75" cy="78" r="34" fill="#A5714B"/>
+  <circle cx="44" cy="66" r="12" fill="#A5714B"/>
+  <circle cx="106" cy="66" r="12" fill="#A5714B"/>
+  <circle cx="44" cy="66" r="6" fill="#E8C39E"/>
+  <circle cx="106" cy="66" r="6" fill="#E8C39E"/>
+  <!-- face patch -->
+  <path d="M50 80 Q55 58 75 58 Q95 58 100 80 Q100 100 75 102 Q50 100 50 80 Z" fill="#E8C39E"/>
+  <circle cx="64" cy="76" r="5" fill="#3D2B1F"/>
+  <circle cx="86" cy="76" r="5" fill="#3D2B1F"/>
+  <circle cx="65.6" cy="74.4" r="1.6" fill="#fff"/>
+  <circle cx="87.6" cy="74.4" r="1.6" fill="#fff"/>
+  <ellipse cx="75" cy="88" rx="5" ry="3.5" fill="#8C5A3A"/>
+  <path d="M64 94 Q75 102 86 94" fill="none" stroke="#3D2B1F" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- body -->
+  <ellipse cx="75" cy="132" rx="24" ry="26" fill="#A5714B"/>
+  <ellipse cx="75" cy="136" rx="14" ry="17" fill="#E8C39E"/>
+  <!-- arms/legs -->
+  <path d="M53 122 Q38 128 40 144" fill="none" stroke="#8C5A3A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M97 122 Q112 128 110 144" fill="none" stroke="#8C5A3A" stroke-width="9" stroke-linecap="round"/>
+  <!-- tail -->
+  <path d="M96 148 Q124 156 120 132 Q118 122 108 126" fill="none" stroke="#8C5A3A" stroke-width="7" stroke-linecap="round"/>
+  <!-- banana -->
+  <path d="M34 148 Q26 164 46 164 Q36 158 38 148 Z" fill="#F2CE4B" stroke="#C9A227" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

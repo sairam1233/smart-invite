@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 150">
+  <!-- glowing paper lantern -->
+  <defs>
+    <radialGradient id="lanternGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFF6DE"/>
+      <stop offset="60%" stop-color="#F5C86E"/>
+      <stop offset="100%" stop-color="#E88F5A"/>
+    </radialGradient>
+  </defs>
+  <line x1="45" y1="0" x2="45" y2="18" stroke="#8A6B3F" stroke-width="2.5"/>
+  <rect x="32" y="16" width="26" height="10" rx="4" fill="#8E7DE3" stroke="#6C5BC7" stroke-width="2"/>
+  <ellipse cx="45" cy="76" rx="34" ry="50" fill="url(#lanternGlow)" stroke="#D99A2B" stroke-width="3"/>
+  <path d="M23 40 Q45 48 67 40 M17 66 Q45 74 73 66 M19 96 Q45 104 71 96" fill="none" stroke="#D99A2B" stroke-width="2" opacity="0.6"/>
+  <rect x="34" y="124" width="22" height="9" rx="4" fill="#8E7DE3" stroke="#6C5BC7" stroke-width="2"/>
+  <line x1="45" y1="133" x2="45" y2="144" stroke="#8A6B3F" stroke-width="2"/>
+  <circle cx="45" cy="147" r="4" fill="#F7A8B8" stroke="#E4869C" stroke-width="1.5"/>
+</svg>

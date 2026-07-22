@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 180">
+  <!-- flame -->
+  <path d="M55 148 Q68 162 55 178 Q42 162 55 148 Z" fill="#F5C86E" stroke="#E8AC3F" stroke-width="2"/>
+  <path d="M55 152 Q62 162 55 172 Q48 162 55 152 Z" fill="#F7A8B8"/>
+  <!-- fins -->
+  <path d="M30 100 Q10 118 16 144 Q30 132 36 122 Z" fill="#F7A8B8" stroke="#E4869C" stroke-width="2.5"/>
+  <path d="M80 100 Q100 118 94 144 Q80 132 74 122 Z" fill="#F7A8B8" stroke="#E4869C" stroke-width="2.5"/>
+  <!-- body -->
+  <path d="M55 6 C82 32 88 84 76 128 Q55 138 34 128 C22 84 28 32 55 6 Z"
+        fill="#EDE9FF" stroke="#B8A9F0" stroke-width="3"/>
+  <!-- window with baby star -->
+  <circle cx="55" cy="62" r="20" fill="#2A2F55" stroke="#8E7DE3" stroke-width="4"/>
+  <path d="M55 50 Q57 59 66 61 Q57 63 55 72 Q53 63 44 61 Q53 59 55 50 Z" fill="#F5C86E"/>
+  <!-- stripe -->
+  <path d="M38 116 Q55 124 72 116 L70 128 Q55 135 40 128 Z" fill="#8E7DE3"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120">
+  <!-- toy safari jeep -->
+  <rect x="14" y="46" width="140" height="40" rx="10" fill="#D9823B" stroke="#B25E3A" stroke-width="3"/>
+  <path d="M40 46 L52 20 L108 20 L118 46 Z" fill="#E8A25E" stroke="#B25E3A" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="58" y="26" width="42" height="20" rx="4" fill="#BEE3E0" stroke="#B25E3A" stroke-width="2.5"/>
+  <!-- zebra stripes decal -->
+  <path d="M22 54 l10 24 M34 52 l10 26 M46 54 l8 22" stroke="#FDF3DC" stroke-width="5" stroke-linecap="round"/>
+  <!-- lights & bumper -->
+  <circle cx="152" cy="58" r="6" fill="#F2CE4B" stroke="#C9A227" stroke-width="2"/>
+  <rect x="8" y="76" width="164" height="9" rx="4.5" fill="#8C5A3A"/>
+  <!-- wheels -->
+  <g>
+    <circle cx="48" cy="92" r="19" fill="#4A4038"/>
+    <circle cx="48" cy="92" r="9" fill="#D8CDBB"/>
+    <circle cx="128" cy="92" r="19" fill="#4A4038"/>
+    <circle cx="128" cy="92" r="9" fill="#D8CDBB"/>
+  </g>
+  <!-- flag -->
+  <line x1="132" y1="20" x2="132" y2="46" stroke="#8C5A3A" stroke-width="3"/>
+  <path d="M132 20 L154 26 L132 33 Z" fill="#E36588"/>
+  <!-- spare tire -->
+  <circle cx="160" cy="70" r="11" fill="#4A4038"/>
+  <circle cx="160" cy="70" r="5" fill="#D8CDBB"/>
+</svg>

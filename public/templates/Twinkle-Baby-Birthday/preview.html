@@ -4,65 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twinkle Baby Preview</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body, html {
-    margin: 0; padding: 0; width: 100%; height: 100%;
-    background: #0f1c3f; /* Deep night sky */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #0d1a3a;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
+    font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', Arial, sans-serif;
   }
-  .preview-card {
+  .card {
     position: relative;
-    width: 220px;
-    height: 320px;
-    background: linear-gradient(180deg, #162a5c, #0f1c3f);
-    border-radius: 12px;
+    width: 210px; height: 310px;
+    background: linear-gradient(170deg, #1a2f60 0%, #0d1a3a 100%);
+    border-radius: 18px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 20px; text-align: center;
-    box-sizing: border-box;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+    padding: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.55);
     overflow: hidden;
   }
-  
-  .intro-bunting {
+  /* Stars */
+  .star {
     position: absolute;
-    top: 0; left: 0; width: 100%;
+    border-radius: 50%;
+    background: #f9d857;
+    opacity: 0.85;
   }
-  
-  .intro-inner {
-    position: relative; z-index: 2;
-    display: flex; flex-direction: column; align-items: center;
+  .s1 { width: 4px; height: 4px; top: 22px; left: 32px; }
+  .s2 { width: 3px; height: 3px; top: 40px; right: 28px; }
+  .s3 { width: 5px; height: 5px; top: 60px; left: 18px; }
+  .s4 { width: 3px; height: 3px; top: 80px; right: 40px; }
+  .s5 { width: 4px; height: 4px; top: 100px; left: 44px; }
+  /* Bunting inline */
+  .bunting { position: absolute; top: 0; left: 0; width: 100%; }
+  /* Content */
+  .inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .kick  { font-size: 7px; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 1.8px; }
+  .name  { font-size: 30px; font-weight: 800; color: #f9d857; line-height: 1; }
+  .turns { font-size: 9px; color: rgba(255,255,255,0.85); }
+  .turns b { color: #f9d857; }
+  .btn {
+    margin-top: 4px;
+    background: #f9d857; color: #0d1a3a;
+    border: none; padding: 7px 16px; border-radius: 20px;
+    font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(249,216,87,0.4);
   }
-  
-  .intro-kick { font-family: 'Quicksand', sans-serif; font-size: 8px; color: #fff; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; opacity: 0.9; }
-  
-  .intro-one { width: 40px; margin-bottom: 8px; }
-  
-  .intro-name { font-family: 'Baloo 2', cursive; font-size: 32px; color: #f9d857; margin: 4px 0; line-height: 1; }
-  
-  .intro-turns { font-family: 'Quicksand', sans-serif; font-size: 10px; color: #fff; margin-bottom: 16px; }
-  .intro-turns b { color: #f9d857; font-weight: 700; font-size: 12px; }
-  
-  .open-btn {
-    background: #f9d857; color: #0f1c3f; border: none; padding: 8px 16px;
-    border-radius: 20px; font-family: 'Quicksand', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
-    cursor: pointer; box-shadow: 0 4px 12px rgba(249,216,87,0.3);
-  }
+  /* Moon */
+  .moon { position: absolute; top: 14px; right: 16px; width: 30px; opacity: 0.9; }
 </style>
 </head>
 <body>
-  <div class="preview-card">
-    <img class="intro-bunting" src="assets/bunting.svg" alt="">
-    <div class="intro-inner">
-      <span class="intro-kick">You're invited to celebrate</span>
-      <img class="intro-one" src="assets/one.svg" alt="One">
-      <h1 class="intro-name">Aarav</h1>
-      <span class="intro-turns">is turning <b>ONE!</b></span>
-      <button class="open-btn">Open Invitation</button>
-    </div>
+<div class="card">
+  <!-- inline bunting -->
+  <svg class="bunting" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 70" fill="none">
+    <path d="M6 14 Q200 56 394 14" stroke="#e7b94e" stroke-width="2" fill="none"/>
+    <path d="M8 20 L40 20 L24 54 Z" fill="#f2a7b0" stroke="#ffffff" stroke-width="1.2"/>
+    <path d="M67 38 L99 38 L83 72 Z" fill="#f6d784" stroke="#ffffff" stroke-width="1.2"/>
+    <path d="M125 51 L157 51 L141 85 Z" fill="#9ed8c6" stroke="#ffffff" stroke-width="1.2"/>
+    <path d="M184 56 L216 56 L200 90 Z" fill="#b9cdf0" stroke="#ffffff" stroke-width="1.2"/>
+    <path d="M243 51 L275 51 L259 85 Z" fill="#f2a7b0" stroke="#ffffff" stroke-width="1.2"/>
+    <path d="M301 38 L333 38 L317 72 Z" fill="#f6d784" stroke="#ffffff" stroke-width="1.2"/>
+    <path d="M360 20 L392 20 L376 54 Z" fill="#9ed8c6" stroke="#ffffff" stroke-width="1.2"/>
+  </svg>
+  <!-- inline moon -->
+  <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <path d="M78 60 A38 38 0 1 1 60 20 A30 30 0 1 0 78 60 Z" fill="#f2c14e" stroke="#e0a92e" stroke-width="2.5"/>
+  </svg>
+  <!-- stars -->
+  <div class="star s1"></div><div class="star s2"></div>
+  <div class="star s3"></div><div class="star s4"></div><div class="star s5"></div>
+
+  <div class="inner">
+    <span class="kick">You're invited to celebrate</span>
+    <!-- inline ONE numeral -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="38" height="38">
+      <text x="40" y="62" text-anchor="middle" font-size="68" font-weight="900" fill="#f9d857" font-family="Arial, sans-serif">1</text>
+    </svg>
+    <div class="name">Aarav</div>
+    <div class="turns">is turning <b>ONE!</b></div>
+    <button class="btn">Open Invitation</button>
   </div>
+</div>
 </body>
 </html>

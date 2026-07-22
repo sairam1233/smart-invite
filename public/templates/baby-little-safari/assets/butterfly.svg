@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 110">
+  <!-- meadow butterfly -->
+  <g stroke-width="2.5" stroke-linejoin="round">
+    <path d="M62 55 Q20 8 10 30 Q4 48 40 58 Q10 62 16 84 Q24 100 62 62 Z" fill="#F2A03D" stroke="#E0632F"/>
+    <path d="M68 55 Q110 8 120 30 Q126 48 90 58 Q120 62 114 84 Q106 100 68 62 Z" fill="#E36588" stroke="#C74B70"/>
+  </g>
+  <circle cx="34" cy="34" r="6" fill="#FDF3DC"/>
+  <circle cx="96" cy="34" r="6" fill="#FDF3DC"/>
+  <circle cx="34" cy="76" r="4.5" fill="#FDF3DC"/>
+  <circle cx="96" cy="76" r="4.5" fill="#FDF3DC"/>
+  <ellipse cx="65" cy="60" rx="6" ry="20" fill="#5C4433"/>
+  <circle cx="65" cy="38" r="7" fill="#5C4433"/>
+  <path d="M61 32 Q55 20 48 18 M69 32 Q75 20 82 18" fill="none" stroke="#5C4433" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="48" cy="18" r="3" fill="#5C4433"/>
+  <circle cx="82" cy="18" r="3" fill="#5C4433"/>
+</svg>

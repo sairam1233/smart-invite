@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 90">
+  <g fill="#3A4066" stroke="#4E5588" stroke-width="2.5">
+    <ellipse cx="60" cy="60" rx="45" ry="24"/>
+    <circle cx="64" cy="38" r="24"/>
+    <circle cx="100" cy="46" r="20"/>
+    <ellipse cx="112" cy="62" rx="42" ry="20"/>
+  </g>
+  <!-- tiny stars resting on the cloud -->
+  <path d="M46 32 l2.2 5 5.4 .6 -4 3.7 1.1 5.3 -4.7-2.7 -4.7 2.7 1.1-5.3 -4-3.7 5.4-.6 Z" fill="#F5C86E"/>
+  <circle cx="98" cy="30" r="3" fill="#CDBBFF"/>
+  <circle cx="120" cy="42" r="2.4" fill="#F5C86E"/>
+</svg>

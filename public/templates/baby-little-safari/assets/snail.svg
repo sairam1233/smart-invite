@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 110">
+  <!-- happy garden snail -->
+  <path d="M18 96 Q10 76 30 74 L118 74 Q142 76 134 96 Z" fill="#C9E2B8" stroke="#5C8A4E" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- shell -->
+  <circle cx="88" cy="52" r="34" fill="#E8A25E" stroke="#B25E3A" stroke-width="3.5"/>
+  <path d="M88 52 m0 -22 a22 22 0 1 1 -20 30 a15 15 0 1 0 14 -20 a8 8 0 1 0 -6 8"
+        fill="none" stroke="#B25E3A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- head -->
+  <path d="M42 74 Q26 72 26 54 Q26 44 34 42" fill="none" stroke="#C9E2B8" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="34" cy="42" r="11" fill="#C9E2B8" stroke="#5C8A4E" stroke-width="3"/>
+  <!-- antennae -->
+  <path d="M28 34 Q22 22 14 20 M42 34 Q46 22 54 18" fill="none" stroke="#5C8A4E" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="13" cy="19" r="4" fill="#E36588"/>
+  <circle cx="55" cy="17" r="4" fill="#E36588"/>
+  <!-- face -->
+  <circle cx="31" cy="42" r="2.2" fill="#3D2B1F"/>
+  <circle cx="39" cy="42" r="2.2" fill="#3D2B1F"/>
+  <path d="M31 48 Q35 51 39 48" fill="none" stroke="#3D2B1F" stroke-width="2" stroke-linecap="round"/>
+</svg>

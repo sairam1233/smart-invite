@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 110">
+  <!-- explorer binoculars -->
+  <rect x="62" y="30" width="26" height="18" rx="6" fill="#D9823B" stroke="#B25E3A" stroke-width="3"/>
+  <g stroke="#B25E3A" stroke-width="3.5">
+    <rect x="14" y="18" width="44" height="76" rx="20" fill="#E8A25E"/>
+    <rect x="92" y="18" width="44" height="76" rx="20" fill="#E8A25E"/>
+  </g>
+  <circle cx="36" cy="76" r="15" fill="#BEE3E0" stroke="#B25E3A" stroke-width="3.5"/>
+  <circle cx="114" cy="76" r="15" fill="#BEE3E0" stroke="#B25E3A" stroke-width="3.5"/>
+  <circle cx="31" cy="71" r="4" fill="#FDF3DC"/>
+  <circle cx="109" cy="71" r="4" fill="#FDF3DC"/>
+  <rect x="24" y="10" width="24" height="14" rx="6" fill="#8C5A3A"/>
+  <rect x="102" y="10" width="24" height="14" rx="6" fill="#8C5A3A"/>
+  <!-- strap -->
+  <path d="M18 50 Q4 66 12 88" fill="none" stroke="#8C5A3A" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+  <defs>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE9B8"/>
+      <stop offset="75%" stop-color="#F5C86E"/>
+      <stop offset="100%" stop-color="#E8AC3F"/>
+    </radialGradient>
+  </defs>
+  <!-- sleeping crescent moon -->
+  <path d="M96 14 A58 58 0 1 0 126 96 A46 46 0 0 1 96 14 Z" fill="url(#moonGlow)" stroke="#D99A2B" stroke-width="3"/>
+  <!-- craters -->
+  <circle cx="52" cy="44" r="7" fill="#E8AC3F" opacity="0.5"/>
+  <circle cx="38" cy="76" r="5" fill="#E8AC3F" opacity="0.5"/>
+  <circle cx="58" cy="102" r="6" fill="#E8AC3F" opacity="0.5"/>
+  <!-- sleepy face -->
+  <path d="M62 62 Q68 58 74 62" fill="none" stroke="#8A5A10" stroke-width="3" stroke-linecap="round"/>
+  <path d="M62 82 Q70 90 80 84" fill="none" stroke="#8A5A10" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="58" cy="72" r="4" fill="#F7A8B8" opacity="0.7"/>
+</svg>

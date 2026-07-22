@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 150">
+  <!-- baby milk bottle -->
+  <ellipse cx="45" cy="14" rx="12" ry="10" fill="#F7A8B8" stroke="#E4869C" stroke-width="2.5"/>
+  <rect x="28" y="22" width="34" height="14" rx="6" fill="#B8A9F0" stroke="#8E7DE3" stroke-width="2.5"/>
+  <path d="M30 36 L60 36 Q70 52 70 74 L70 128 Q70 142 45 142 Q20 142 20 128 L20 74 Q20 52 30 36 Z"
+        fill="#F4F6FF" stroke="#C9CFEA" stroke-width="3"/>
+  <path d="M24 78 L66 78 L66 126 Q66 138 45 138 Q24 138 24 126 Z" fill="#FFF6DE"/>
+  <g stroke="#C9CFEA" stroke-width="2">
+    <line x1="24" y1="92" x2="34" y2="92"/>
+    <line x1="24" y1="108" x2="34" y2="108"/>
+  </g>
+  <!-- star on bottle -->
+  <path d="M45 94 l4 8.5 9.4 1.2 -6.8 6.6 1.6 9.3 -8.2-4.5 -8.2 4.5 1.6-9.3 -6.8-6.6 9.4-1.2 Z"
+        fill="#F5C86E" stroke="#D99A2B" stroke-width="2" stroke-linejoin="round"/>
+</svg>

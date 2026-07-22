@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160">
+  <defs>
+    <radialGradient id="balloonGradB" cx="38%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#AEE3FF"/>
+      <stop offset="55%" stop-color="#5BB8F5"/>
+      <stop offset="100%" stop-color="#2E8FD8"/>
+    </radialGradient>
+  </defs>
+  <path d="M50 118 Q70 140 50 158" fill="none" stroke="#B0B0B0" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="50" cy="58" rx="38" ry="50" fill="url(#balloonGradB)"/>
+  <path d="M44 108 L56 108 L50 120 Z" fill="#2E8FD8"/>
+  <ellipse cx="36" cy="36" rx="10" ry="16" fill="#FFFFFF" opacity="0.4" transform="rotate(-20 36 36)"/>
+</svg>

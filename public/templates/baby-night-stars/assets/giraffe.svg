@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 170">
+  <!-- toy giraffe -->
+  <g stroke="#C98A2E" stroke-width="3">
+    <!-- neck -->
+    <path d="M52 60 Q50 100 44 130 L70 130 Q68 100 72 62 Z" fill="#F5C86E"/>
+    <!-- body -->
+    <ellipse cx="66" cy="140" rx="38" ry="24" fill="#F5C86E"/>
+    <!-- legs -->
+    <rect x="38" y="152" width="11" height="16" rx="5" fill="#F5C86E"/>
+    <rect x="80" y="152" width="11" height="16" rx="5" fill="#F5C86E"/>
+    <!-- head -->
+    <ellipse cx="58" cy="42" rx="26" ry="22" fill="#F5C86E"/>
+    <!-- ears -->
+    <ellipse cx="30" cy="30" rx="9" ry="6" fill="#F5C86E" transform="rotate(-30 30 30)"/>
+    <ellipse cx="86" cy="30" rx="9" ry="6" fill="#F5C86E" transform="rotate(30 86 30)"/>
+  </g>
+  <!-- ossicones -->
+  <line x1="48" y1="22" x2="44" y2="8" stroke="#C98A2E" stroke-width="4" stroke-linecap="round"/>
+  <line x1="68" y1="22" x2="72" y2="8" stroke="#C98A2E" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="44" cy="7" r="5" fill="#B8A9F0" stroke="#8E7DE3" stroke-width="2"/>
+  <circle cx="72" cy="7" r="5" fill="#B8A9F0" stroke="#8E7DE3" stroke-width="2"/>
+  <!-- face -->
+  <circle cx="48" cy="42" r="4.5" fill="#5C4020"/>
+  <circle cx="68" cy="42" r="4.5" fill="#5C4020"/>
+  <ellipse cx="58" cy="54" rx="12" ry="8" fill="#FFE9B8" stroke="#C98A2E" stroke-width="2"/>
+  <circle cx="54" cy="53" r="2" fill="#5C4020"/>
+  <circle cx="62" cy="53" r="2" fill="#5C4020"/>
+  <!-- spots -->
+  <g fill="#E8AC3F" opacity="0.85">
+    <circle cx="56" cy="90" r="6"/>
+    <circle cx="62" cy="112" r="5"/>
+    <circle cx="48" cy="136" r="6"/>
+    <circle cx="78" cy="132" r="7"/>
+    <circle cx="92" cy="146" r="5"/>
+  </g>
+  <!-- bow -->
+  <path d="M44 66 L58 72 L44 78 Z" fill="#F7A8B8" stroke="#E4869C" stroke-width="2"/>
+  <path d="M72 66 L58 72 L72 78 Z" fill="#F7A8B8" stroke="#E4869C" stroke-width="2"/>
+  <circle cx="58" cy="72" r="4" fill="#E4869C"/>
+</svg>

@@ -7,25 +7,9 @@ import { trackWhatsAppClick, trackTemplatePreview } from "@/lib/analytics";
 
 const CATEGORIES = ["All", "Modern", "Traditional", "Baby Shower"];
 
-const TEMPLATES = [
-  // Modern
-  { cat: "Modern",      name: "Aanya & Arjun Premium",label: "Premium",      folder: "Aanya-Arjun-Premium", color: "#320b20", theme: "dark" },
-  { cat: "Modern",      name: "Midnight & Blush",  label: "Modern",      folder: "Midnight-Blush", color: "#181818", theme: "dark" },
-  { cat: "Modern",      name: "Botanical Bliss",   label: "Floral",      folder: "botanical-wedding-invite", color: "#143b2d", theme: "dark" },
-  { cat: "Modern",      name: "Azure & Gold",      label: "Elegant",     folder: "Azure-Gold",     color: "#1a2b56", theme: "dark" },
-  { cat: "Modern",      name: "Amethyst & Pearl",  label: "Romantic",    folder: "Amethyst-Pearl", color: "#2a0c22", theme: "dark" },
-  // Traditional
-  { cat: "Traditional", name: "Marigold & Sage",   label: "Classic",     folder: "Marigold-Sage",  color: "#1b402e", theme: "dark" },
-  { cat: "Traditional", name: "Mangalmay Maroon",  label: "Royal",       folder: "Mangalmay-Maroon-Gold", color: "#5a1320", theme: "dark" },
-  { cat: "Traditional", name: "Niraja Navy",       label: "Elegant",     folder: "Niraja-Navy-Wedding", color: "#111a3b", theme: "dark" },
-  { cat: "Traditional", name: "Telugu Vivaham",    label: "Telugu",      folder: "telugu-wedding-invitation", color: "#8b1c2b", theme: "dark" },
-  { cat: "Traditional", name: "Vrindavan 3D",      label: "Premium",     folder: "Vrindavan-3D-Wedding", color: "#143d2c", theme: "dark" },
-  { cat: "Traditional", name: "Royal Maroon & Gold",label: "Luxury",     folder: "Royal-Maroon-Gold", color: "#3c0915", theme: "dark" },
-  // Baby Shower
-  { cat: "Baby Shower", name: "Twinkle Baby",      label: "Soft",        folder: "Twinkle-Baby-Birthday", color: "#0f1c3f", theme: "dark" },
-];
+import { TEMPLATES, Template } from "@/data/templates";
 
-function CardContent({ t }: { t: any }) {
+function CardContent({ t }: { t: Template }) {
   const isLight = t.theme === "light";
   const textColor = isLight ? "#1a1a1a" : "#ffffff";
   const pillBg = isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.12)";
@@ -42,7 +26,7 @@ function CardContent({ t }: { t: any }) {
           Click to open interactive preview.
         </p>
       </div>
-      <div className="ts-card__img-wrap" style={{ position: 'relative', overflow: 'hidden', background: 'transparent' }}>
+      <div className="ts-card__img-wrap" style={{ position: 'relative', overflow: 'hidden', background: t.color }}>
         <iframe 
           src={`/templates/${t.folder}/preview.html`}
           style={{ 
@@ -57,11 +41,12 @@ function CardContent({ t }: { t: any }) {
           }}
           title={`${t.name} Thumbnail`}
           tabIndex={-1}
-          loading="lazy"
+          loading="eager"
         />
         {/* Invisible overlay to catch all clicks so the card can still be swiped/clicked */}
         <div style={{ position: 'absolute', inset: 0, zIndex: 10 }} />
       </div>
+
     </>
   );
 }
@@ -70,7 +55,7 @@ export default function TemplateShowcase() {
   const [activeCat, setActiveCat] = useState("All");
   const [activeIdx, setActiveIdx] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [previewTemplate, setPreviewTemplate] = useState<any>(null);
+  const [previewTemplate, setPreviewTemplate] = useState<Template | null>(null);
 
   const filtered = activeCat === "All" ? TEMPLATES : TEMPLATES.filter(t => t.cat === activeCat);
   const len = filtered.length;

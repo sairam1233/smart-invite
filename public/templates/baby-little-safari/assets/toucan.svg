@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150">
+  <!-- toucan on a branch -->
+  <line x1="10" y1="132" x2="150" y2="126" stroke="#8C5A3A" stroke-width="7" stroke-linecap="round"/>
+  <!-- body -->
+  <ellipse cx="88" cy="82" rx="34" ry="42" fill="#3D3B40"/>
+  <!-- chest -->
+  <path d="M70 52 Q94 54 96 86 Q96 112 78 118 Q60 106 60 80 Q60 58 70 52 Z" fill="#FDF3DC"/>
+  <!-- head -->
+  <circle cx="66" cy="46" r="24" fill="#3D3B40"/>
+  <path d="M52 36 Q66 24 80 36 Q74 48 60 46 Z" fill="#FDF3DC"/>
+  <!-- beak -->
+  <path d="M52 40 Q16 38 8 52 Q18 66 44 60 Q54 56 54 48 Z" fill="#F2A03D"/>
+  <path d="M50 54 Q30 62 18 58 Q26 66 44 62 Z" fill="#E0632F"/>
+  <!-- eye -->
+  <circle cx="66" cy="42" r="7" fill="#fff"/>
+  <circle cx="66" cy="42" r="4" fill="#3D2B1F"/>
+  <!-- wing -->
+  <path d="M96 66 Q122 74 112 104 Q100 96 94 84 Z" fill="#55525B"/>
+  <!-- tail -->
+  <path d="M112 108 Q136 116 140 100 Q126 96 114 98 Z" fill="#4C6EF5"/>
+  <!-- legs -->
+  <path d="M80 122 L80 130 M94 120 L94 128" stroke="#F2A03D" stroke-width="5" stroke-linecap="round"/>
+</svg>

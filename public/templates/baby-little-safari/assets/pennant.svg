@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" preserveAspectRatio="none">
+  <!-- leaf-and-flag rope (jungle party rope) -->
+  <path d="M0 12 Q200 40 400 12" fill="none" stroke="#8C5A3A" stroke-width="4"/>
+  <g stroke-width="2.5" stroke-linejoin="round">
+    <path d="M40 20 Q30 44 40 62 Q50 44 40 20 Z" fill="#6FA05A" stroke="#4E7A3F"/>
+    <rect x="98" y="26" width="30" height="24" rx="4" fill="#F2CE4B" stroke="#C9A227" transform="rotate(4 113 38)"/>
+    <path d="M185 32 Q175 56 185 74 Q195 56 185 32 Z" fill="#6FA05A" stroke="#4E7A3F"/>
+    <rect x="240" y="28" width="30" height="24" rx="4" fill="#E36588" stroke="#C74B70" transform="rotate(-4 255 40)"/>
+    <path d="M330 22 Q320 46 330 64 Q340 46 330 22 Z" fill="#6FA05A" stroke="#4E7A3F"/>
+  </g>
+</svg>

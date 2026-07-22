@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aarav Turns One! 🎪 Sunny Carnival Birthday</title>
+  <meta name="description" content="You're invited to Aarav's 1st Birthday Carnival!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Opening Screen ===== -->
+  <div class="opening-screen" id="openingScreen">
+    <div class="op-stars" id="opStars"></div>
+    <img src="assets/sun.svg" alt="" class="op-sun">
+    <div class="opening-content">
+      <div class="op-badge">🎪 You're Invited 🎪</div>
+      <img src="assets/baby.svg" alt="Baby with party hat" class="opening-baby">
+      <h1 class="opening-title">
+        <span>A</span><span>a</span><span>r</span><span>a</span><span>v</span>
+        <span class="space"></span>
+        <span>T</span><span>u</span><span>r</span><span>n</span><span>s</span>
+        <span class="space"></span>
+        <span class="big-one">1</span><span>!</span>
+      </h1>
+      <p class="opening-sub">A Sunny Carnival Celebration awaits…</p>
+      <button class="open-invite-btn" id="openInviteBtn">
+        <span class="btn-gift">🎁</span> Open Invitation
+      </button>
+      <p class="op-hint">🔊 Tap to open with music</p>
+    </div>
+    <div class="opening-balloons">
+      <img src="assets/balloon-teal.svg" alt="" class="op-balloon b1">
+      <img src="assets/balloon-coral.svg" alt="" class="op-balloon b2">
+      <img src="assets/balloon-yellow.svg" alt="" class="op-balloon b3">
+      <img src="assets/balloon-teal.svg" alt="" class="op-balloon b4">
+      <img src="assets/balloon-coral.svg" alt="" class="op-balloon b5">
+      <img src="assets/balloon-yellow.svg" alt="" class="op-balloon b6">
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Background music -->
+  <audio id="bgMusic" src="assets/audio/twinkle-music-box.mp3" loop preload="auto"></audio>
+  <button class="music-toggle hidden" id="musicToggle" aria-label="Toggle music">🎵</button>
+
+  <!-- ===== Main site ===== -->
+  <main id="site" class="site hidden">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <img src="assets/bunting.svg" alt="Party bunting" class="bunting">
+      <div class="floating-decor">
+        <img src="assets/sun.svg" alt="Smiling sun" class="decor sun-decor">
+        <img src="assets/star.svg" alt="Smiling star" class="decor star s1">
+        <img src="assets/star.svg" alt="" class="decor star s2">
+        <img src="assets/star.svg" alt="" class="decor star s3">
+        <img src="assets/star.svg" alt="" class="decor star s4">
+        <img src="assets/cloud.svg" alt="Smiling cloud" class="decor cloud c1">
+        <img src="assets/cloud.svg" alt="" class="decor cloud c2">
+        <img src="assets/balloon-teal.svg" alt="Teal balloon" class="decor balloon hb1">
+        <img src="assets/balloon-coral.svg" alt="Coral balloon" class="decor balloon hb2">
+        <img src="assets/balloon-yellow.svg" alt="Yellow balloon" class="decor balloon hb3">
+        <img src="assets/pinwheel.svg" alt="Pinwheel" class="decor pinwheel pw1">
+        <img src="assets/pinwheel.svg" alt="" class="decor pinwheel pw2">
+      </div>
+      <div class="hero-inner">
+        <img src="assets/rainbow.svg" alt="Rainbow" class="hero-rainbow">
+        <p class="hero-eyebrow">Hip hip hooray!</p>
+        <h1 class="hero-title">Aarav is turning <span class="hero-one">ONE</span></h1>
+        <p class="hero-sub">Join us under the big top for giggles, games &amp; cake!</p>
+        <div class="hero-baby-wrap">
+          <img src="assets/photo1.jpg" alt="Baby Aarav" class="hero-photo">
+          <img src="assets/teddy.svg" alt="Teddy bear" class="hero-teddy">
+          <img src="assets/duck.svg" alt="Rubber duck" class="hero-duck">
+          <img src="assets/elephant.svg" alt="Toy elephant" class="hero-elephant">
+        </div>
+        <div class="hero-cta">
+          <a href="#rsvp" class="btn-primary">RSVP Now 💌</a>
+          <a href="#location" class="btn-secondary">📍 Get Directions</a>
+        </div>
+      </div>
+      <div class="scroll-hint">▼ scroll for the fun ▼</div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown section" id="countdown">
+      <img src="assets/cake.svg" alt="Birthday cake" class="section-icon reveal">
+      <h2 class="section-title reveal">Counting Down to the Big Day</h2>
+      <p class="section-sub reveal">Saturday, 22 August 2026 · 4:00 PM</p>
+      <div class="timer reveal" id="timer">
+        <div class="timer-box"><span id="days">00</span><label>Days</label></div>
+        <div class="timer-box"><span id="hours">00</span><label>Hours</label></div>
+        <div class="timer-box"><span id="minutes">00</span><label>Minutes</label></div>
+        <div class="timer-box"><span id="seconds">00</span><label>Seconds</label></div>
+      </div>
+    </section>
+
+    <!-- Milestones timeline -->
+    <section class="milestones section-full" id="milestones">
+      <div class="section-inner">
+        <img src="assets/rattle.svg" alt="Baby rattle" class="section-icon reveal">
+        <h2 class="section-title reveal">Aarav's First Year</h2>
+        <p class="section-sub reveal">Twelve months of tiny, mighty milestones</p>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">👶</div>
+            <div class="timeline-card"><h3>Month 1</h3><p>Hello world! First smiles and endless cuddles.</p></div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">😄</div>
+            <div class="timeline-card"><h3>Month 3</h3><p>First giggle — and it was the best sound ever.</p></div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">🥣</div>
+            <div class="timeline-card"><h3>Month 6</h3><p>First taste of solids… most of it ended up on the wall.</p></div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">🐾</div>
+            <div class="timeline-card"><h3>Month 9</h3><p>Crawling champion — nothing on the floor is safe now!</p></div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">🗣️</div>
+            <div class="timeline-card"><h3>Month 11</h3><p>First word: "Mama!" (Dada is still practicing.)</p></div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">🎂</div>
+            <div class="timeline-card"><h3>Month 12</h3><p>First wobbly steps — straight towards the cake!</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fun facts -->
+    <section class="funfacts section" id="funfacts">
+      <img src="assets/blocks.svg" alt="Toy blocks" class="section-icon reveal">
+      <h2 class="section-title reveal">Fun Facts About Our Little Star</h2>
+      <div class="facts-grid">
+        <div class="fact-card reveal"><span class="fact-emoji">🍌</span><h3>Favourite Food</h3><p>Bananas — mashed, sliced, or thrown!</p></div>
+        <div class="fact-card reveal"><span class="fact-emoji">🦆</span><h3>Best Friend</h3><p>Duckie the rubber duck, bath-time buddy.</p></div>
+        <div class="fact-card reveal"><span class="fact-emoji">🎵</span><h3>Favourite Song</h3><p>Twinkle Twinkle Little Star (on repeat!)</p></div>
+        <div class="fact-card reveal"><span class="fact-emoji">😴</span><h3>Superpower</h3><p>Falling asleep mid-giggle.</p></div>
+        <div class="fact-card reveal"><span class="fact-emoji">📚</span><h3>Favourite Book</h3><p>"The Very Hungry Caterpillar" — chewed &amp; loved.</p></div>
+        <div class="fact-card reveal"><span class="fact-emoji">🐘</span><h3>Loves</h3><p>Elephants, peekaboo and grandpa's moustache.</p></div>
+      </div>
+    </section>
+
+    <!-- Details -->
+    <section class="details section-full" id="details">
+      <div class="section-inner">
+        <img src="assets/train.svg" alt="Toy train" class="section-icon reveal">
+        <h2 class="section-title reveal">Party Details</h2>
+        <div class="details-grid">
+          <div class="detail-card reveal">
+            <div class="detail-emoji">📅</div>
+            <h3>When</h3>
+            <p>Saturday, 22 August 2026<br>4:00 PM – 8:00 PM</p>
+          </div>
+          <div class="detail-card reveal">
+            <div class="detail-emoji">📍</div>
+            <h3>Where</h3>
+            <p>Sunshine Garden Hall<br>12 Rainbow Lane, Hyderabad</p>
+          </div>
+          <div class="detail-card reveal">
+            <div class="detail-emoji">🎨</div>
+            <h3>Theme</h3>
+            <p>Sunny Carnival<br>Dress bright &amp; playful!</p>
+          </div>
+          <div class="detail-card reveal">
+            <div class="detail-emoji">🎁</div>
+            <h3>Gifts</h3>
+            <p>Your presence is the best present —<br>books &amp; toys always welcome!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="schedule section" id="schedule">
+      <img src="assets/pinwheel.svg" alt="Pinwheel" class="section-icon spin-slow reveal">
+      <h2 class="section-title reveal">The Big Day Plan</h2>
+      <div class="schedule-list">
+        <div class="schedule-item reveal"><span class="sch-time">4:00 PM</span><span class="sch-dot"></span><span class="sch-what">🎈 Welcome &amp; balloon fun</span></div>
+        <div class="schedule-item reveal"><span class="sch-time">4:30 PM</span><span class="sch-dot"></span><span class="sch-what">🎪 Carnival games &amp; face painting</span></div>
+        <div class="schedule-item reveal"><span class="sch-time">5:30 PM</span><span class="sch-dot"></span><span class="sch-what">🍿 Snacks &amp; magic show</span></div>
+        <div class="schedule-item reveal"><span class="sch-time">6:30 PM</span><span class="sch-dot"></span><span class="sch-what">🎂 Cake cutting &amp; happy birthday song</span></div>
+        <div class="schedule-item reveal"><span class="sch-time">7:00 PM</span><span class="sch-dot"></span><span class="sch-what">🍽️ Dinner for everyone</span></div>
+        <div class="schedule-item reveal"><span class="sch-time">8:00 PM</span><span class="sch-dot"></span><span class="sch-what">🎁 Return gifts &amp; goodbyes</span></div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery section-full" id="gallery">
+      <div class="section-inner">
+        <img src="assets/gift.svg" alt="Gift box" class="section-icon reveal">
+        <h2 class="section-title reveal">Little Moments</h2>
+        <div class="gallery-grid">
+          <img src="assets/photo1.jpg" alt="Baby on float" class="reveal">
+          <img src="assets/photo2.jpg" alt="Sleeping baby" class="reveal">
+          <img src="assets/photo3.jpg" alt="Baby in bear suit" class="reveal">
+          <img src="assets/photo4.jpg" alt="Baby feet" class="reveal">
+          <img src="assets/photo5.jpg" alt="Yawning baby with teddy" class="reveal">
+          <img src="assets/photo6.jpg" alt="Happy toddler" class="reveal">
+        </div>
+      </div>
+    </section>
+
+    <!-- Location / Google Maps -->
+    <section class="location section" id="location">
+      <img src="assets/elephant.svg" alt="Toy elephant" class="section-icon reveal">
+      <h2 class="section-title reveal">Find Your Way to the Fun</h2>
+      <p class="section-sub reveal">Sunshine Garden Hall, 12 Rainbow Lane, Hyderabad</p>
+      <div class="map-wrap reveal">
+        <iframe
+          title="Party venue map"
+          src="https://www.google.com/maps?q=Sunshine%20Garden%20Hall%20Hyderabad&output=embed"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a class="btn-primary map-btn reveal" href="https://www.google.com/maps/search/?api=1&query=Sunshine+Garden+Hall+Hyderabad" target="_blank" rel="noopener">Open in Google Maps 🗺️</a>
+    </section>
+
+    <!-- Wishes wall -->
+    <section class="wishes section-full" id="wishes">
+      <div class="section-inner">
+        <img src="assets/star.svg" alt="Smiling star" class="section-icon reveal">
+        <h2 class="section-title reveal">Wishes for Aarav</h2>
+        <p class="section-sub reveal">Leave a little wish on the wall 💛</p>
+        <form class="wish-form reveal" id="wishForm">
+          <input type="text" id="wishName" placeholder="Your name" maxlength="30" required>
+          <input type="text" id="wishText" placeholder="Your wish for Aarav…" maxlength="120" required>
+          <button type="submit" class="btn-primary">Add Wish ⭐</button>
+        </form>
+        <div class="wish-wall" id="wishWall">
+          <div class="wish-note" style="--rot:-2deg"><p>"May your life sparkle like a thousand stars!"</p><span>— Grandma</span></div>
+          <div class="wish-note" style="--rot:1.5deg"><p>"Happy 1st birthday, little champ! 🏏"</p><span>— Uncle Ravi</span></div>
+          <div class="wish-note" style="--rot:-1deg"><p>"Stay giggly forever, sweet boy!"</p><span>— Aunt Priya</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp section" id="rsvp">
+      <img src="assets/balloon-coral.svg" alt="Coral balloon" class="section-icon reveal">
+      <h2 class="section-title reveal">RSVP</h2>
+      <p class="section-sub reveal">Kindly respond by 10 August 2026</p>
+      <form class="rsvp-form reveal" id="rsvpForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <select name="attending" required>
+          <option value="" disabled selected>Will you attend?</option>
+          <option value="yes">Yes, we'll be there! 🎉</option>
+          <option value="no">Sorry, can't make it 😢</option>
+        </select>
+        <input type="number" name="guests" placeholder="Number of Guests" min="1" max="10">
+        <textarea name="message" rows="3" placeholder="A little note for the family… 💛"></textarea>
+        <button type="submit" class="btn-primary">Send RSVP 🎈</button>
+      </form>
+      <p class="rsvp-thanks hidden" id="rsvpThanks">Thank you! We can't wait to celebrate with you! 🥳</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-balloons">
+        <img src="assets/balloon-teal.svg" alt="">
+        <img src="assets/balloon-yellow.svg" alt="">
+        <img src="assets/balloon-coral.svg" alt="">
+      </div>
+      <p class="footer-title">See you at the carnival!</p>
+      <p class="footer-sub">With love, The Sharma Family 💕</p>
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

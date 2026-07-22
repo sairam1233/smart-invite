@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100">
+  <g stroke-width="3" stroke-linejoin="round">
+    <rect x="38" y="8" width="40" height="40" rx="6" fill="#FFD93D" stroke="#E8A200"/>
+    <text x="58" y="37" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#B37B00" text-anchor="middle">1</text>
+    <rect x="12" y="52" width="40" height="40" rx="6" fill="#5BB8F5" stroke="#2E8FD8"/>
+    <text x="32" y="81" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1565A8" text-anchor="middle">A</text>
+    <rect x="64" y="52" width="40" height="40" rx="6" fill="#FF6B8A" stroke="#E4476B"/>
+    <text x="84" y="81" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#B02A4B" text-anchor="middle">B</text>
+    <rect x="96" y="14" width="34" height="34" rx="6" fill="#7ED957" stroke="#4CAF50" transform="rotate(12 113 31)"/>
+    <text x="113" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#2E7D32" text-anchor="middle" transform="rotate(12 113 31)">C</text>
+  </g>
+</svg>

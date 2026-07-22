@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 170">
+  <!-- monstera leaf -->
+  <path d="M75 165 L75 90" stroke="#4E7A3F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M75 96 Q10 90 16 40 Q22 4 75 8 Q128 4 134 40 Q140 90 75 96 Z"
+        fill="#6FA05A" stroke="#4E7A3F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M75 14 L75 90" stroke="#4E7A3F" stroke-width="3.5"/>
+  <!-- monstera holes -->
+  <g fill="#4E7A3F" opacity="0.55">
+    <ellipse cx="48" cy="38" rx="10" ry="5" transform="rotate(-30 48 38)"/>
+    <ellipse cx="42" cy="62" rx="12" ry="5" transform="rotate(-12 42 62)"/>
+    <ellipse cx="102" cy="38" rx="10" ry="5" transform="rotate(30 102 38)"/>
+    <ellipse cx="108" cy="62" rx="12" ry="5" transform="rotate(12 108 62)"/>
+  </g>
+  <g stroke="#4E7A3F" stroke-width="2.5" fill="none" opacity="0.8">
+    <path d="M75 30 Q50 30 34 20 M75 50 Q46 52 28 44 M75 72 Q50 78 36 74"/>
+    <path d="M75 30 Q100 30 116 20 M75 50 Q104 52 122 44 M75 72 Q100 78 114 74"/>
+  </g>
+</svg>

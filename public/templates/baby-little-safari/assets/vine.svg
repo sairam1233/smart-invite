@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 220">
+  <!-- hanging jungle vine -->
+  <path d="M30 0 Q18 40 32 80 Q44 120 28 160 Q18 195 34 218" fill="none" stroke="#5C8A4E" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#6FA05A" stroke="#4E7A3F" stroke-width="2" stroke-linejoin="round">
+    <path d="M26 30 Q6 26 8 44 Q22 48 26 30 Z"/>
+    <path d="M34 66 Q54 62 52 80 Q38 84 34 66 Z"/>
+    <path d="M32 110 Q12 106 14 124 Q28 128 32 110 Z"/>
+    <path d="M28 150 Q48 146 46 164 Q32 168 28 150 Z"/>
+    <path d="M32 190 Q12 186 14 204 Q28 208 32 190 Z"/>
+  </g>
+  <circle cx="36" cy="216" r="6" fill="#E36588" stroke="#C74B70" stroke-width="2"/>
+</svg>

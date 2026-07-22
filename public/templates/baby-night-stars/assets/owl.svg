@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 150">
+  <!-- branch -->
+  <path d="M6 136 Q65 128 124 136" fill="none" stroke="#8A6B3F" stroke-width="7" stroke-linecap="round"/>
+  <!-- sleepy night owl -->
+  <path d="M65 18 C96 18 106 44 104 76 C102 108 88 126 65 126 C42 126 28 108 26 76 C24 44 34 18 65 18 Z"
+        fill="#8E7DE3" stroke="#6C5BC7" stroke-width="3"/>
+  <!-- ear tufts -->
+  <path d="M38 26 L32 8 L50 18 Z" fill="#8E7DE3" stroke="#6C5BC7" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M92 26 L98 8 L80 18 Z" fill="#8E7DE3" stroke="#6C5BC7" stroke-width="3" stroke-linejoin="round"/>
+  <!-- belly -->
+  <ellipse cx="65" cy="92" rx="26" ry="28" fill="#EDE9FF"/>
+  <path d="M52 82 q6 6 12 0 q6 6 12 0" fill="none" stroke="#B8A9F0" stroke-width="2.5"/>
+  <path d="M50 96 q6 6 12 0 q6 6 12 0 q-3 0 0 0" fill="none" stroke="#B8A9F0" stroke-width="2.5"/>
+  <!-- eyes (one winking) -->
+  <circle cx="48" cy="54" r="14" fill="#FFF6DE" stroke="#6C5BC7" stroke-width="3"/>
+  <circle cx="82" cy="54" r="14" fill="#FFF6DE" stroke="#6C5BC7" stroke-width="3"/>
+  <circle cx="48" cy="54" r="5.5" fill="#2A2F55"/>
+  <path d="M75 54 Q82 58 89 54" fill="none" stroke="#2A2F55" stroke-width="3" stroke-linecap="round"/>
+  <!-- beak -->
+  <path d="M60 64 L70 64 L65 74 Z" fill="#F5C86E" stroke="#D99A2B" stroke-width="2" stroke-linejoin="round"/>
+  <!-- feet -->
+  <path d="M52 126 L52 134 M58 126 L58 134 M72 126 L72 134 M78 126 L78 134" stroke="#F5C86E" stroke-width="4" stroke-linecap="round"/>
+  <!-- nightcap -->
+  <path d="M42 22 Q60 2 92 14 Q80 22 74 26 Z" fill="#F7A8B8" stroke="#E4869C" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="92" cy="14" r="5" fill="#FFF6DE" stroke="#E4869C" stroke-width="2"/>
+</svg>

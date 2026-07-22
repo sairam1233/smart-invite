@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leo is a Wild ONE — Jungle Safari Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Chewy&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =============================================================== -->
+<!-- OPENING: two leafy panels part like foliage                      -->
+<!-- =============================================================== -->
+<div class="jungle-open" id="jOpen">
+  <div class="leaf-panel left" id="lpL"></div>
+  <div class="leaf-panel right" id="lpR"></div>
+  <div class="open-core">
+    <img class="oc-sun spin-slow" src="assets/sun.svg" alt="">
+    <span class="oc-kick">You're invited to the wild side</span>
+    <!-- ▼ edit name ▼ -->
+    <h1 class="oc-title">A WILD <em>ONE</em></h1>
+    <p class="oc-name">Baby Leo turns one!</p>
+    <!-- ▲ -->
+    <button class="oc-btn" id="openBtn">Part the Leaves →</button>
+    <span class="oc-hint">tap to enter the jungle</span>
+  </div>
+</div>
+
+<!-- sticky top vine -->
+<div class="topvine" aria-hidden="true"></div>
+
+<main class="site" id="site">
+
+  <!-- =========================== HERO =========================== -->
+  <header class="hero">
+    <img class="corner-leaf tl float-a" src="assets/monstera.svg" alt="">
+    <img class="corner-leaf tr float-b" src="assets/palm.svg" alt="">
+    <img class="corner-leaf bl float-b" src="assets/fern.svg" alt="">
+    <img class="corner-leaf br float-a" src="assets/monstera.svg" alt="">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="tag">Come along on a safari</span>
+        <!-- ▼ edit name / date ▼ -->
+        <h2 class="hero-h">Leo is a<br><span class="wild">Wild ONE!</span></h2>
+        <p class="hero-p">Roar into the jungle with us to celebrate our little explorer's very first birthday.</p>
+        <div class="hero-meta">
+          <span><img src="assets/sun.svg" alt="">Sat · 12 Dec 2026</span>
+          <span><img src="assets/paw.svg" alt="">Green Valley Farm</span>
+        </div>
+        <!-- ▲ -->
+        <a href="#rsvp" class="btn jungle">Join the Adventure</a>
+      </div>
+      <div class="hero-art">
+        <img class="animal lion bob" src="assets/lion.svg" alt="">
+        <div class="hero-photo"><img src="assets/hero-baby.png" alt="Birthday baby on safari"></div>
+        <img class="animal monkey bob2" src="assets/monkey.svg" alt="">
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== COUNTDOWN band ===================== -->
+  <section class="count">
+    <h3 class="band-title">The Safari Begins In…</h3>
+    <div class="count-row" id="countdown">
+      <div class="post"><span id="cd-d">00</span><small>days</small></div>
+      <div class="post"><span id="cd-h">00</span><small>hours</small></div>
+      <div class="post"><span id="cd-m">00</span><small>mins</small></div>
+      <div class="post"><span id="cd-s">00</span><small>secs</small></div>
+    </div>
+  </section>
+
+  <!-- ===================== GUEST OF HONOR (zig-zag row) ===================== -->
+  <section class="zig">
+    <div class="zig-photo slide-l"><img src="assets/g3.png" alt=""></div>
+    <div class="zig-text slide-r">
+      <span class="mini">Our Guest of Honour</span>
+      <h3>Little Leo</h3>
+      <ul class="facts">
+        <li><img src="assets/lion.svg" alt="">Brave as a lion cub</li>
+        <li><img src="assets/monkey.svg" alt="">Cheeky like a monkey</li>
+        <li><img src="assets/elephant.svg" alt="">Loves splashing water</li>
+        <li><img src="assets/giraffe.svg" alt="">Reaching new heights at ONE</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== ADVENTURE DETAILS (signposts) ===================== -->
+  <section class="details">
+    <h3 class="sec-h light">The Expedition Details</h3>
+    <div class="signposts">
+      <div class="sign pop"><img src="assets/sun.svg" alt=""><b>The Day</b><p>Saturday<br>12 Dec 2026</p></div>
+      <div class="sign pop d1"><img src="assets/giraffe.svg" alt=""><b>The Time</b><p>Gates open<br>11:00 AM</p></div>
+      <div class="sign pop d2"><img src="assets/elephant.svg" alt=""><b>Base Camp</b><p>Green Valley Farm<br>Lonavala</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== SAFARI TRAIL (horizontal scroll) ===================== -->
+  <section class="trail">
+    <h3 class="sec-h">Follow the Trail</h3>
+    <p class="sec-sub">Here's how our jungle day unfolds — swipe along the path →</p>
+    <div class="trail-scroll" id="trailScroll">
+      <div class="stop"><span class="num">1</span><b>11:00</b><p>Welcome &amp; face paint</p></div>
+      <div class="stop"><span class="num">2</span><b>11:45</b><p>Animal parade &amp; games</p></div>
+      <div class="stop"><span class="num">3</span><b>12:30</b><p>Jungle feast 🍌</p></div>
+      <div class="stop"><span class="num">4</span><b>1:15</b><p>Cake smash 🎂</p></div>
+      <div class="stop"><span class="num">5</span><b>2:00</b><p>Safari goodbyes 🐾</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== PHOTO SAFARI (horizontal snap gallery) ===================== -->
+  <section class="safari-gal">
+    <h3 class="sec-h light">Photo Safari</h3>
+    <div class="gal-strip">
+      <figure><img src="assets/g1.png" alt=""></figure>
+      <figure><img src="assets/g2.png" alt=""></figure>
+      <figure><img src="assets/g3.png" alt=""></figure>
+      <figure><img src="assets/g4.png" alt=""></figure>
+      <figure><img src="assets/hero-baby.png" alt=""></figure>
+    </div>
+  </section>
+
+  <!-- ===================== LOCATION ===================== -->
+  <section class="loc">
+    <div class="loc-inner slide-l">
+      <h3 class="sec-h">Base Camp Location</h3>
+      <p class="loc-name">Green Valley Farm</p>
+      <p class="loc-addr">Old Mumbai–Pune Highway, Lonavala</p>
+      <a class="btn outline" href="https://maps.google.com/?q=Lonavala" target="_blank" rel="noopener">Get Directions 🐾</a>
+    </div>
+  </section>
+
+  <!-- ===================== GIFTS crate ===================== -->
+  <section class="gifts">
+    <img class="crate-leaf" src="assets/fern.svg" alt="">
+    <h3 class="sec-h">A Note From the Wild</h3>
+    <p class="gift-note">No need for big gifts — your roars of joy are plenty! If you wish, a book for
+    Leo's little library would be adored. 📖🌿</p>
+  </section>
+
+  <!-- ===================== RSVP ===================== -->
+  <section class="rsvp" id="rsvp">
+    <h3 class="sec-h light">Are You Coming on Safari?</h3>
+    <form class="rsvp-form" id="rsvpForm">
+      <input type="text" placeholder="Explorer name" required>
+      <div class="row">
+        <select required>
+          <option value="">Joining us?</option>
+          <option>Yes — count us in! 🦁</option>
+          <option>Sadly can't make it</option>
+        </select>
+        <input type="number" min="1" max="12" placeholder="How many?" value="2">
+      </div>
+      <textarea placeholder="Leave a wild birthday wish (optional)"></textarea>
+      <button type="submit" class="btn jungle full">Send My RSVP</button>
+      <p class="thanks" id="thanks">Woohoo! Adventure booked — see you in the jungle! 🐾</p>
+    </form>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <img class="foot-banner" src="assets/banner.svg" alt="">
+    <p class="foot-h">Leo's Wild ONE</p>
+    <p class="foot-sub">Two little paws · one big adventure · with love, Mum &amp; Dad</p>
+  </footer>
+</main>
+
+<button class="music-btn" id="musicBtn" aria-label="Toggle music">♪</button>
+<audio id="bgm" loop preload="none"><source src="assets/music.mp3" type="audio/mpeg"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

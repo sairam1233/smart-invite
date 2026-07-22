@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140">
+  <!-- baby hippo -->
+  <ellipse cx="86" cy="96" rx="52" ry="36" fill="#9BA8C9"/>
+  <!-- head -->
+  <circle cx="46" cy="66" r="32" fill="#9BA8C9"/>
+  <!-- snout -->
+  <ellipse cx="38" cy="86" rx="28" ry="20" fill="#B9C2DD"/>
+  <ellipse cx="28" cy="82" rx="4" ry="5.5" fill="#6B7699"/>
+  <ellipse cx="46" cy="84" rx="4" ry="5.5" fill="#6B7699"/>
+  <path d="M26 96 Q38 104 52 96" fill="none" stroke="#6B7699" stroke-width="3" stroke-linecap="round"/>
+  <!-- ears -->
+  <circle cx="28" cy="40" r="9" fill="#9BA8C9"/>
+  <circle cx="62" cy="38" r="9" fill="#9BA8C9"/>
+  <circle cx="28" cy="40" r="4.5" fill="#D8A7B8"/>
+  <circle cx="62" cy="38" r="4.5" fill="#D8A7B8"/>
+  <!-- eyes -->
+  <circle cx="40" cy="60" r="4.5" fill="#3A3F55"/>
+  <circle cx="60" cy="58" r="4.5" fill="#3A3F55"/>
+  <circle cx="41.5" cy="58.5" r="1.5" fill="#fff"/>
+  <circle cx="61.5" cy="56.5" r="1.5" fill="#fff"/>
+  <circle cx="68" cy="68" r="5" fill="#D8A7B8" opacity="0.8"/>
+  <!-- legs -->
+  <rect x="58" y="118" width="16" height="18" rx="7" fill="#8B99BD"/>
+  <rect x="102" y="118" width="16" height="18" rx="7" fill="#8B99BD"/>
+  <!-- tail -->
+  <path d="M136 92 Q150 90 148 102" fill="none" stroke="#8B99BD" stroke-width="6" stroke-linecap="round"/>
+  <!-- party hat -->
+  <path d="M46 12 L34 38 L60 36 Z" fill="#F2A03D" stroke="#E0632F" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="46" cy="12" r="5" fill="#E36588"/>
+</svg>

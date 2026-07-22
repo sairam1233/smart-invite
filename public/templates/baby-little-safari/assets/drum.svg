@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 120">
+  <!-- toy jungle drum -->
+  <ellipse cx="70" cy="88" rx="52" ry="18" fill="#B25E3A"/>
+  <rect x="18" y="38" width="104" height="50" fill="#E36588"/>
+  <ellipse cx="70" cy="88" rx="52" ry="18" fill="#B25E3A" opacity="0.35"/>
+  <ellipse cx="70" cy="38" rx="52" ry="18" fill="#FDF3DC" stroke="#B25E3A" stroke-width="3.5"/>
+  <!-- zigzag lacing -->
+  <path d="M22 46 L46 82 L70 46 L94 82 L118 46" fill="none" stroke="#F2CE4B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#8C5A3A">
+    <circle cx="22" cy="46" r="4.5"/><circle cx="70" cy="46" r="4.5"/><circle cx="118" cy="46" r="4.5"/>
+    <circle cx="46" cy="82" r="4.5"/><circle cx="94" cy="82" r="4.5"/>
+  </g>
+  <!-- sticks -->
+  <line x1="40" y1="34" x2="14" y2="6" stroke="#8C5A3A" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="100" y1="34" x2="126" y2="6" stroke="#8C5A3A" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="12" cy="5" r="7" fill="#E8A25E" stroke="#B25E3A" stroke-width="2.5"/>
+  <circle cx="128" cy="5" r="7" fill="#E8A25E" stroke="#B25E3A" stroke-width="2.5"/>
+</svg>

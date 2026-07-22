@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twinkle Twinkle — Meera Turns Two 🌙</title>
+  <meta name="description" content="A night under the stars — Meera's 2nd Birthday!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Opening: Night Sky ===== -->
+  <div class="opening" id="opening">
+    <div class="sky-stars" id="skyStars"></div>
+    <img src="assets/moon.svg" alt="Sleepy crescent moon" class="op-moon" id="opMoon">
+    <img src="assets/night-cloud.svg" alt="" class="op-cloud oc1">
+    <img src="assets/night-cloud.svg" alt="" class="op-cloud oc2">
+    <img src="assets/hot-air-balloon.svg" alt="Hot air balloon with bunny" class="op-hab">
+    <div class="op-center">
+      <p class="op-type" id="opType"></p>
+      <h1 class="op-name">
+        <span class="op-word w1">Meera</span>
+        <span class="op-word w2">is</span>
+        <span class="op-word w3">turning</span>
+        <span class="op-two">2</span>
+      </h1>
+      <p class="op-tag">a little night under the stars ✩</p>
+      <button class="op-btn" id="beginBtn"><span>✨ Begin the Journey ✨</span></button>
+    </div>
+  </div>
+
+  <canvas id="stardust"></canvas>
+
+  <audio id="bgMusic" src="assets/audio/brahms-lullaby.mp3" loop preload="auto"></audio>
+
+  <!-- Sticky nav -->
+  <nav class="nav hidden" id="nav">
+    <span class="nav-logo">🌙 Meera · 2</span>
+    <div class="nav-links">
+      <a href="#countdown">Countdown</a>
+      <a href="#journey">Journey</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#venue">Venue</a>
+      <a href="#rsvp">RSVP</a>
+    </div>
+    <button class="nav-music" id="musicBtn" aria-label="Toggle lullaby">♪</button>
+  </nav>
+
+  <main id="site" class="site hidden">
+
+    <!-- Hero: split layout -->
+    <header class="hero" id="hero">
+      <div class="hero-sky" id="heroSky"></div>
+      <img src="assets/star-garland.svg" alt="Star garland" class="garland">
+      <img src="assets/shooting-star.svg" alt="Shooting star" class="hero-shooting sh1">
+      <img src="assets/shooting-star.svg" alt="" class="hero-shooting sh2">
+      <img src="assets/hot-air-balloon.svg" alt="" class="hero-hab">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="hero-kicker">✩ twinkle twinkle little star ✩</p>
+          <h1 class="hero-h1">Our little star<br><em>Meera</em><br>is turning <span class="two">two</span></h1>
+          <p class="hero-p">The moon is set, the stars are bright —<br>join us for a magical night!</p>
+          <div class="hero-actions">
+            <a href="#rsvp" class="btn-star">RSVP under the stars</a>
+            <a href="#venue" class="btn-ghost">Find the venue →</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="moon-frame">
+            <img src="assets/pic1.jpg" alt="Baby Meera playing with toys" class="hero-img">
+            <img src="assets/moon.svg" alt="" class="frame-moon">
+            <img src="assets/sparkle.svg" alt="Sparkle" class="frame-sparkle fs1">
+            <img src="assets/sparkle.svg" alt="" class="frame-sparkle fs2">
+            <img src="assets/bear-star.svg" alt="Polar bear hugging a star" class="frame-bear">
+          </div>
+        </div>
+      </div>
+      <div class="hero-wave"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0,60 C240,110 480,0 720,40 C960,80 1200,20 1440,70 L1440,110 L0,110 Z" fill="#FBF7F0"/></svg></div>
+    </header>
+
+    <!-- Countdown: rings -->
+    <section class="countdown light" id="countdown">
+      <p class="eyebrow rv">save the date</p>
+      <h2 class="h2 rv">The stars align in…</h2>
+      <p class="sub rv">Friday, 18 September 2026 · 6:30 PM</p>
+      <div class="rings rv" id="rings">
+        <div class="ring-box"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg rf-d" cx="60" cy="60" r="52"/></svg><div class="ring-val"><span id="cdDays">0</span><label>days</label></div></div>
+        <div class="ring-box"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg rf-h" cx="60" cy="60" r="52"/></svg><div class="ring-val"><span id="cdHours">0</span><label>hours</label></div></div>
+        <div class="ring-box"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg rf-m" cx="60" cy="60" r="52"/></svg><div class="ring-val"><span id="cdMins">0</span><label>min</label></div></div>
+        <div class="ring-box"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg rf-s" cx="60" cy="60" r="52"/></svg><div class="ring-val"><span id="cdSecs">0</span><label>sec</label></div></div>
+      </div>
+      <img src="assets/giraffe.svg" alt="Toy giraffe" class="cd-giraffe rv">
+    </section>
+
+    <!-- Invitation letter -->
+    <section class="letter light" id="letter">
+      <div class="letter-card rv-zoom">
+        <img src="assets/lantern.svg" alt="Glowing lantern" class="letter-lantern ll1">
+        <img src="assets/lantern.svg" alt="" class="letter-lantern ll2">
+        <p class="letter-dear">Dear friends &amp; family,</p>
+        <p class="letter-body" id="letterType"></p>
+        <p class="letter-sign">— Anil, Kavya &amp; little Meera</p>
+      </div>
+    </section>
+
+    <!-- Journey: two years path -->
+    <section class="journey dark" id="journey">
+      <div class="sky-stars small" id="journeyStars"></div>
+      <p class="eyebrow gold rv">two trips around the sun</p>
+      <h2 class="h2 light-text rv">Meera's Journey So Far</h2>
+      <div class="path">
+        <img src="assets/rocket.svg" alt="Rocket" class="path-rocket rv">
+        <article class="milestone rv-left">
+          <span class="ms-badge">🌟 Day 1</span>
+          <p>A tiny star landed in our arms — 3.1 kg of pure magic.</p>
+        </article>
+        <article class="milestone rv-right">
+          <span class="ms-badge">🌙 6 months</span>
+          <p>First laugh at the moon from her nursery window.</p>
+        </article>
+        <article class="milestone rv-left">
+          <span class="ms-badge">⭐ 1 year</span>
+          <p>First steps — wobbly little moonwalks across the room.</p>
+        </article>
+        <article class="milestone rv-right">
+          <span class="ms-badge">🚀 18 months</span>
+          <p>First full sentence: "More stars, please!"</p>
+        </article>
+        <article class="milestone rv-left">
+          <span class="ms-badge">✨ 2 years</span>
+          <p>Ready to blow out two candles and wish upon a star.</p>
+        </article>
+      </div>
+      <img src="assets/owl.svg" alt="Sleepy owl on a branch" class="journey-owl rv">
+    </section>
+
+    <!-- Gallery: polaroid strip -->
+    <section class="gallery light" id="gallery">
+      <p class="eyebrow rv">little star, big moments</p>
+      <h2 class="h2 rv">Starlit Memories</h2>
+      <p class="sub rv">← drag or scroll sideways →</p>
+      <div class="polaroids rv" id="polaroids">
+        <figure class="polaroid"><img src="assets/pic2.jpg" alt="Family time on the couch"><figcaption>story time 📖</figcaption></figure>
+        <figure class="polaroid"><img src="assets/pic3.jpg" alt="Peekaboo under the blanket"><figcaption>peekaboo! 👀</figcaption></figure>
+        <figure class="polaroid"><img src="assets/pic6.jpg" alt="Giggles in the crib"><figcaption>crib giggles 😄</figcaption></figure>
+        <figure class="polaroid"><img src="assets/pic5.jpg" alt="Sweet smiles on the bed"><figcaption>sweet smiles 🥰</figcaption></figure>
+        <figure class="polaroid"><img src="assets/pic7.jpg" alt="Window seat with mama"><figcaption>with mama 💛</figcaption></figure>
+        <figure class="polaroid"><img src="assets/pic4.jpg" alt="Little strong girl"><figcaption>so strong! 💪</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Details: ticket -->
+    <section class="details dark" id="details">
+      <div class="sky-stars small" id="detailStars"></div>
+      <p class="eyebrow gold rv">the when &amp; where</p>
+      <h2 class="h2 light-text rv">Your Ticket to the Night Sky</h2>
+      <div class="ticket rv-zoom">
+        <div class="ticket-main">
+          <img src="assets/carousel.svg" alt="Dreamy carousel" class="ticket-carousel">
+          <h3>Meera's 2nd Birthday — A Night Under the Stars</h3>
+          <div class="ticket-rows">
+            <div><span>Date</span><strong>Fri, 18 Sept 2026</strong></div>
+            <div><span>Time</span><strong>6:30 PM – 9:30 PM</strong></div>
+            <div><span>Venue</span><strong>Moonbeam Lawns, Jubilee Hills</strong></div>
+            <div><span>Dress</span><strong>Starry blues, silvers &amp; gold ✨</strong></div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <span class="stub-txt">ADMIT<br>ONE<br>LITTLE<br>DREAMER</span>
+          <img src="assets/milk-bottle.svg" alt="Baby milk bottle" class="stub-bottle">
+        </div>
+      </div>
+      <div class="detail-notes">
+        <div class="note rv"><span>🍼</span><p>Baby corner with cribs &amp; quiet room for tiny guests</p></div>
+        <div class="note rv"><span>🌟</span><p>Star-gazing telescope &amp; lantern release at 8:30 PM</p></div>
+        <div class="note rv"><span>🎁</span><p>No boxed gifts please — blessings &amp; books welcome</p></div>
+      </div>
+    </section>
+
+    <!-- Venue / map -->
+    <section class="venue light" id="venue">
+      <p class="eyebrow rv">follow the moonlight</p>
+      <h2 class="h2 rv">Getting There</h2>
+      <div class="venue-grid">
+        <div class="venue-info rv-left">
+          <h3>Moonbeam Lawns</h3>
+          <p>Road No. 36, Jubilee Hills,<br>Hyderabad, Telangana 500033</p>
+          <ul>
+            <li>🚗 Valet parking at the main gate</li>
+            <li>👶 Pram-friendly pathways throughout</li>
+            <li>📞 Kavya — +91 98xxx xxxxx</li>
+          </ul>
+          <a class="btn-star" href="https://www.google.com/maps/search/?api=1&query=Jubilee+Hills+Road+No+36+Hyderabad" target="_blank" rel="noopener">Open in Google Maps 🗺️</a>
+        </div>
+        <div class="venue-map rv-right">
+          <iframe title="Venue map" src="https://www.google.com/maps?q=Jubilee%20Hills%20Road%20No%2036%20Hyderabad&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishes: lanterns -->
+    <section class="wishes dark" id="wishes">
+      <div class="sky-stars small" id="wishStars"></div>
+      <p class="eyebrow gold rv">make a wish</p>
+      <h2 class="h2 light-text rv">Send a Wish to the Stars</h2>
+      <form class="wish-form rv" id="wishForm">
+        <input type="text" id="wishName" placeholder="Your name" maxlength="30" required>
+        <input type="text" id="wishText" placeholder="A starry wish for Meera…" maxlength="120" required>
+        <button type="submit" class="btn-star">Release a lantern 🏮</button>
+      </form>
+      <div class="lanterns" id="lanternWall">
+        <div class="lantern-note"><p>"May every night bring you the sweetest dreams, little one."</p><span>— Dadi &amp; Dadu</span></div>
+        <div class="lantern-note"><p>"Shine bright, Meera — the sky is yours!"</p><span>— Aunt Divya</span></div>
+        <div class="lantern-note"><p>"Happy 2nd birthday to our favourite star ⭐"</p><span>— The Raos</span></div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp light" id="rsvp">
+      <p class="eyebrow rv">we saved you a star</p>
+      <h2 class="h2 rv">RSVP</h2>
+      <p class="sub rv">Kindly reply by 5 September 2026</p>
+      <form class="rsvp-form rv-zoom" id="rsvpForm">
+        <div class="rf-row">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="tel" name="phone" placeholder="Phone" required>
+        </div>
+        <div class="rf-row">
+          <select name="attending" required>
+            <option value="" disabled selected>Will you join us?</option>
+            <option value="yes">Counting the stars till then! 🌟</option>
+            <option value="no">Sadly under a different sky 😢</option>
+          </select>
+          <input type="number" name="guests" placeholder="Guests" min="1" max="10">
+        </div>
+        <textarea name="note" rows="3" placeholder="Anything we should know? (allergies, high-chair, etc.)"></textarea>
+        <button type="submit" class="btn-star wide">Send RSVP 🌙</button>
+      </form>
+      <p class="rsvp-done hidden" id="rsvpDone">Wonderful — your star seat is reserved! ✨</p>
+    </section>
+
+    <footer class="footer dark">
+      <div class="sky-stars small" id="footStars"></div>
+      <img src="assets/sleeping-baby-moon.svg" alt="Baby sleeping on the moon" class="foot-moon">
+      <p class="foot-line">Good night, sweet dreams — see you under the stars.</p>
+      <p class="foot-sub">With love, Anil · Kavya · Meera 🌙</p>
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

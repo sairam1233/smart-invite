@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leo's Little Safari — First Birthday 🦁</title>
+  <meta name="description" content="Leo is turning ONE — join the little safari adventure!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Opening: jungle curtains ===== -->
+  <div class="opening" id="opening">
+    <div class="curtain curtain-left">
+      <img src="assets/vine.svg" alt="" class="cur-vine cv1">
+      <img src="assets/vine.svg" alt="" class="cur-vine cv2">
+      <img src="assets/monstera.svg" alt="" class="cur-leaf clA">
+    </div>
+    <div class="curtain curtain-right">
+      <img src="assets/vine.svg" alt="" class="cur-vine cv3">
+      <img src="assets/vine.svg" alt="" class="cur-vine cv4">
+      <img src="assets/monstera.svg" alt="" class="cur-leaf clB">
+    </div>
+    <div class="op-content">
+      <img src="assets/lion.svg" alt="Lion cub" class="op-lion">
+      <p class="op-roar">ROARRR! An adventure awaits…</p>
+      <h1 class="op-title"><span>Leo's</span> <span>Little</span> <span>Safari</span></h1>
+      <p class="op-sub">our cub is turning ONE 🦁</p>
+      <button class="op-rope" id="enterBtn">
+        <span class="rope-line"></span>
+        <span class="rope-tag">Pull to enter the jungle</span>
+      </button>
+    </div>
+  </div>
+
+  <canvas id="leafConfetti"></canvas>
+  <audio id="bgMusic" src="assets/audio/safari-marimba.mp3" loop preload="auto"></audio>
+
+  <!-- side dot navigation -->
+  <aside class="dots hidden" id="dots">
+    <a href="#hero" data-sec="hero" title="Home"></a>
+    <a href="#countdown" data-sec="countdown" title="Countdown"></a>
+    <a href="#explorer" data-sec="explorer" title="The Explorer"></a>
+    <a href="#trail" data-sec="trail" title="Trail"></a>
+    <a href="#gallery" data-sec="gallery" title="Gallery"></a>
+    <a href="#camp" data-sec="camp" title="Base Camp"></a>
+    <a href="#wishes" data-sec="wishes" title="Wishes"></a>
+    <a href="#rsvp" data-sec="rsvp" title="RSVP"></a>
+  </aside>
+
+  <button class="music-fab hidden" id="musicBtn" aria-label="Toggle music">🥁</button>
+
+  <main id="site" class="site hidden">
+
+    <!-- Hero -->
+    <header class="hero" id="hero">
+      <img src="assets/pennant.svg" alt="Jungle party rope" class="hero-pennant">
+      <img src="assets/monstera.svg" alt="" class="hero-leaf hl1">
+      <img src="assets/monstera.svg" alt="" class="hero-leaf hl2">
+      <img src="assets/toucan.svg" alt="Toucan on a branch" class="hero-toucan">
+      <img src="assets/butterfly.svg" alt="Butterfly" class="hero-butterfly">
+      <div class="hero-inner">
+        <div class="arch-frame">
+          <img src="assets/img1.jpg" alt="Baby Leo giggling with mama" class="arch-img">
+          <img src="assets/monkey.svg" alt="Monkey on a vine" class="arch-monkey">
+        </div>
+        <p class="hero-eyebrow">🌿 wild one alert 🌿</p>
+        <h1 class="hero-title">LEO IS TURNING <span class="one">ONE</span></h1>
+        <p class="hero-date">Saturday · 14 November 2026 · 10:30 AM</p>
+        <a href="#rsvp" class="btn-safari">Join the expedition 🧭</a>
+      </div>
+      <div class="zigzag"></div>
+    </header>
+
+    <!-- marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>🦁 ROAR! LEO IS ONE · 🐒 JUNGLE PARTY · 🦋 14 NOV 2026 · 🌿 WILD MEADOWS FARMSTEAD · </span><span>🦁 ROAR! LEO IS ONE · 🐒 JUNGLE PARTY · 🦋 14 NOV 2026 · 🌿 WILD MEADOWS FARMSTEAD · </span>
+      </div>
+    </div>
+
+    <!-- Countdown: flip cards -->
+    <section class="countdown" id="countdown">
+      <h2 class="h2 rv">The safari starts in…</h2>
+      <p class="sub rv">pack your binoculars 🔭</p>
+      <div class="flips rv" id="flips">
+        <div class="flip"><div class="flip-card" id="fDays"><span>0</span></div><label>days</label></div>
+        <div class="flip"><div class="flip-card" id="fHours"><span>0</span></div><label>hours</label></div>
+        <div class="flip"><div class="flip-card" id="fMins"><span>0</span></div><label>minutes</label></div>
+        <div class="flip"><div class="flip-card" id="fSecs"><span>0</span></div><label>seconds</label></div>
+      </div>
+      <img src="assets/snail.svg" alt="Happy snail" class="cd-snail rv">
+    </section>
+
+    <!-- Meet the explorer -->
+    <section class="explorer" id="explorer">
+      <img src="assets/vine.svg" alt="" class="exp-vine ev1">
+      <img src="assets/vine.svg" alt="" class="exp-vine ev2">
+      <h2 class="h2 cream rv">Meet Our Little Explorer</h2>
+      <div class="exp-grid">
+        <div class="exp-card rv-tilt">
+          <img src="assets/baby-explorer.svg" alt="Baby explorer with safari hat">
+          <h3>Ranger Leo</h3>
+          <p>Chief of mischief, collector of remote controls, and the loudest roar in the whole savanna.</p>
+        </div>
+        <div class="exp-stamps">
+          <div class="stamp rv-tilt"><strong>12</strong><span>months of giggles</span></div>
+          <div class="stamp rv-tilt"><strong>6</strong><span>teeth &amp; counting</span></div>
+          <div class="stamp rv-tilt"><strong>∞</strong><span>banana appetite</span></div>
+          <div class="stamp rv-tilt"><strong>3AM</strong><span>favourite party hour</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trail map schedule -->
+    <section class="trail" id="trail">
+      <h2 class="h2 rv">The Expedition Trail</h2>
+      <p class="sub rv">follow the paw prints 🐾</p>
+      <div class="trail-map">
+        <img src="assets/paw.svg" alt="" class="trail-paw tp1">
+        <img src="assets/paw.svg" alt="" class="trail-paw tp2">
+        <img src="assets/paw.svg" alt="" class="trail-paw tp3">
+        <div class="stop rv-left">
+          <span class="stop-time">10:30</span>
+          <div><h3>🎪 Base camp opens</h3><p>Safari hats &amp; face painting for every cub</p></div>
+        </div>
+        <div class="stop rv-right">
+          <span class="stop-time">11:15</span>
+          <div><h3>🥁 Jungle drum circle</h3><p>Little drummers welcome — bring your rhythm</p></div>
+        </div>
+        <div class="stop rv-left">
+          <span class="stop-time">12:00</span>
+          <div><h3>🎂 The great cake hunt</h3><p>One candle, one roar, one giant smash</p></div>
+        </div>
+        <div class="stop rv-right">
+          <span class="stop-time">12:45</span>
+          <div><h3>🍌 Feast in the wild</h3><p>Jungle brunch buffet + baby-friendly bites</p></div>
+        </div>
+        <div class="stop rv-left">
+          <span class="stop-time">13:30</span>
+          <div><h3>🫧 Bubble stampede</h3><p>A goodbye parade of a million bubbles</p></div>
+        </div>
+      </div>
+      <img src="assets/jeep.svg" alt="Toy safari jeep" class="trail-jeep rv">
+    </section>
+
+    <!-- Gallery: arch masonry -->
+    <section class="gallery" id="gallery">
+      <h2 class="h2 rv">Snapshots from the Wild</h2>
+      <p class="sub rv">12 months of expedition photos</p>
+      <div class="arches">
+        <figure class="arch-photo rv-tilt"><img src="assets/img2.jpg" alt="Picnic with teddy"><figcaption>picnic patrol</figcaption></figure>
+        <figure class="arch-photo tall rv-tilt"><img src="assets/img3.jpg" alt="First stand"><figcaption>first stand-up</figcaption></figure>
+        <figure class="arch-photo rv-tilt"><img src="assets/img4.jpg" alt="Cozy scout"><figcaption>cozy scout</figcaption></figure>
+        <figure class="arch-photo tall rv-tilt"><img src="assets/img5.jpg" alt="Story time with dad"><figcaption>map reading w/ dad</figcaption></figure>
+        <figure class="arch-photo rv-tilt"><img src="assets/img6.jpg" alt="Family tea break"><figcaption>camp breakfast</figcaption></figure>
+        <figure class="arch-photo badge rv-tilt"><img src="assets/hippo.svg" alt="Party hippo" class="badge-img"><figcaption>you're next! 📸</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Base camp: details + map -->
+    <section class="camp" id="camp">
+      <h2 class="h2 cream rv">Base Camp Briefing</h2>
+      <div class="camp-grid">
+        <div class="signpost rv-left">
+          <img src="assets/tent.svg" alt="Safari tent" class="sign-tent">
+          <div class="plank"><span>WHEN</span>Sat, 14 Nov 2026 · 10:30 AM</div>
+          <div class="plank"><span>WHERE</span>Wild Meadows Farmstead, Whitefield, Bengaluru</div>
+          <div class="plank"><span>WEAR</span>Safari khakis, animal prints &amp; sun hats</div>
+          <div class="plank"><span>BRING</span>Your wildest dance moves (no gifts, hugs only!)</div>
+          <a class="btn-safari" href="https://www.google.com/maps/search/?api=1&query=Whitefield+Bengaluru" target="_blank" rel="noopener">Open trail map 🗺️</a>
+        </div>
+        <div class="camp-map rv-right">
+          <iframe title="Venue map" src="https://www.google.com/maps?q=Whitefield%20Bengaluru&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishes: leaf wall -->
+    <section class="wishes" id="wishes">
+      <h2 class="h2 rv">Leave a Roar for Leo</h2>
+      <p class="sub rv">your wish grows on our jungle wall 🌱</p>
+      <form class="wish-form rv" id="wishForm">
+        <input type="text" id="wishName" placeholder="Your name" maxlength="30" required>
+        <input type="text" id="wishText" placeholder="A wild wish for Leo…" maxlength="120" required>
+        <button type="submit" class="btn-safari">Plant it 🌿</button>
+      </form>
+      <div class="leaf-wall" id="leafWall">
+        <div class="leaf-note"><p>"Grow wild and wonderful, little lion!"</p><span>— Grandpa Ravi</span></div>
+        <div class="leaf-note"><p>"One year of roars, a lifetime of adventures ahead."</p><span>— Aunt Meghna</span></div>
+        <div class="leaf-note"><p>"Happy 1st birthday, chief explorer!"</p><span>— The Sharmas</span></div>
+      </div>
+    </section>
+
+    <!-- RSVP: passport -->
+    <section class="rsvp" id="rsvp">
+      <h2 class="h2 rv">Safari Passport</h2>
+      <p class="sub rv">stamp yourself in by 1 November 2026</p>
+      <form class="passport rv-tilt" id="rsvpForm">
+        <div class="pass-head">
+          <img src="assets/binoculars.svg" alt="Binoculars">
+          <span>EXPEDITION ENTRY PERMIT · LEO'S LITTLE SAFARI</span>
+        </div>
+        <div class="pass-body">
+          <div class="pass-row">
+            <input type="text" name="name" placeholder="Explorer name" required>
+            <input type="tel" name="phone" placeholder="Radio contact (phone)" required>
+          </div>
+          <div class="pass-row">
+            <select name="attending" required>
+              <option value="" disabled selected>Joining the expedition?</option>
+              <option value="yes">Packing my bags! 🎒</option>
+              <option value="no">Lost in another jungle 🙈</option>
+            </select>
+            <input type="number" name="guests" placeholder="Party size" min="1" max="10">
+          </div>
+          <textarea name="note" rows="3" placeholder="Field notes (allergies, high-chair, nap times…)"></textarea>
+          <button type="submit" class="btn-safari wide">Stamp my passport 🐾</button>
+        </div>
+      </form>
+      <p class="rsvp-done hidden" id="rsvpDone">🐾 Stamped! See you in the wild, explorer!</p>
+    </section>
+
+    <footer class="footer">
+      <div class="road">
+        <img src="assets/jeep.svg" alt="Safari jeep driving" class="road-jeep">
+      </div>
+      <p class="foot-line">See you in the jungle!</p>
+      <p class="foot-sub">With love &amp; roars — Arjun, Priya &amp; cub Leo 🦁</p>
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

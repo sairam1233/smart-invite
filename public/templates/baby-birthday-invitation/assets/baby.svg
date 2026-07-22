@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180">
+  <!-- Cartoon baby sitting, wearing party hat -->
+  <defs>
+    <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD93D"/>
+      <stop offset="100%" stop-color="#FF6B8A"/>
+    </linearGradient>
+  </defs>
+  <!-- body / onesie -->
+  <ellipse cx="80" cy="140" rx="38" ry="32" fill="#AEE3FF" stroke="#5BB8F5" stroke-width="3"/>
+  <!-- arms -->
+  <ellipse cx="42" cy="132" rx="12" ry="20" fill="#AEE3FF" stroke="#5BB8F5" stroke-width="3" transform="rotate(25 42 132)"/>
+  <ellipse cx="118" cy="132" rx="12" ry="20" fill="#AEE3FF" stroke="#5BB8F5" stroke-width="3" transform="rotate(-25 118 132)"/>
+  <!-- hands -->
+  <circle cx="36" cy="148" r="9" fill="#FCD7B8"/>
+  <circle cx="124" cy="148" r="9" fill="#FCD7B8"/>
+  <!-- feet -->
+  <ellipse cx="58" cy="168" rx="13" ry="9" fill="#FCD7B8"/>
+  <ellipse cx="102" cy="168" rx="13" ry="9" fill="#FCD7B8"/>
+  <!-- head -->
+  <circle cx="80" cy="72" r="42" fill="#FCD7B8" stroke="#E8B28C" stroke-width="3"/>
+  <!-- hair curl -->
+  <path d="M80 30 Q76 18 88 20 Q96 22 90 30" fill="none" stroke="#B07B4F" stroke-width="4" stroke-linecap="round"/>
+  <!-- ears -->
+  <circle cx="38" cy="74" r="8" fill="#FCD7B8" stroke="#E8B28C" stroke-width="3"/>
+  <circle cx="122" cy="74" r="8" fill="#FCD7B8" stroke="#E8B28C" stroke-width="3"/>
+  <!-- eyes -->
+  <circle cx="64" cy="70" r="6" fill="#3B2A1A"/>
+  <circle cx="96" cy="70" r="6" fill="#3B2A1A"/>
+  <circle cx="66" cy="68" r="2" fill="#FFFFFF"/>
+  <circle cx="98" cy="68" r="2" fill="#FFFFFF"/>
+  <!-- cheeks -->
+  <circle cx="54" cy="84" r="7" fill="#FFB3C1" opacity="0.8"/>
+  <circle cx="106" cy="84" r="7" fill="#FFB3C1" opacity="0.8"/>
+  <!-- smile -->
+  <path d="M68 90 Q80 100 92 90" fill="none" stroke="#3B2A1A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- party hat -->
+  <path d="M62 40 L80 4 L98 40 Z" fill="url(#hatGrad)" stroke="#E4476B" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="80" cy="4" r="6" fill="#7ED957" stroke="#4CAF50" stroke-width="2"/>
+  <circle cx="74" cy="30" r="3" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="86" cy="22" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+</svg>

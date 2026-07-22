@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Safari Preview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #1c4a14;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    font-family: 'Impact', 'Arial Black', Arial, sans-serif;
+  }
+
+  .card {
+    position: relative;
+    width: 210px; height: 310px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,200,0,0.15);
+    background: #1a3a0e;
+  }
+
+  /* ─── Gradient sky-to-ground backdrop ─── */
+  .backdrop {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      #2e6b1e 0%,
+      #1c4a14 40%,
+      #3d7a20 70%,
+      #4a8f26 100%);
+  }
+
+  /* ─── Sun in top right ─── */
+  .sun {
+    position: absolute; top: 14px; right: 14px; width: 38px; height: 38px;
+    z-index: 3;
+  }
+
+  /* ─── Jungle curtain arch top ─── */
+  .arch-wrap {
+    position: absolute; top: 0; left: 0; width: 100%; z-index: 2; pointer-events: none;
+  }
+
+  /* ─── Hanging vines ─── */
+  .vine-l { position: absolute; top: 0; left: 0; z-index: 2; width: 30px; }
+  .vine-r { position: absolute; top: 0; right: 0; z-index: 2; width: 30px; }
+
+  /* ─── Grass strip at bottom ─── */
+  .grass {
+    position: absolute; bottom: 0; left: 0; width: 100%; z-index: 2; pointer-events: none;
+  }
+
+  /* ─── Jeep at bottom right ─── */
+  .jeep {
+    position: absolute; bottom: 22px; right: 12px; width: 56px; z-index: 4;
+  }
+
+  /* ─── Paw print scatter ─── */
+  .paw {
+    position: absolute; font-size: 10px; opacity: 0.18; z-index: 1;
+    transform: rotate(var(--r, 0deg));
+  }
+
+  /* ─── Main content ─── */
+  .inner {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 16px;
+    /* push content into the lower half, away from the arch */
+    padding-top: 90px;
+    gap: 9px;
+    text-align: center;
+  }
+
+  /* Stamp label */
+  .stamp {
+    background: #d4500a;
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 #8b2c00, 0 0 0 1.5px rgba(255,255,255,0.2);
+  }
+
+  /* Name */
+  .name {
+    font-size: 42px;
+    font-weight: 900;
+    color: #ffd54f;
+    line-height: 1;
+    letter-spacing: -1px;
+    text-shadow: 3px 3px 0 #7a3a00, 0 0 20px rgba(255,180,0,0.3);
+  }
+
+  /* Sub text */
+  .sub {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    font-size: 10px;
+    color: #c8e6c9;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .sub b { color: #ffcc02; font-size: 12px; }
+
+  /* CTA button */
+  .btn {
+    background: linear-gradient(135deg, #e65c00, #bf360c);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #7a1a00, 0 6px 16px rgba(230,92,0,0.4);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="backdrop"></div>
+
+  <!-- paw prints scattered -->
+  <div class="paw" style="top:45%;left:8%;--r:-15deg">🐾</div>
+  <div class="paw" style="top:58%;right:10%;--r:20deg">🐾</div>
+  <div class="paw" style="top:70%;left:22%;--r:5deg">🐾</div>
+
+  <!-- Jungle arch curtain (top, no bottom bars) -->
+  <svg class="arch-wrap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 100">
+    <!-- left foliage mass -->
+    <path d="M0 0 L80 0 Q50 35 0 85 Z" fill="#1b5e20" opacity="0.95"/>
+    <path d="M0 0 L70 0 Q46 33 0 78 Z" fill="#2e7d32"/>
+    <path d="M0 0 L55 0 Q36 28 0 65 Z" fill="#388e3c" opacity="0.7"/>
+    <!-- right foliage mass -->
+    <path d="M210 0 L130 0 Q160 35 210 85 Z" fill="#1b5e20" opacity="0.95"/>
+    <path d="M210 0 L140 0 Q164 33 210 78 Z" fill="#2e7d32"/>
+    <path d="M210 0 L155 0 Q174 28 210 65 Z" fill="#388e3c" opacity="0.7"/>
+    <!-- leaf highlights -->
+    <ellipse cx="32" cy="18" rx="12" ry="7" fill="#43a047" opacity="0.5" transform="rotate(-30,32,18)"/>
+    <ellipse cx="178" cy="18" rx="12" ry="7" fill="#43a047" opacity="0.5" transform="rotate(30,178,18)"/>
+    <ellipse cx="18" cy="40" rx="10" ry="6" fill="#43a047" opacity="0.4" transform="rotate(-20,18,40)"/>
+    <ellipse cx="192" cy="40" rx="10" ry="6" fill="#43a047" opacity="0.4" transform="rotate(20,192,40)"/>
+  </svg>
+
+  <!-- Hanging vines -->
+  <svg class="vine-l" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 80">
+    <path d="M15 0 Q4 20 15 40 Q4 60 15 80" stroke="#4caf50" stroke-width="2.5" fill="none"/>
+    <ellipse cx="7" cy="30" rx="7" ry="4" fill="#2e7d32" transform="rotate(-30,7,30)"/>
+    <ellipse cx="20" cy="55" rx="7" ry="4" fill="#388e3c" transform="rotate(25,20,55)"/>
+  </svg>
+  <svg class="vine-r" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 80">
+    <path d="M15 0 Q26 20 15 40 Q26 60 15 80" stroke="#4caf50" stroke-width="2.5" fill="none"/>
+    <ellipse cx="23" cy="30" rx="7" ry="4" fill="#2e7d32" transform="rotate(30,23,30)"/>
+    <ellipse cx="10" cy="55" rx="7" ry="4" fill="#388e3c" transform="rotate(-25,10,55)"/>
+  </svg>
+
+  <!-- Sun -->
+  <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+    <g stroke="#f9a825" stroke-width="3" stroke-linecap="round">
+      <line x1="40" y1="6"  x2="40" y2="16"/>
+      <line x1="40" y1="64" x2="40" y2="74"/>
+      <line x1="6"  y1="40" x2="16" y2="40"/>
+      <line x1="64" y1="40" x2="74" y2="40"/>
+      <line x1="16" y1="16" x2="23" y2="23"/>
+      <line x1="57" y1="57" x2="64" y2="64"/>
+      <line x1="64" y1="16" x2="57" y2="23"/>
+      <line x1="16" y1="64" x2="23" y2="57"/>
+    </g>
+    <circle cx="40" cy="40" r="18" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
+    <!-- simple happy face -->
+    <circle cx="34" cy="37" r="2.5" fill="#e65100"/>
+    <circle cx="46" cy="37" r="2.5" fill="#e65100"/>
+    <path d="M32 44 q8 6 16 0" stroke="#e65100" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <!-- Grass at bottom -->
+  <svg class="grass" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 38">
+    <path d="M0 38 L0 28 Q10 10 20 26 Q30 10 40 24 Q50 8 60 22 Q70 8 80 24 Q90 10 100 26 Q110 10 120 22 Q130 8 140 24 Q150 10 160 26 Q170 12 180 24 Q190 10 200 22 Q205 14 210 22 L210 38 Z" fill="#2e7d32"/>
+    <path d="M0 38 L0 32 Q8 18 16 30 Q24 18 32 28 Q40 16 48 28 Q56 18 64 30 Q72 18 80 28 Q88 18 96 30 Q104 18 112 28 Q120 16 128 30 Q136 18 144 28 Q152 16 160 30 Q168 18 176 28 Q184 16 192 30 Q200 18 210 26 L210 38 Z" fill="#388e3c" opacity="0.8"/>
+  </svg>
+
+  <!-- Jeep -->
+  <svg class="jeep" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 36">
+    <rect x="4" y="14" width="62" height="18" rx="4" fill="#5d4037"/>
+    <rect x="11" y="5"  width="38" height="14" rx="3" fill="#6d4c41"/>
+    <rect x="14" y="7"  width="12" height="9" rx="1.5" fill="#b3e5fc" opacity="0.9"/>
+    <rect x="30" y="7"  width="12" height="9" rx="1.5" fill="#b3e5fc" opacity="0.9"/>
+    <!-- headlight -->
+    <circle cx="66" cy="20" r="3" fill="#fff9c4" opacity="0.8"/>
+    <!-- wheels -->
+    <circle cx="16" cy="31" r="6" fill="#212121" stroke="#424242" stroke-width="1.5"/>
+    <circle cx="16" cy="31" r="3"  fill="#616161"/>
+    <circle cx="54" cy="31" r="6" fill="#212121" stroke="#424242" stroke-width="1.5"/>
+    <circle cx="54" cy="31" r="3"  fill="#616161"/>
+  </svg>
+
+  <!-- Content -->
+  <div class="inner">
+    <div class="stamp">Explorer No. 1</div>
+    <div class="name">Leo</div>
+    <div class="sub">is turning <b>ONE!</b></div>
+    <button class="btn">Join the Safari</button>
+  </div>
+</div>
+</body>
+</html>

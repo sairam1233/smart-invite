@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // If visiting /login, redirect to dashboard if already logged in
@@ -11,7 +11,6 @@ export function middleware(req: NextRequest) {
     const clientSession = req.cookies.get("smartinvite-client-session");
     if (clientSession) return NextResponse.redirect(new URL("/dashboard", req.url));
   }
-
 
   // Protect Admin Dashboard
   if (pathname.startsWith("/admin") && !pathname.startsWith("/api/admin")) {

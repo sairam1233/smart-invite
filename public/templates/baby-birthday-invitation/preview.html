@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baby Joy Preview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #c9eef7;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', Arial, sans-serif;
+  }
+  .card {
+    position: relative;
+    width: 210px; height: 310px;
+    background: linear-gradient(170deg, #ddf4fb 0%, #b8e5f5 100%);
+    border-radius: 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 16px;
+    box-shadow: 0 12px 40px rgba(0,130,150,0.15);
+    overflow: hidden;
+  }
+  .bunting { position: absolute; top: 0; left: 0; width: 100%; }
+  /* floating dots / bubbles */
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+  .d1 { width: 28px; height: 28px; background: #ff8fab; bottom: 30px; left: 16px; }
+  .d2 { width: 18px; height: 18px; background: #ffd166; top: 80px; right: 14px; }
+  .d3 { width: 12px; height: 12px; background: #06d6a0; top: 110px; left: 22px; }
+  /* Content */
+  .inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .kick  { font-size: 7px; color: #006d82; text-transform: uppercase; letter-spacing: 1.8px; }
+  .name  { font-size: 30px; font-weight: 800; color: #ff4081; line-height: 1; }
+  .turns { font-size: 9px; color: #006d82; }
+  .turns b { color: #ffb300; }
+  .btn {
+    margin-top: 4px;
+    background: #ff4081; color: #fff;
+    border: none; padding: 7px 16px; border-radius: 20px;
+    font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255,64,129,0.3);
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <!-- inline colourful bunting -->
+  <svg class="bunting" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 70" fill="none">
+    <path d="M6 14 Q200 56 394 14" stroke="#ffb300" stroke-width="2" fill="none"/>
+    <path d="M8 20 L40 20 L24 54 Z" fill="#ff8fab" stroke="#fff" stroke-width="1.2"/>
+    <path d="M67 38 L99 38 L83 72 Z" fill="#ffd166" stroke="#fff" stroke-width="1.2"/>
+    <path d="M125 51 L157 51 L141 85 Z" fill="#06d6a0" stroke="#fff" stroke-width="1.2"/>
+    <path d="M184 56 L216 56 L200 90 Z" fill="#74c7ef" stroke="#fff" stroke-width="1.2"/>
+    <path d="M243 51 L275 51 L259 85 Z" fill="#ff8fab" stroke="#fff" stroke-width="1.2"/>
+    <path d="M301 38 L333 38 L317 72 Z" fill="#ffd166" stroke="#fff" stroke-width="1.2"/>
+    <path d="M360 20 L392 20 L376 54 Z" fill="#06d6a0" stroke="#fff" stroke-width="1.2"/>
+  </svg>
+  <div class="dot d1"></div>
+  <div class="dot d2"></div>
+  <div class="dot d3"></div>
+  <div class="inner">
+    <!-- inline baby face icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="42" height="42">
+      <circle cx="40" cy="40" r="32" fill="#ffecd2" stroke="#ff8fab" stroke-width="2.5"/>
+      <ellipse cx="31" cy="36" rx="4" ry="5" fill="#ff8fab"/>
+      <ellipse cx="49" cy="36" rx="4" ry="5" fill="#ff8fab"/>
+      <circle cx="31" cy="36" r="2" fill="#3b2d2d"/>
+      <circle cx="49" cy="36" r="2" fill="#3b2d2d"/>
+      <path d="M30 50 q10 8 20 0" stroke="#e87c7c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="27" cy="50" r="4" fill="#ffb3c1" opacity=".7"/>
+      <circle cx="53" cy="50" r="4" fill="#ffb3c1" opacity=".7"/>
+      <!-- party hat -->
+      <polygon points="40,4 52,26 28,26" fill="#ff4081" stroke="#c0002a" stroke-width="1"/>
+      <rect x="33" y="24" width="14" height="4" rx="2" fill="#ffd166"/>
+    </svg>
+    <span class="kick">You're invited to celebrate</span>
+    <div class="name">Aarav</div>
+    <div class="turns">is turning <b>ONE!</b></div>
+    <button class="btn">Open Invitation</button>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <!-- 4-point sparkle -->
+  <path d="M40 2 Q44 32 78 40 Q44 48 40 78 Q36 48 2 40 Q36 32 40 2 Z"
+        fill="#CDBBFF" stroke="#A98FF5" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="40" cy="40" r="6" fill="#FFFFFF" opacity="0.9"/>
+</svg>

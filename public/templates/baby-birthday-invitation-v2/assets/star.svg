@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="starGrad" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="60%" stop-color="#FFD93D"/>
+      <stop offset="100%" stop-color="#F4B400"/>
+    </radialGradient>
+  </defs>
+  <path d="M50 5 L61 36 L94 38 L68 59 L77 92 L50 73 L23 92 L32 59 L6 38 L39 36 Z"
+        fill="url(#starGrad)" stroke="#E8A200" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="42" cy="45" r="3.5" fill="#5B4200"/>
+  <circle cx="58" cy="45" r="3.5" fill="#5B4200"/>
+  <path d="M42 56 Q50 63 58 56" fill="none" stroke="#5B4200" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="36" cy="52" r="3" fill="#FF9AA2" opacity="0.7"/>
+  <circle cx="64" cy="52" r="3" fill="#FF9AA2" opacity="0.7"/>
+</svg>
