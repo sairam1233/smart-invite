@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { adminDb, adminAuth } from "@/lib/firebase/admin";
 import { requireAdmin } from "@/lib/adminGuard";
@@ -27,8 +27,24 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Record not found" }, { status: 404 });
     }
 
+    // Optionally reset client Firebase Auth password
+    if (newPassword) {
+      try {
+        const existing = snap.data();
+        if (existing?.clientUid) {
+          await adminAuth().updateUser(existing.clientUid, { password: newPassword });
+        }
+      } catch (authErr: unknown) {
+        const msg = authErr instanceof Error ? authErr.message : "Unknown error";
+        return NextResponse.json(
+          { error: "Failed to create client login: " + msg },
+          { status: 400 }
+        );
+      }
+    }
+
     // Build update payload — only client metadata fields
-    const updateData: Record<string, any> = {
+    const updateData: Record<string, unknown> = {
       updatedAt: new Date().toISOString(),
     };
 
@@ -54,7 +70,7 @@ export async function POST(req: Request) {
 
     revalidateTag(`invite:${slug}`, "default");
     return NextResponse.json({ success: true });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[POST /api/admin/edit] Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

@@ -24,7 +24,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invitation not found" }, { status: 404 });
     }
 
-    const updateData: Record<string, any> = {
+    const updateData: Record<string, unknown> = {
       status,
       updatedAt: new Date().toISOString(),
     };
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     revalidateTag(`invite:${slug}`, "default");
 
     return NextResponse.json({ success: true, status });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[POST /api/admin/status] Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

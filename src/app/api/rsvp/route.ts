@@ -99,7 +99,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[POST /api/rsvp] Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

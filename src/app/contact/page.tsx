@@ -4,7 +4,7 @@ import SimplePageLayout from '@/components/shared/SimplePageLayout';
 
 export const metadata: Metadata = {
   title: "Contact Smart Invites — WhatsApp & Email Support",
-  description: "Get in touch with Smart Invites for digital wedding invitations, birthday cards, and more. Chat on WhatsApp +91 9676621199 or email vinaysairam1233@gmail.com. Quick responses guaranteed.",
+  description: "Get in touch with Smart Invites for digital wedding invitations, birthday cards, and more. Chat on WhatsApp +91 9618629730 or email vinaysairam1233@gmail.com. Quick responses guaranteed.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact Smart Invites",
@@ -35,8 +35,8 @@ export default function ContactPage() {
           <span style={{ fontSize: '20px' }}>💬</span>
           <span>
             <strong>WhatsApp: </strong>
-            <a href="https://wa.me/919676621199" target="_blank" rel="noopener noreferrer">
-              +91 96766 21199
+            <a href="https://wa.me/919618629730" target="_blank" rel="noopener noreferrer">
+              +91 96186 29730
             </a>
           </span>
         </p>

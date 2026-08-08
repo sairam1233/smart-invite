@@ -100,7 +100,7 @@ const organizationSchema = {
     "Smart Invites creates premium animated digital invitation websites for weddings, baby showers, birthdays and more.",
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+91-9676621199",
+    telephone: "+91-9618629730",
     contactType: "customer service",
     availableLanguage: ["English", "Telugu", "Hindi"],
     contactOption: "WhatsApp",
@@ -202,7 +202,7 @@ const localBusinessSchema = {
   name: "Smart Invites",
   image: `${BASE_URL}/og-image.jpg`,
   url: BASE_URL,
-  telephone: "+91-9676621199",
+  telephone: "+91-9618629730",
   priceRange: "₹999 - ₹2999",
   description:
     "Premium animated digital invitation service for weddings, baby showers, birthdays, and engagements in India.",
@@ -256,7 +256,7 @@ const howToSchema = {
     {
       "@type": "HowToStep",
       name: "Share Your Details on WhatsApp",
-      text: "Send us your names, event date, venue, and any custom details via WhatsApp at +91 9676621199. Our designers will personalise everything for you.",
+      text: "Send us your names, event date, venue, and any custom details via WhatsApp at +91 9618629730. Our designers will personalise everything for you.",
       position: 2,
     },
     {

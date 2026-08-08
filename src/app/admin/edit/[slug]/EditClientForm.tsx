@@ -402,7 +402,7 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <div className="form-grid-2">
                 <Field label="Plan Tier">
-                  <select style={inputStyle} value={planTier} onChange={e => setPlanTier(e.target.value as any)}>
+                  <select style={inputStyle} value={planTier} onChange={e => setPlanTier(e.target.value as "Basic" | "Premium" | "Custom" | "Fully Custom")}>
                     <option value="Basic">Basic</option>
                     <option value="Premium">Premium</option>
                     <option value="Custom">Custom</option>

@@ -9,11 +9,11 @@ import TemplateShowcase from "./TemplateShowcase";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 /* ─── WhatsApp helper ──────────────────────────────────────────── */
-const WA_NUMBER = "919676621199";
+const WA_NUMBER = "919618629730";
 function waUrl(template?: string) {
   const msg = template
-    ? `Hi, I want to order the *${template}* template.\n\nBride:\nGroom:\nDate:\nVenue:\nTheme:`
-    : `Hi, I want to order a digital invitation.\n\nType:\nBride/Name:\nDate:\nVenue:`;
+    ? `Hi Smart Invites! 🎉\n\nI'd like to order the *${template}* template.\n\n👰 Bride's Name:\n🤵 Groom's Name:\n📅 Wedding Date:\n📍 Venue:\n🎨 Color Theme:\n📸 Photos ready? (Yes/No):\n\nPlease share pricing and next steps. Thank you!`
+    : `Hi Smart Invites! 👋\n\nI'd like to order a digital invitation.\n\n🎊 Event Type (Wedding/Birthday/etc.):\n👤 Name(s):\n📅 Event Date:\n📍 Venue:\n💰 Budget:\n\nLooking forward to hearing from you!`;
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 
@@ -58,7 +58,7 @@ const REVIEWS = [
     stars: 5,
   },
   {
-    quote: "We were skeptical about going fully digital, but InviteAura made it feel luxurious. The music, the animation, the RSVP — everything worked seamlessly on every phone.",
+    quote: "We were skeptical about going fully digital, but Smart Invites made it feel luxurious. The music, the animation, the RSVP — everything worked seamlessly on every phone.",
     name: "Kavya Nair",
     role: "Engagement · Kochi",
     avatar: "https://picsum.photos/seed/av4/96/96",

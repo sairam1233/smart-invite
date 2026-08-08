@@ -28,7 +28,7 @@ export default function AffiliatePage() {
       <h2>Who is this for?</h2>
       <p>Event planners, wedding photographers, lifestyle bloggers, and anyone who loves premium design and wants to help others host beautiful events.</p>
       
-      <a href="https://wa.me/919676621199" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: 'var(--color-volt)', color: 'var(--color-ink)', padding: '14px 28px', borderRadius: '100px', textDecoration: 'none', fontWeight: 600, marginTop: '24px', alignSelf: 'flex-start' }}>Apply on WhatsApp →</a>
+      <a href="https://wa.me/919618629730" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: 'var(--color-volt)', color: 'var(--color-ink)', padding: '14px 28px', borderRadius: '100px', textDecoration: 'none', fontWeight: 600, marginTop: '24px', alignSelf: 'flex-start' }}>Apply on WhatsApp →</a>
     </SimplePageLayout>
   );
 }

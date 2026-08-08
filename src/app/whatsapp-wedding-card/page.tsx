@@ -120,7 +120,7 @@ const body = (
     </p>
     <ul>
       <li><strong>1. Choose a template:</strong> Browse our collection of traditional, modern, and bilingual wedding templates at Smart Invites.</li>
-      <li><strong>2. Share your details on WhatsApp:</strong> Send us your names, date, venue, events, and photos via WhatsApp at +91 9676621199. Our designers personalise everything for you.</li>
+      <li><strong>2. Share your details on WhatsApp:</strong> Send us your names, date, venue, events, and photos via WhatsApp at +91 9618629730. Our designers personalise everything for you.</li>
       <li><strong>3. Receive your link within 24 hours:</strong> Share the link in your WhatsApp groups. That&apos;s it — your invitation is live instantly for all guests.</li>
     </ul>
 

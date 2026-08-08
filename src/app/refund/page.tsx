@@ -30,8 +30,8 @@ export default function RefundPage() {
         </li>
         <li>
           WhatsApp:{' '}
-          <a href="https://wa.me/919676621199" target="_blank" rel="noopener noreferrer">
-            +91 96766 21199
+          <a href="https://wa.me/919618629730" target="_blank" rel="noopener noreferrer">
+            +91 96186 29730
           </a>
         </li>
       </ul>

@@ -57,12 +57,13 @@ function LoginForm() {
         setError("Failed to create session. Please try again.");
         setLoading(false);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       setLoading(false);
-      if (err.code === "auth/invalid-credential" || err.code === "auth/user-not-found" || err.code === "auth/wrong-password") {
+      const firebaseErr = err as { code?: string; message?: string };
+      if (firebaseErr.code === "auth/invalid-credential" || firebaseErr.code === "auth/user-not-found" || firebaseErr.code === "auth/wrong-password") {
         setError("Invalid email or password.");
       } else {
-        setError(err.message || "An error occurred during sign in.");
+        setError(firebaseErr.message || "An error occurred during sign in.");
       }
     }
   };

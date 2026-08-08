@@ -17,7 +17,7 @@ export default function ShippingPage() {
       
       <div className="sp-card">
         <p style={{ margin: 0 }}>
-          <strong>Support:</strong> You can reach us on WhatsApp at <a href="https://wa.me/919676621199" target="_blank" rel="noopener noreferrer">+91 96766 21199</a> or email <a href="mailto:vinaysairam1233@gmail.com">vinaysairam1233@gmail.com</a>.
+          <strong>Support:</strong> You can reach us on WhatsApp at <a href="https://wa.me/919618629730" target="_blank" rel="noopener noreferrer">+91 96186 29730</a> or email <a href="mailto:vinaysairam1233@gmail.com">vinaysairam1233@gmail.com</a>.
         </p>
       </div>
     </SimplePageLayout>

@@ -28,7 +28,7 @@ interface SeoPageProps {
   ctaHref?: string;
 }
 
-const WA = "https://wa.me/919676621199";
+const WA = "https://wa.me/919618629730";
 
 export default function SeoPage({
   badge,

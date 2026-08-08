@@ -7,8 +7,10 @@ import { InviteCard } from "./InviteCard";
 import { gsap } from "gsap";
 import { TEMPLATE_CATALOGUE } from "@/lib/templates";
 
+import type { ClientRecord } from "@/lib/types";
+
 interface Props {
-  invites: any[];
+  invites: ClientRecord[];
 }
 
 export default function AdminClient({ invites }: Props) {
@@ -126,9 +128,9 @@ export default function AdminClient({ invites }: Props) {
           </span>
         </Link>
         <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-          <a href="/" style={{ padding: "8px 16px", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 500, color: "#444", border: "1px solid #ddd", borderRadius: "40px", textDecoration: "none", display: "none", background: "#fff" }} className="desktop-only">
+          <Link href="/" style={{ padding: "8px 16px", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 500, color: "#444", border: "1px solid #ddd", borderRadius: "40px", textDecoration: "none", display: "none", background: "#fff" }} className="desktop-only">
             ← View site
-          </a>
+          </Link>
           <a href="/api/admin/logout" style={{ padding: "8px 20px", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 600, color: "#fff", background: "var(--color-obsidian)", borderRadius: "40px", textDecoration: "none" }}>
             Log out
           </a>

@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-const WA = "https://wa.me/919676621199";
+const WA = "https://wa.me/919618629730";
 
 interface SimplePageLayoutProps {
   title: string;

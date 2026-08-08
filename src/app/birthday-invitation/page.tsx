@@ -131,7 +131,7 @@ const body = (
 
     <h2>How to order a digital birthday invitation</h2>
     <p>
-      Message us on WhatsApp at +91 9676621199 with the birthday person&apos;s name, age, party date, time, venue, and any photos. Our designers will create your custom animated invitation and send you the link within 24 hours. Share it in your WhatsApp groups — done.
+      Message us on WhatsApp at +91 9618629730 with the birthday person&apos;s name, age, party date, time, venue, and any photos. Our designers will create your custom animated invitation and send you the link within 24 hours. Share it in your WhatsApp groups — done.
     </p>
   </>
 );

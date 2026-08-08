@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { adminDb, adminAuth } from "@/lib/firebase/admin";
 import { requireAdmin } from "@/lib/adminGuard";
@@ -45,9 +45,10 @@ export async function POST(req: Request) {
         slug,
         email: clientEmail,
       });
-    } catch (authErr: any) {
+    } catch (authErr: unknown) {
+      const msg = authErr instanceof Error ? authErr.message : "Unknown error";
       return NextResponse.json(
-        { error: "Failed to create client login: " + authErr.message },
+        { error: "Failed to create client login: " + msg },
         { status: 400 }
       );
     }
@@ -81,7 +82,7 @@ export async function POST(req: Request) {
     revalidateTag(`invite:${slug}`, "default");
 
     return NextResponse.json({ success: true, slug });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[POST /api/admin/publish] Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

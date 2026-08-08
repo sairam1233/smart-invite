@@ -4,7 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-export function InviteCard({ inv, url, templateName }: { inv: any, url: string, templateName: string | undefined }) {
+import type { ClientRecord } from "@/lib/types";
+
+export function InviteCard({ inv, url, templateName }: { inv: ClientRecord, url: string, templateName: string | undefined }) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);

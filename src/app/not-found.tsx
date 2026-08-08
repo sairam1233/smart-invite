@@ -32,7 +32,7 @@ export default function NotFound() {
         maxWidth: '500px',
         marginBottom: '40px'
       }}>
-        Oops! The page or invitation you are looking for doesn't seem to exist. It might have been moved or deleted.
+        Oops! The page or invitation you are looking for doesn&apos;t seem to exist. It might have been moved or deleted.
       </p>
       
       <Link href="/" style={{

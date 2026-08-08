@@ -325,7 +325,7 @@ export default function NewInvitationPage() {
             <BentoCard title="Payment Details" icon={PaymentIcon}>
               <div className="form-grid-2">
                 <Field label="Plan Tier">
-                  <select style={inputStyle} value={planTier} onChange={e => { const v = e.target.value as any; setPlanTier(v); setAmountPaid(PLAN_PRICES[v]); }}>
+                  <select style={inputStyle} value={planTier} onChange={e => { const v = e.target.value as "Basic" | "Premium" | "Custom" | "Fully Custom"; setPlanTier(v); setAmountPaid(PLAN_PRICES[v]); }}>
                     <option value="Basic">Basic</option>
                     <option value="Premium">Premium</option>
                     <option value="Custom">Custom</option>

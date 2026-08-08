@@ -63,7 +63,8 @@ export default function WeddingAanyaArjun({ data }: { data: InviteData }) {
 
     const ctx = gsap.context(() => {
       // Setup ScrollTriggers for elements
-      gsap.utils.toArray(".reveal-up").forEach((element: any) => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (gsap.utils.toArray(".reveal-up") as Element[]).forEach((element) => {
         gsap.to(element, {
           opacity: 1,
           y: 0,
@@ -77,7 +78,8 @@ export default function WeddingAanyaArjun({ data }: { data: InviteData }) {
         });
       });
 
-      gsap.utils.toArray(".image-reveal").forEach((element: any) => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (gsap.utils.toArray(".image-reveal") as Element[]).forEach((element) => {
         gsap.to(element, {
           opacity: 1,
           duration: reducedMotion ? 0.01 : 1.2,
@@ -116,13 +118,14 @@ export default function WeddingAanyaArjun({ data }: { data: InviteData }) {
       });
       
       // FAQ logic
-      document.querySelectorAll(".faq-item button").forEach((btn: any) => {
+      document.querySelectorAll(".faq-item button").forEach((btn) => {
         btn.addEventListener("click", () => {
           const item = btn.parentElement;
-          const content = item.querySelector("div");
+          if (!item) return;
+          const content = item.querySelector<HTMLElement>("div");
           const isOpen = item.classList.contains("is-open");
           
-          document.querySelectorAll(".faq-item.is-open").forEach((openItem: any) => {
+          document.querySelectorAll(".faq-item.is-open").forEach((openItem) => {
             if (openItem !== item) {
               openItem.classList.remove("is-open");
               gsap.to(openItem.querySelector("div"), { height: 0, opacity: 0, duration: 0.4, ease: "power2.out" });
@@ -134,9 +137,11 @@ export default function WeddingAanyaArjun({ data }: { data: InviteData }) {
             gsap.to(content, { height: 0, opacity: 0, duration: 0.4, ease: "power2.out" });
           } else {
             item.classList.add("is-open");
-            gsap.set(content, { height: "auto" });
-            const height = content.offsetHeight;
-            gsap.fromTo(content, { height: 0, opacity: 0 }, { height, opacity: 1, duration: 0.5, ease: "power2.out" });
+            if (content) {
+              gsap.set(content, { height: "auto" });
+              const height = content.offsetHeight;
+              gsap.fromTo(content, { height: 0, opacity: 0 }, { height, opacity: 1, duration: 0.5, ease: "power2.out" });
+            }
           }
           setTimeout(() => ScrollTrigger.refresh(), 550);
         });

@@ -287,7 +287,7 @@ export default function TemplateShowcase() {
                 {previewTemplate.name}
               </span>
               <a 
-                href={`https://wa.me/919676621199?text=Hi, I would like to order the ${previewTemplate.name} template.%0A%0ABride/Name:%0ADate:%0AVenue:`}
+                href={`https://wa.me/919618629730?text=${encodeURIComponent(`Hi Smart Invites! 🎉\n\nI'd like to order the *${previewTemplate.name}* template.\n\n👰 Bride's Name:\n🤵 Groom's Name:\n📅 Wedding Date:\n📍 Venue:\n🎨 Color Theme:\n📸 Photos ready? (Yes/No):\n\nPlease share pricing and next steps. Thank you!`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-volt"

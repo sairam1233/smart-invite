@@ -8,6 +8,7 @@ import { gsap } from "gsap";
 
 interface Props {
   record: ClientRecord;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   rsvps: Array<Record<string, any>>;
   inviteUrl: string;
   inviteData?: InviteData | null;

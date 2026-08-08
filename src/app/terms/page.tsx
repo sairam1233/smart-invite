@@ -19,7 +19,7 @@ export default function TermsPage() {
       <p>We reserve the right to modify these terms at any time. Your continued use of the service constitutes acceptance of any changes.</p>
       
       <div className="sp-card">
-        <p>If you have any questions about these Terms, please contact us at <a href="mailto:vinaysairam1233@gmail.com">vinaysairam1233@gmail.com</a> or on WhatsApp at <a href="https://wa.me/919676621199" target="_blank" rel="noopener noreferrer">+91 96766 21199</a>.</p>
+        <p>If you have any questions about these Terms, please contact us at <a href="mailto:vinaysairam1233@gmail.com">vinaysairam1233@gmail.com</a> or on WhatsApp at <a href="https://wa.me/919618629730" target="_blank" rel="noopener noreferrer">+91 96186 29730</a>.</p>
       </div>
     </SimplePageLayout>
   );
