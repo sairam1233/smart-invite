@@ -1,11 +1,172 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" preserveAspectRatio="none">
-  <!-- leaf-and-flag rope (jungle party rope) -->
-  <path d="M0 12 Q200 40 400 12" fill="none" stroke="#8C5A3A" stroke-width="4"/>
-  <g stroke-width="2.5" stroke-linejoin="round">
-    <path d="M40 20 Q30 44 40 62 Q50 44 40 20 Z" fill="#6FA05A" stroke="#4E7A3F"/>
-    <rect x="98" y="26" width="30" height="24" rx="4" fill="#F2CE4B" stroke="#C9A227" transform="rotate(4 113 38)"/>
-    <path d="M185 32 Q175 56 185 74 Q195 56 185 32 Z" fill="#6FA05A" stroke="#4E7A3F"/>
-    <rect x="240" y="28" width="30" height="24" rx="4" fill="#E36588" stroke="#C74B70" transform="rotate(-4 255 40)"/>
-    <path d="M330 22 Q320 46 330 64 Q340 46 330 22 Z" fill="#6FA05A" stroke="#4E7A3F"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 130" preserveAspectRatio="none">
+  <defs>
+    <!-- Rope gradient -->
+    <linearGradient id="pennantRope" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7A4B1D"/>
+      <stop offset="25%" stop-color="#C29342"/>
+      <stop offset="50%" stop-color="#8C581E"/>
+      <stop offset="75%" stop-color="#C29342"/>
+      <stop offset="100%" stop-color="#7A4B1D"/>
+    </linearGradient>
+
+    <!-- Flag Fabric Gradients -->
+    <!-- Amber Gold -->
+    <linearGradient id="flagAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD659"/>
+      <stop offset="60%" stop-color="#F2A922"/>
+      <stop offset="100%" stop-color="#C77D06"/>
+    </linearGradient>
+
+    <!-- Jungle Forest Green -->
+    <linearGradient id="flagJungle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#589E3F"/>
+      <stop offset="60%" stop-color="#3D752A"/>
+      <stop offset="100%" stop-color="#234B16"/>
+    </linearGradient>
+
+    <!-- Terracotta Rust -->
+    <linearGradient id="flagTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E87D4A"/>
+      <stop offset="60%" stop-color="#CC5923"/>
+      <stop offset="100%" stop-color="#9C3A0F"/>
+    </linearGradient>
+
+    <!-- Sunset Coral -->
+    <linearGradient id="flagCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7597"/>
+      <stop offset="60%" stop-color="#E6456E"/>
+      <stop offset="100%" stop-color="#AB1F44"/>
+    </linearGradient>
+
+    <!-- Safari Khaki -->
+    <linearGradient id="flagKhaki" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7EAC4"/>
+      <stop offset="60%" stop-color="#D9C28C"/>
+      <stop offset="100%" stop-color="#A88E52"/>
+    </linearGradient>
+
+    <!-- Leaf Gradients -->
+    <linearGradient id="garlandLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6FBA4D"/>
+      <stop offset="55%" stop-color="#46832E"/>
+      <stop offset="100%" stop-color="#234C15"/>
+    </linearGradient>
+
+    <!-- Wooden bead -->
+    <radialGradient id="woodBead" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE199"/>
+      <stop offset="60%" stop-color="#B87B2E"/>
+      <stop offset="100%" stop-color="#6E4211"/>
+    </radialGradient>
+
+    <!-- Drop Shadow Filter -->
+    <filter id="pennantShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="1" dy="5" stdDeviation="3" flood-color="#142B0D" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#pennantShadow)">
+    <!-- Natural Hanging Rope Arch -->
+    <path d="M-10 12 Q250 46 500 48 T1010 12" 
+          fill="none" 
+          stroke="url(#pennantRope)" 
+          stroke-width="5" 
+          stroke-linecap="round"/>
+
+    <!-- 1. Flag: Amber Gold (x: 45) -->
+    <g transform="translate(45, 18) rotate(3)">
+      <path d="M0 0 L58 0 L29 78 Z" fill="url(#flagAmber)" stroke="#C77D06" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 3 L52 3 L29 68 Z" fill="none" stroke="#FFF" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+      <circle cx="2" cy="0" r="3.5" fill="url(#woodBead)"/>
+      <circle cx="56" cy="0" r="3.5" fill="url(#woodBead)"/>
+    </g>
+
+    <!-- Leaf 1: Monstera (x: 130) -->
+    <g transform="translate(130, 27) rotate(-14) scale(0.42)">
+      <path d="M50 0 C30 5 10 25 5 50 C2 60 12 62 20 56 C8 72 2 92 6 108 C15 106 24 96 32 88 C20 108 22 128 35 140 C52 148 70 144 85 130 C95 120 95 105 82 92 C92 90 102 78 100 65 C88 64 78 72 70 80 C82 58 78 35 60 10 Z" fill="url(#garlandLeaf)"/>
+      <path d="M50 10 Q50 80 50 135" stroke="#90E667" stroke-width="3" fill="none" opacity="0.75"/>
+    </g>
+
+    <!-- 2. Flag: Jungle Green (x: 175) -->
+    <g transform="translate(175, 32) rotate(2)">
+      <path d="M0 0 L60 0 L30 82 Z" fill="url(#flagJungle)" stroke="#1F4713" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 3 L54 3 L30 72 Z" fill="none" stroke="#90E667" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+      <circle cx="2" cy="0" r="3.5" fill="url(#woodBead)"/>
+      <circle cx="58" cy="0" r="3.5" fill="url(#woodBead)"/>
+    </g>
+
+    <!-- 3. Flag: Terracotta Rust (x: 265) -->
+    <g transform="translate(265, 41) rotate(-2)">
+      <path d="M0 0 L58 0 L29 78 Z" fill="url(#flagTerra)" stroke="#8F320B" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 3 L52 3 L29 68 Z" fill="none" stroke="#FFD8C7" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+      <circle cx="2" cy="0" r="3.5" fill="url(#woodBead)"/>
+      <circle cx="56" cy="0" r="3.5" fill="url(#woodBead)"/>
+    </g>
+
+    <!-- Leaf 2: Jungle Palm Sprig (x: 350) -->
+    <g transform="translate(350, 46) rotate(16) scale(0.44)">
+      <path d="M40 0 C25 20 5 45 0 75 C15 65 35 55 45 35 C30 65 25 95 30 120 C45 105 60 85 65 60 C58 90 62 118 75 135 C88 115 95 85 90 55 C80 35 60 15 40 0 Z" fill="url(#garlandLeaf)"/>
+      <path d="M40 5 Q50 70 65 130" stroke="#90E667" stroke-width="3" fill="none" opacity="0.75"/>
+    </g>
+
+    <!-- 4. Flag: Sunset Coral (x: 395) -->
+    <g transform="translate(395, 48) rotate(1)">
+      <path d="M0 0 L60 0 L30 84 Z" fill="url(#flagCoral)" stroke="#8F1535" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 3 L54 3 L30 74 Z" fill="none" stroke="#FFF" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+      <circle cx="2" cy="0" r="3.5" fill="url(#woodBead)"/>
+      <circle cx="58" cy="0" r="3.5" fill="url(#woodBead)"/>
+    </g>
+
+    <!-- 5. Flag: Safari Khaki (x: 485) -->
+    <g transform="translate(485, 49) rotate(0)">
+      <path d="M0 0 L58 0 L29 78 Z" fill="url(#flagKhaki)" stroke="#8F7741" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 3 L52 3 L29 68 Z" fill="none" stroke="#FFF" stroke-width="1" stroke-dasharray="3 3" opacity="0.75"/>
+      <circle cx="2" cy="0" r="3.5" fill="url(#woodBead)"/>
+      <circle cx="56" cy="0" r="3.5" fill="url(#woodBead)"/>
+    </g>
+
+    <!-- Leaf 3: Centerpiece Monstera (x: 565) -->
+    <g transform="translate(565, 48) rotate(-10) scale(0.44)">
+      <path d="M50 0 C30 5 10 25 5 50 C2 60 12 62 20 56 C8 72 2 92 6 108 C15 106 24 96 32 88 C20 108 22 128 35 140 C52 148 70 144 85 130 C95 120 95 105 82 92 C92 90 102 78 100 65 C88 64 78 72 70 80 C82 58 78 35 60 10 Z" fill="url(#garlandLeaf)"/>
+      <path d="M50 10 Q50 80 50 135" stroke="#90E667" stroke-width="3" fill="none" opacity="0.75"/>
+    </g>
+
+    <!-- 6. Flag: Amber Gold (x: 615) -->
+    <g transform="translate(615, 45) rotate(-2)">
+      <path d="M0 0 L60 0 L30 82 Z" fill="url(#flagAmber)" stroke="#C77D06" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 3 L54 3 L30 72 Z" fill="none" stroke="#FFF" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+      <circle cx="2" cy="0" r="3.5" fill="url(#woodBead)"/>
+      <circle cx="58" cy="0" r="3.5" fill="url(#woodBead)"/>
+    </g>
+
+    <!-- 7. Flag: Jungle Green (x: 705) -->
+    <g transform="translate(705, 39) rotate(3)">
+      <path d="M0 0 L58 0 L29 78 Z" fill="url(#flagJungle)" stroke="#1F4713" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 3 L52 3 L29 68 Z" fill="none" stroke="#90E667" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+      <circle cx="2" cy="0" r="3.5" fill="url(#woodBead)"/>
+      <circle cx="56" cy="0" r="3.5" fill="url(#woodBead)"/>
+    </g>
+
+    <!-- Leaf 4: Tropical Frond (x: 790) -->
+    <g transform="translate(790, 31) rotate(-18) scale(0.42)">
+      <path d="M40 0 C25 20 5 45 0 75 C15 65 35 55 45 35 C30 65 25 95 30 120 C45 105 60 85 65 60 C58 90 62 118 75 135 C88 115 95 85 90 55 C80 35 60 15 40 0 Z" fill="url(#garlandLeaf)"/>
+      <path d="M40 5 Q50 70 65 130" stroke="#90E667" stroke-width="3" fill="none" opacity="0.75"/>
+    </g>
+
+    <!-- 8. Flag: Terracotta Rust (x: 835) -->
+    <g transform="translate(835, 26) rotate(-3)">
+      <path d="M0 0 L60 0 L30 82 Z" fill="url(#flagTerra)" stroke="#8F320B" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 3 L54 3 L30 72 Z" fill="none" stroke="#FFD8C7" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+      <circle cx="2" cy="0" r="3.5" fill="url(#woodBead)"/>
+      <circle cx="58" cy="0" r="3.5" fill="url(#woodBead)"/>
+    </g>
+
+    <!-- 9. Flag: Sunset Coral (x: 920) -->
+    <g transform="translate(920, 16) rotate(2)">
+      <path d="M0 0 L58 0 L29 76 Z" fill="url(#flagCoral)" stroke="#8F1535" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 3 L52 3 L29 66 Z" fill="none" stroke="#FFF" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+      <circle cx="2" cy="0" r="3.5" fill="url(#woodBead)"/>
+      <circle cx="56" cy="0" r="3.5" fill="url(#woodBead)"/>
+    </g>
   </g>
 </svg>

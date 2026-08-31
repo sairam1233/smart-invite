@@ -1,23 +1,138 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150">
-  <!-- toucan on a branch -->
-  <line x1="10" y1="132" x2="150" y2="126" stroke="#8C5A3A" stroke-width="7" stroke-linecap="round"/>
-  <!-- body -->
-  <ellipse cx="88" cy="82" rx="34" ry="42" fill="#3D3B40"/>
-  <!-- chest -->
-  <path d="M70 52 Q94 54 96 86 Q96 112 78 118 Q60 106 60 80 Q60 58 70 52 Z" fill="#FDF3DC"/>
-  <!-- head -->
-  <circle cx="66" cy="46" r="24" fill="#3D3B40"/>
-  <path d="M52 36 Q66 24 80 36 Q74 48 60 46 Z" fill="#FDF3DC"/>
-  <!-- beak -->
-  <path d="M52 40 Q16 38 8 52 Q18 66 44 60 Q54 56 54 48 Z" fill="#F2A03D"/>
-  <path d="M50 54 Q30 62 18 58 Q26 66 44 62 Z" fill="#E0632F"/>
-  <!-- eye -->
-  <circle cx="66" cy="42" r="7" fill="#fff"/>
-  <circle cx="66" cy="42" r="4" fill="#3D2B1F"/>
-  <!-- wing -->
-  <path d="M96 66 Q122 74 112 104 Q100 96 94 84 Z" fill="#55525B"/>
-  <!-- tail -->
-  <path d="M112 108 Q136 116 140 100 Q126 96 114 98 Z" fill="#4C6EF5"/>
-  <!-- legs -->
-  <path d="M80 122 L80 130 M94 120 L94 128" stroke="#F2A03D" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 160">
+  <defs>
+    <!-- Beak Gradients -->
+    <linearGradient id="beakYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="50%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#FB8C00"/>
+    </linearGradient>
+
+    <linearGradient id="beakRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="60%" stop-color="#D50000"/>
+      <stop offset="100%" stop-color="#8B0000"/>
+    </linearGradient>
+
+    <!-- Plumage Onyx Gradient -->
+    <linearGradient id="birdFeathers" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="50%" stop-color="#212121"/>
+      <stop offset="100%" stop-color="#101416"/>
+    </linearGradient>
+
+    <!-- Chest Bib Gradient -->
+    <linearGradient id="chestBib" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDE7"/>
+      <stop offset="65%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#FFA726"/>
+    </linearGradient>
+
+    <!-- Branch Gradient -->
+    <linearGradient id="branchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="60%" stop-color="#5D4037"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+
+    <!-- Leaf Gradient -->
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="60%" stop-color="#388E3C"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+
+    <!-- 3D Shadow -->
+    <filter id="toucanShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#101416" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#toucanShadow)">
+    <!-- ============ TREE BRANCH & LEAVES ============ -->
+    <!-- Wooden Branch -->
+    <path d="M10 134 Q90 128 165 120" fill="none" stroke="url(#branchGrad)" stroke-width="8.5" stroke-linecap="round"/>
+    
+    <!-- Fresh Jungle Leaves on Branch -->
+    <g transform="translate(18, 126) rotate(-20) scale(0.65)">
+      <path d="M0 0 C15 -15 35 -15 45 0 C35 15 15 15 0 0 Z" fill="url(#leafGrad)"/>
+      <path d="M0 0 L40 0" stroke="#C8E6C9" stroke-width="1.5" opacity="0.7"/>
+    </g>
+    <g transform="translate(138, 116) rotate(15) scale(0.6)">
+      <path d="M0 0 C15 -15 35 -15 45 0 C35 15 15 15 0 0 Z" fill="url(#leafGrad)"/>
+      <path d="M0 0 L40 0" stroke="#C8E6C9" stroke-width="1.5" opacity="0.7"/>
+    </g>
+
+    <!-- ============ TAIL FEATHERS ============ -->
+    <!-- Tail -->
+    <path d="M112 104 C132 112 142 120 148 108 C144 94 130 92 116 94 Z" fill="#1A237E" stroke="#101416" stroke-width="1"/>
+    <!-- Scarlet Undertail Coverts -->
+    <path d="M106 100 C116 106 122 108 120 98 C114 94 108 96 106 100 Z" fill="#FF1744"/>
+
+    <!-- ============ BODY & WINGS ============ -->
+    <!-- Main Body Torso -->
+    <ellipse cx="92" cy="80" rx="32" ry="40" fill="url(#birdFeathers)" stroke="#101416" stroke-width="1.5"/>
+
+    <!-- Folded Wing -->
+    <path d="M96 62 
+             C124 70 128 98 116 110 
+             C104 104 96 90 92 78 Z" 
+          fill="#455A64" 
+          stroke="#101416" 
+          stroke-width="1.5"/>
+    <path d="M98 74 C116 82 118 96 112 104" fill="none" stroke="#263238" stroke-width="1.5"/>
+
+    <!-- Bright Canary Yellow Chest Bib -->
+    <path d="M72 48 
+             C98 50 102 82 100 104 
+             C84 116 68 108 64 88 
+             C62 66 68 52 72 48 Z" 
+          fill="url(#chestBib)" 
+          stroke="#C77D06" 
+          stroke-width="1.2"/>
+    
+    <!-- Red Crescent Accent on Throat -->
+    <path d="M82 105 C92 108 98 104 100 100" fill="none" stroke="#E53935" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- ============ HEAD & EYE ============ -->
+    <!-- Head -->
+    <circle cx="70" cy="44" r="22" fill="url(#birdFeathers)" stroke="#101416" stroke-width="1.5"/>
+
+    <!-- Sky Blue Eye Mask -->
+    <ellipse cx="72" cy="40" rx="9" ry="11" fill="#29B6F6" stroke="#0288D1" stroke-width="1"/>
+    <!-- Eye Sparkle & Pupil -->
+    <circle cx="72" cy="40" r="5.5" fill="#101416"/>
+    <circle cx="70.5" cy="38.5" r="1.8" fill="#FFFFFF"/>
+    <circle cx="73" cy="42" r="0.8" fill="#FFFFFF"/>
+
+    <!-- ============ ICONIC RAINBOW BEAK ============ -->
+    <!-- Upper Beak (Golden Yellow to Mandarin) -->
+    <path d="M56 36 
+             C20 32 8 46 4 58 
+             C18 70 42 66 54 58 
+             C56 50 56 42 56 36 Z" 
+          fill="url(#beakYellow)" 
+          stroke="#9E4D00" 
+          stroke-width="1.5" 
+          stroke-linejoin="round"/>
+
+    <!-- Crimson Tip of the Beak -->
+    <path d="M4 58 C12 66 22 66 26 62 C16 50 12 44 4 58 Z" fill="url(#beakRed)"/>
+
+    <!-- Lime Green Base Line -->
+    <path d="M54 36 C42 34 30 38 20 44" fill="none" stroke="#7CB342" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Beak Midrib Separation Line -->
+    <path d="M54 52 C36 56 22 56 12 60" fill="none" stroke="#4A1E00" stroke-width="1.5" opacity="0.75"/>
+
+    <!-- ============ CLAWS & LEGS ============ -->
+    <!-- Cyan Gripping Talons on Branch -->
+    <g stroke="#00838F" stroke-width="4" stroke-linecap="round">
+      <!-- Left Foot -->
+      <line x1="82" y1="120" x2="80" y2="132"/>
+      <line x1="78" y1="130" x2="84" y2="132"/>
+      <!-- Right Foot -->
+      <line x1="98" y1="118" x2="96" y2="130"/>
+      <line x1="94" y1="128" x2="100" y2="130"/>
+    </g>
+  </g>
 </svg>

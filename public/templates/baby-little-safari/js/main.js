@@ -1,27 +1,133 @@
 // ===== Config =====
 const PARTY_DATE = new Date('2026-11-14T10:30:00');
 
-// ===== Opening curtains =====
+// ===== Opening curtains with realistic Interactive Rope Pull =====
 const opening = document.getElementById('opening');
 const enterBtn = document.getElementById('enterBtn');
+const ropeLine = enterBtn ? enterBtn.querySelector('.rope-line') : null;
 const site = document.getElementById('site');
 const dots = document.getElementById('dots');
 const music = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicBtn');
 
-document.body.style.overflow = 'hidden';
+document.body.style.overflowX = 'hidden';
+document.body.style.overflowY = 'hidden';
 
-enterBtn.addEventListener('click', () => {
-  burstLeaves();
-  site.classList.remove('hidden');
-  dots.classList.remove('hidden');
-  musicBtn.classList.remove('hidden');
-  document.body.style.overflow = 'auto';
-  music.volume = 0.5;
-  music.play().catch(() => musicBtn.classList.add('off'));
-  opening.classList.add('open');
-  setTimeout(() => opening.remove(), 1500);
-});
+let isOpening = false;
+let isDragging = false;
+let startY = 0;
+let currentPullY = 0;
+const BASE_ROPE_HEIGHT = 60;
+const PULL_THRESHOLD = 45;
+const MAX_PULL = 85;
+
+function triggerOpenSequence() {
+  if (isOpening) return;
+  isOpening = true;
+
+  if (enterBtn) {
+    enterBtn.classList.add('pull-snap');
+  }
+
+  setTimeout(() => {
+    burstLeaves();
+    site.classList.remove('hidden');
+    dots.classList.remove('hidden');
+    musicBtn.classList.remove('hidden');
+    document.body.style.overflowX = 'hidden';
+    document.body.style.overflowY = 'auto';
+    music.volume = 0.5;
+    music.play().catch(() => musicBtn.classList.add('off'));
+    opening.classList.add('open');
+    setTimeout(() => opening.remove(), 1500);
+  }, 350);
+}
+
+if (enterBtn) {
+  // Pointer Drag / Swipe Engine
+  const onStart = (clientY) => {
+    if (isOpening) return;
+    isDragging = true;
+    startY = clientY;
+    currentPullY = 0;
+    enterBtn.classList.add('dragging');
+  };
+
+  const onMove = (clientY) => {
+    if (!isDragging || isOpening) return;
+    const rawDelta = Math.max(0, clientY - startY);
+    currentPullY = Math.min(MAX_PULL, rawDelta * 0.75);
+
+    enterBtn.style.transform = `translateY(${currentPullY}px)`;
+    if (ropeLine) {
+      ropeLine.style.height = `${BASE_ROPE_HEIGHT + currentPullY * 0.8}px`;
+    }
+
+    if (currentPullY >= PULL_THRESHOLD) {
+      isDragging = false;
+      enterBtn.classList.remove('dragging');
+      triggerOpenSequence();
+    }
+  };
+
+  const onEnd = () => {
+    if (!isDragging || isOpening) return;
+    isDragging = false;
+    enterBtn.classList.remove('dragging');
+
+    if (currentPullY >= PULL_THRESHOLD) {
+      triggerOpenSequence();
+    } else {
+      enterBtn.style.transition = 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+      enterBtn.style.transform = 'translateY(0)';
+      if (ropeLine) {
+        ropeLine.style.transition = 'height 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        ropeLine.style.height = `${BASE_ROPE_HEIGHT}px`;
+      }
+      setTimeout(() => {
+        enterBtn.style.transition = '';
+        if (ropeLine) ropeLine.style.transition = '';
+      }, 400);
+    }
+  };
+
+  // Mouse events
+  enterBtn.addEventListener('mousedown', (e) => {
+    onStart(e.clientY);
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (isDragging) onMove(e.clientY);
+  });
+  window.addEventListener('mouseup', () => {
+    if (isDragging) onEnd();
+  });
+
+  // Touch events (mobile swipe)
+  enterBtn.addEventListener('touchstart', (e) => {
+    if (e.touches.length > 0) onStart(e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (isDragging && e.touches.length > 0) onMove(e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener('touchend', () => {
+    if (isDragging) onEnd();
+  });
+
+  // Fallback click/tap support
+  enterBtn.addEventListener('click', () => {
+    if (!isOpening && currentPullY < 10) {
+      triggerOpenSequence();
+    }
+  });
+
+  // Keyboard accessibility
+  enterBtn.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && !isOpening) {
+      e.preventDefault();
+      triggerOpenSequence();
+    }
+  });
+}
 
 musicBtn.addEventListener('click', () => {
   if (music.paused) {

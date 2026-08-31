@@ -1,30 +1,166 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 170">
-  <!-- monkey hanging from a vine -->
-  <path d="M75 0 L75 26" stroke="#5C8A4E" stroke-width="5" stroke-linecap="round"/>
-  <!-- tail arm holding vine -->
-  <path d="M75 24 Q60 34 62 52" fill="none" stroke="#8C5A3A" stroke-width="9" stroke-linecap="round"/>
-  <!-- head -->
-  <circle cx="75" cy="78" r="34" fill="#A5714B"/>
-  <circle cx="44" cy="66" r="12" fill="#A5714B"/>
-  <circle cx="106" cy="66" r="12" fill="#A5714B"/>
-  <circle cx="44" cy="66" r="6" fill="#E8C39E"/>
-  <circle cx="106" cy="66" r="6" fill="#E8C39E"/>
-  <!-- face patch -->
-  <path d="M50 80 Q55 58 75 58 Q95 58 100 80 Q100 100 75 102 Q50 100 50 80 Z" fill="#E8C39E"/>
-  <circle cx="64" cy="76" r="5" fill="#3D2B1F"/>
-  <circle cx="86" cy="76" r="5" fill="#3D2B1F"/>
-  <circle cx="65.6" cy="74.4" r="1.6" fill="#fff"/>
-  <circle cx="87.6" cy="74.4" r="1.6" fill="#fff"/>
-  <ellipse cx="75" cy="88" rx="5" ry="3.5" fill="#8C5A3A"/>
-  <path d="M64 94 Q75 102 86 94" fill="none" stroke="#3D2B1F" stroke-width="2.8" stroke-linecap="round"/>
-  <!-- body -->
-  <ellipse cx="75" cy="132" rx="24" ry="26" fill="#A5714B"/>
-  <ellipse cx="75" cy="136" rx="14" ry="17" fill="#E8C39E"/>
-  <!-- arms/legs -->
-  <path d="M53 122 Q38 128 40 144" fill="none" stroke="#8C5A3A" stroke-width="9" stroke-linecap="round"/>
-  <path d="M97 122 Q112 128 110 144" fill="none" stroke="#8C5A3A" stroke-width="9" stroke-linecap="round"/>
-  <!-- tail -->
-  <path d="M96 148 Q124 156 120 132 Q118 122 108 126" fill="none" stroke="#8C5A3A" stroke-width="7" stroke-linecap="round"/>
-  <!-- banana -->
-  <path d="M34 148 Q26 164 46 164 Q36 158 38 148 Z" fill="#F2CE4B" stroke="#C9A227" stroke-width="2.5" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <!-- Fur Gradients -->
+    <linearGradient id="monkeyFur" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BA7C4D"/>
+      <stop offset="60%" stop-color="#94572B"/>
+      <stop offset="100%" stop-color="#6E3A15"/>
+    </linearGradient>
+
+    <linearGradient id="monkeyFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2E2"/>
+      <stop offset="100%" stop-color="#F2CEAA"/>
+    </linearGradient>
+
+    <!-- Banana Gradient -->
+    <linearGradient id="bananaPeel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE266"/>
+      <stop offset="70%" stop-color="#F5BA00"/>
+      <stop offset="100%" stop-color="#D69600"/>
+    </linearGradient>
+
+    <filter id="monkeyShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#211206" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#monkeyShadow)">
+    <!-- 1. Curled Tail (behind body) -->
+    <path d="M96 128 
+             C132 136 150 110 140 84 
+             C132 66 114 70 115 85 
+             C116 97 126 105 102 116" 
+          fill="none" 
+          stroke="url(#monkeyFur)" 
+          stroke-width="10" 
+          stroke-linecap="round" 
+          stroke-linejoin="round"/>
+
+    <!-- 2. Left & Right Ears (behind head) -->
+    <circle cx="35" cy="50" r="14" fill="url(#monkeyFur)" stroke="#6B3916" stroke-width="1.5"/>
+    <circle cx="35" cy="50" r="8" fill="url(#monkeyFace)"/>
+
+    <circle cx="115" cy="50" r="14" fill="url(#monkeyFur)" stroke="#6B3916" stroke-width="1.5"/>
+    <circle cx="115" cy="50" r="8" fill="url(#monkeyFace)"/>
+
+    <!-- 3. Sitting Thighs -->
+    <ellipse cx="46" cy="126" rx="14" ry="12" fill="url(#monkeyFur)" stroke="#6B3916" stroke-width="1.2"/>
+    <ellipse cx="104" cy="126" rx="14" ry="12" fill="url(#monkeyFur)" stroke="#6B3916" stroke-width="1.2"/>
+
+    <!-- 4. Main Torso Body -->
+    <path d="M52 80 
+             C44 94 42 118 46 132 
+             C54 140 96 140 104 132 
+             C108 118 106 94 98 80 Z" 
+          fill="url(#monkeyFur)" 
+          stroke="#6B3916" 
+          stroke-width="1.5"/>
+
+    <!-- 5. Light Cream Belly Patch -->
+    <path d="M56 88 
+             C50 100 48 118 54 128 
+             C62 134 88 134 96 128 
+             C102 118 100 100 94 88 Z" 
+          fill="url(#monkeyFace)"/>
+
+    <!-- 6. Feet with Padded Soles & Toes -->
+    <!-- Left Foot -->
+    <g transform="translate(36, 132)">
+      <ellipse cx="8" cy="6" rx="8" ry="5.5" fill="url(#monkeyFur)" stroke="#6B3916" stroke-width="1"/>
+      <ellipse cx="8" cy="6" rx="5.5" ry="3.5" fill="url(#monkeyFace)"/>
+      <circle cx="3" cy="2" r="2.2" fill="url(#monkeyFace)"/>
+      <circle cx="8" cy="1.2" r="2.2" fill="url(#monkeyFace)"/>
+      <circle cx="13" cy="2" r="2.2" fill="url(#monkeyFace)"/>
+    </g>
+
+    <!-- Right Foot -->
+    <g transform="translate(98, 132)">
+      <ellipse cx="8" cy="6" rx="8" ry="5.5" fill="url(#monkeyFur)" stroke="#6B3916" stroke-width="1"/>
+      <ellipse cx="8" cy="6" rx="5.5" ry="3.5" fill="url(#monkeyFace)"/>
+      <circle cx="3" cy="2" r="2.2" fill="url(#monkeyFace)"/>
+      <circle cx="8" cy="1.2" r="2.2" fill="url(#monkeyFace)"/>
+      <circle cx="13" cy="2" r="2.2" fill="url(#monkeyFace)"/>
+    </g>
+
+    <!-- 7. Left Arm & Resting Paw -->
+    <path d="M46 88 C36 96 34 110 40 122" fill="none" stroke="url(#monkeyFur)" stroke-width="8.5" stroke-linecap="round"/>
+    <g transform="translate(34, 118)">
+      <ellipse cx="6" cy="6" rx="6" ry="5" fill="url(#monkeyFur)" stroke="#6B3916" stroke-width="1"/>
+      <ellipse cx="6" cy="6.5" rx="4.2" ry="3.2" fill="url(#monkeyFace)"/>
+    </g>
+
+    <!-- 8. Right Arm -->
+    <path d="M104 88 C112 96 110 108 102 116" fill="none" stroke="url(#monkeyFur)" stroke-width="8.5" stroke-linecap="round"/>
+
+    <!-- 9. Clean Curved Safari Banana -->
+    <g>
+      <!-- Banana Body -->
+      <path d="M106 90 
+               C92 98 84 114 86 130 
+               C88 136 94 138 98 135 
+               C106 130 114 116 114 102 
+               C114 94 111 88 106 90 Z" 
+            fill="url(#bananaPeel)" 
+            stroke="#B87B00" 
+            stroke-width="1.2" 
+            stroke-linejoin="round"/>
+      
+      <!-- Banana Center Spine Highlight -->
+      <path d="M104 92 C94 102 89 116 93 131" 
+            fill="none" 
+            stroke="#FFF59D" 
+            stroke-width="1.5" 
+            stroke-linecap="round" 
+            opacity="0.85"/>
+
+      <!-- Banana Top Stem -->
+      <path d="M106 90 L110 84" 
+            stroke="#5D4037" 
+            stroke-width="3" 
+            stroke-linecap="round"/>
+
+      <!-- Banana Bottom Tip -->
+      <path d="M92 133 L90 137" 
+            stroke="#558B2F" 
+            stroke-width="2.2" 
+            stroke-linecap="round"/>
+    </g>
+
+    <!-- 10. Right Paw (Holding the Banana) -->
+    <g transform="translate(92, 110)">
+      <ellipse cx="7" cy="6" rx="6.5" ry="5.5" fill="url(#monkeyFur)" stroke="#6B3916" stroke-width="1"/>
+      <ellipse cx="6.8" cy="6.2" rx="4.5" ry="3.5" fill="url(#monkeyFace)"/>
+      <circle cx="3.8" cy="4.2" r="1.5" fill="url(#monkeyFace)" stroke="#6B3916" stroke-width="0.6"/>
+      <circle cx="7.2" cy="3.5" r="1.5" fill="url(#monkeyFace)" stroke="#6B3916" stroke-width="0.6"/>
+      <circle cx="10.2" cy="4.2" r="1.5" fill="url(#monkeyFace)" stroke="#6B3916" stroke-width="0.6"/>
+    </g>
+
+    <!-- 11. Head & Face Layer (Drawn on top so chin cleanly overlays shoulders) -->
+    <circle cx="75" cy="56" r="33" fill="url(#monkeyFur)" stroke="#6B3916" stroke-width="1.5"/>
+
+    <!-- Face Heart/Oval Patch -->
+    <path d="M49 58
+             C49 38 62 36 75 48
+             C88 36 101 38 101 58
+             C101 78 88 84 75 84
+             C62 84 49 78 49 58 Z" 
+          fill="url(#monkeyFace)"/>
+
+    <!-- Blushing Cheeks -->
+    <circle cx="57" cy="68" r="5.5" fill="#FFA585" opacity="0.65"/>
+    <circle cx="93" cy="68" r="5.5" fill="#FFA585" opacity="0.65"/>
+
+    <!-- Big Sparkly Eyes -->
+    <circle cx="63" cy="55" r="5.2" fill="#2E1B0F"/>
+    <circle cx="87" cy="55" r="5.2" fill="#2E1B0F"/>
+    <!-- Catchlights -->
+    <circle cx="61.5" cy="53.5" r="1.8" fill="#FFFFFF"/>
+    <circle cx="85.5" cy="53.5" r="1.8" fill="#FFFFFF"/>
+    <circle cx="64.2" cy="56.8" r="0.8" fill="#FFFFFF"/>
+    <circle cx="88.2" cy="56.8" r="0.8" fill="#FFFFFF"/>
+
+    <!-- Cute Nose & Smile -->
+    <ellipse cx="75" cy="64" rx="4" ry="2.8" fill="#6B3916"/>
+    <path d="M67 69 Q75 76 83 69" fill="none" stroke="#3D200A" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
 </svg>

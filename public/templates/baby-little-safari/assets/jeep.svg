@@ -1,24 +1,185 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120">
-  <!-- toy safari jeep -->
-  <rect x="14" y="46" width="140" height="40" rx="10" fill="#D9823B" stroke="#B25E3A" stroke-width="3"/>
-  <path d="M40 46 L52 20 L108 20 L118 46 Z" fill="#E8A25E" stroke="#B25E3A" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="58" y="26" width="42" height="20" rx="4" fill="#BEE3E0" stroke="#B25E3A" stroke-width="2.5"/>
-  <!-- zebra stripes decal -->
-  <path d="M22 54 l10 24 M34 52 l10 26 M46 54 l8 22" stroke="#FDF3DC" stroke-width="5" stroke-linecap="round"/>
-  <!-- lights & bumper -->
-  <circle cx="152" cy="58" r="6" fill="#F2CE4B" stroke="#C9A227" stroke-width="2"/>
-  <rect x="8" y="76" width="164" height="9" rx="4.5" fill="#8C5A3A"/>
-  <!-- wheels -->
-  <g>
-    <circle cx="48" cy="92" r="19" fill="#4A4038"/>
-    <circle cx="48" cy="92" r="9" fill="#D8CDBB"/>
-    <circle cx="128" cy="92" r="19" fill="#4A4038"/>
-    <circle cx="128" cy="92" r="9" fill="#D8CDBB"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130">
+  <defs>
+    <!-- Body Terracotta Gradient -->
+    <linearGradient id="roverBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E88D44"/>
+      <stop offset="60%" stop-color="#C76620"/>
+      <stop offset="100%" stop-color="#9C470E"/>
+    </linearGradient>
+
+    <!-- Canvas Roof Gradient -->
+    <linearGradient id="roverRoof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8EE"/>
+      <stop offset="100%" stop-color="#DECCA6"/>
+    </linearGradient>
+
+    <!-- Glass Reflection Gradient -->
+    <linearGradient id="roverGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="50%" stop-color="#B3E5FC"/>
+      <stop offset="100%" stop-color="#81D4FA"/>
+    </linearGradient>
+
+    <!-- Rubber Tire Gradient -->
+    <radialGradient id="roverTire" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#4A423D"/>
+      <stop offset="70%" stop-color="#2D2723"/>
+      <stop offset="100%" stop-color="#1A1715"/>
+    </radialGradient>
+
+    <!-- Wheel Alloy Hub -->
+    <radialGradient id="roverRim" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#E0D7C8"/>
+      <stop offset="100%" stop-color="#A89B87"/>
+    </radialGradient>
+
+    <!-- Gear Duffel Gradient -->
+    <linearGradient id="gearRoll" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+
+    <!-- 3D Shadow -->
+    <filter id="roverShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1A120B" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#roverShadow)">
+    <!-- ============ REAR SPARE TIRE (LEFT) ============ -->
+    <g transform="translate(18, 70)">
+      <circle cx="0" cy="0" r="16" fill="url(#roverTire)" stroke="#1A1715" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="8" fill="url(#roverRim)"/>
+      <circle cx="0" cy="0" r="3" fill="#6D4C41"/>
+    </g>
+
+    <!-- ============ REAR AERIAL & PENNANT FLAG ============ -->
+    <line x1="36" y1="46" x2="36" y2="14" stroke="#6D4C41" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M36 14 L12 21 L36 29 Z" fill="#FF5722" stroke="#BF360C" stroke-width="1" stroke-linejoin="round"/>
+    <circle cx="36" cy="14" r="2.2" fill="#FFD54F"/>
+
+    <!-- ============ ROOFTOP EXPEDITION RACK & GEAR ============ -->
+    <!-- Metal Roof Rack Basket -->
+    <path d="M42 32 L116 32 L116 36 L42 36 Z" fill="#3E2723"/>
+    <line x1="50" y1="36" x2="50" y2="40" stroke="#3E2723" stroke-width="2.5"/>
+    <line x1="80" y1="36" x2="80" y2="40" stroke="#3E2723" stroke-width="2.5"/>
+    <line x1="108" y1="36" x2="108" y2="40" stroke="#3E2723" stroke-width="2.5"/>
+
+    <!-- Rolled Tent Canvas -->
+    <rect x="46" y="24" width="34" height="9" rx="4.5" fill="url(#gearRoll)" stroke="#2E7D32" stroke-width="1"/>
+    <line x1="55" y1="24" x2="55" y2="33" stroke="#1B5E20" stroke-width="1.5"/>
+    <line x1="71" y1="24" x2="71" y2="33" stroke="#1B5E20" stroke-width="1.5"/>
+
+    <!-- Adventure Supply Crate / Duffel -->
+    <rect x="84" y="22" width="26" height="11" rx="3" fill="#D7CCC8" stroke="#8D6E63" stroke-width="1.2"/>
+    <line x1="84" y1="27.5" x2="110" y2="27.5" stroke="#8D6E63" stroke-width="1"/>
+
+    <!-- ============ CABIN & WINDOWS ============ -->
+    <!-- Cabin Roof Shell -->
+    <path d="M38 40 
+             L114 40 
+             C120 40 126 44 130 52 
+             L136 64 
+             L34 64 
+             C34 50 34 44 38 40 Z" 
+          fill="url(#roverRoof)" 
+          stroke="#A88B5D" 
+          stroke-width="1.5"/>
+
+    <!-- Rear Cabin Window -->
+    <rect x="42" y="44" width="26" height="17" rx="3" fill="url(#roverGlass)" stroke="#78909C" stroke-width="1.2"/>
+    <path d="M46 44 L60 61" stroke="#FFFFFF" stroke-width="1.8" opacity="0.65" stroke-linecap="round"/>
+
+    <!-- Middle Door Window -->
+    <rect x="73" y="44" width="28" height="17" rx="3" fill="url(#roverGlass)" stroke="#78909C" stroke-width="1.2"/>
+    <path d="M78 44 L92 61" stroke="#FFFFFF" stroke-width="1.8" opacity="0.65" stroke-linecap="round"/>
+
+    <!-- Front Slanted Windshield -->
+    <path d="M106 44 L114 44 C118 44 123 48 126 53 L131 61 L106 61 Z" fill="url(#roverGlass)" stroke="#78909C" stroke-width="1.2"/>
+    <path d="M112 45 L124 59" stroke="#FFFFFF" stroke-width="1.8" opacity="0.75" stroke-linecap="round"/>
+
+    <!-- ============ LOWER BODY & HOOD ============ -->
+    <!-- Main Body Hull -->
+    <path d="M26 64 
+             L136 64 
+             L170 65 
+             C176 65 178 70 178 76 
+             L178 88 
+             C178 92 174 94 170 94 
+             L26 94 
+             C22 94 20 90 20 86 
+             L20 70 
+             C20 66 22 64 26 64 Z" 
+          fill="url(#roverBody)" 
+          stroke="#7A3508" 
+          stroke-width="1.8"/>
+
+    <!-- Front Hood Slope -->
+    <path d="M136 64 L170 65 C176 65 178 68 178 72 L136 72 Z" fill="#FFA726" opacity="0.35"/>
+
+    <!-- Zebra Stripes Decal -->
+    <g stroke="#FFF8E7" stroke-width="4.5" stroke-linecap="round" opacity="0.9">
+      <line x1="36" y1="70" x2="46" y2="88"/>
+      <line x1="50" y1="68" x2="60" y2="88"/>
+      <line x1="94" y1="68" x2="104" y2="88"/>
+      <line x1="108" y1="70" x2="118" y2="88"/>
+    </g>
+
+    <!-- Door Outline & Handle -->
+    <path d="M70 64 L70 91 M104 64 L104 91" fill="none" stroke="#6D3208" stroke-width="1.5"/>
+    <rect x="74" y="72" width="7" height="2.5" rx="1.2" fill="#2D2723"/>
+
+    <!-- Side Wing Mirror -->
+    <rect x="124" y="60" width="5" height="9" rx="2" fill="#2D2723"/>
+    <line x1="124" y1="66" x2="120" y2="67" stroke="#2D2723" stroke-width="2"/>
+
+    <!-- ============ FRONT LIGHTS & BULLBAR ============ -->
+    <!-- Round Headlight (Glowing Sun Gold) -->
+    <circle cx="177" cy="74" r="6.5" fill="#FFE082" stroke="#FFB300" stroke-width="1.5"/>
+    <circle cx="177" cy="74" r="3.5" fill="#FFFFFF"/>
+
+    <!-- Amber Indicator Turn Signal -->
+    <rect x="175" y="82" width="3" height="4" rx="1" fill="#FF9800"/>
+
+    <!-- Heavy Duty Bullbar & Bumper -->
+    <path d="M174 80 L186 80 C188 80 190 82 190 85 L190 91 C190 94 188 95 186 95 L172 95" fill="none" stroke="#37474F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- ============ WHEEL ARCHES & 4X4 TIRES ============ -->
+    <!-- Black Fender Flares -->
+    <path d="M42 94 C42 80 78 80 78 94" fill="none" stroke="#2D2723" stroke-width="6" stroke-linecap="round"/>
+    <path d="M124 94 C124 80 160 80 160 94" fill="none" stroke="#2D2723" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Rear Wheel -->
+    <g transform="translate(60, 96)">
+      <!-- Outer Rugged Tire with Tread Notches -->
+      <circle cx="0" cy="0" r="20" fill="url(#roverTire)" stroke="#1A1715" stroke-width="1.5"/>
+      <!-- Alloy Hub -->
+      <circle cx="0" cy="0" r="10" fill="url(#roverRim)"/>
+      <!-- Center Hubcap -->
+      <circle cx="0" cy="0" r="4.5" fill="#4E342E"/>
+      <!-- Golden Lug Nuts -->
+      <circle cx="0" cy="-6.5" r="1.2" fill="#FFD54F"/>
+      <circle cx="6.2" cy="-2" r="1.2" fill="#FFD54F"/>
+      <circle cx="3.8" cy="5.2" r="1.2" fill="#FFD54F"/>
+      <circle cx="-3.8" cy="5.2" r="1.2" fill="#FFD54F"/>
+      <circle cx="-6.2" cy="-2" r="1.2" fill="#FFD54F"/>
+    </g>
+
+    <!-- Front Wheel -->
+    <g transform="translate(142, 96)">
+      <!-- Outer Rugged Tire with Tread Notches -->
+      <circle cx="0" cy="0" r="20" fill="url(#roverTire)" stroke="#1A1715" stroke-width="1.5"/>
+      <!-- Alloy Hub -->
+      <circle cx="0" cy="0" r="10" fill="url(#roverRim)"/>
+      <!-- Center Hubcap -->
+      <circle cx="0" cy="0" r="4.5" fill="#4E342E"/>
+      <!-- Golden Lug Nuts -->
+      <circle cx="0" cy="-6.5" r="1.2" fill="#FFD54F"/>
+      <circle cx="6.2" cy="-2" r="1.2" fill="#FFD54F"/>
+      <circle cx="3.8" cy="5.2" r="1.2" fill="#FFD54F"/>
+      <circle cx="-3.8" cy="5.2" r="1.2" fill="#FFD54F"/>
+      <circle cx="-6.2" cy="-2" r="1.2" fill="#FFD54F"/>
+    </g>
   </g>
-  <!-- flag -->
-  <line x1="132" y1="20" x2="132" y2="46" stroke="#8C5A3A" stroke-width="3"/>
-  <path d="M132 20 L154 26 L132 33 Z" fill="#E36588"/>
-  <!-- spare tire -->
-  <circle cx="160" cy="70" r="11" fill="#4A4038"/>
-  <circle cx="160" cy="70" r="5" fill="#D8CDBB"/>
 </svg>

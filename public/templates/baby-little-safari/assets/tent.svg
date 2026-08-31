@@ -1,15 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140">
-  <!-- safari tent -->
-  <path d="M85 10 L10 128 L160 128 Z" fill="#E8B25E" stroke="#B2803A" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M85 10 L85 128" stroke="#B2803A" stroke-width="3"/>
-  <!-- stripes -->
-  <path d="M60 48 L38 128 M110 48 L132 128" stroke="#D9823B" stroke-width="10"/>
-  <!-- door -->
-  <path d="M85 52 L60 128 L85 128 Z" fill="#8C5A3A"/>
-  <path d="M85 52 L110 128 L85 128 Z" fill="#6B4429"/>
-  <!-- flag -->
-  <line x1="85" y1="10" x2="85" y2="-2" stroke="#8C5A3A" stroke-width="3"/>
-  <path d="M85 -2 L106 4 L85 11 Z" fill="#6FA05A"/>
-  <!-- ground -->
-  <line x1="2" y1="130" x2="168" y2="130" stroke="#8C5A3A" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 160">
+  <defs>
+    <!-- Canvas Roof Gradients -->
+    <linearGradient id="tentOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBF2E3"/>
+      <stop offset="45%" stop-color="#E5C799"/>
+      <stop offset="100%" stop-color="#BA955C"/>
+    </linearGradient>
+
+    <linearGradient id="tentSide" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DEBE8B"/>
+      <stop offset="60%" stop-color="#A88049"/>
+      <stop offset="100%" stop-color="#734F20"/>
+    </linearGradient>
+
+    <!-- Timber Pole Gradient -->
+    <linearGradient id="tentTimber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C6236"/>
+      <stop offset="60%" stop-color="#6E3E1A"/>
+      <stop offset="100%" stop-color="#4A260C"/>
+    </linearGradient>
+
+    <!-- Interior Glow Gradient -->
+    <radialGradient id="tentGlow" cx="50%" cy="80%" r="70%">
+      <stop offset="0%" stop-color="#FFF9C4" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#FFD54F" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#FF9800" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#3E200C" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Ground Mound Gradient -->
+    <linearGradient id="campGround" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#689F38"/>
+      <stop offset="100%" stop-color="#33691E"/>
+    </linearGradient>
+
+    <!-- Brass Lantern -->
+    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="60%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#B26A00"/>
+    </linearGradient>
+
+    <!-- 3D Shadow -->
+    <filter id="tentShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#1B3310" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#tentShadow)">
+    <!-- ============ GRASSY GROUND MOUND ============ -->
+    <ellipse cx="95" cy="148" rx="86" ry="9" fill="url(#campGround)"/>
+    <!-- Mini Grass Sprigs -->
+    <path d="M26 146 Q24 138 20 136 M26 146 Q28 136 32 134 M160 146 Q158 136 154 134 M160 146 Q162 136 166 136" fill="none" stroke="#8BC34A" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- ============ GUY ROPES & PEGS ============ -->
+    <!-- Left Guy Rope -->
+    <line x1="62" y1="92" x2="16" y2="146" stroke="#D7CCC8" stroke-width="1.8"/>
+    <line x1="16" y1="142" x2="16" y2="152" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Right Guy Rope -->
+    <line x1="128" y1="92" x2="174" y2="146" stroke="#D7CCC8" stroke-width="1.8"/>
+    <line x1="174" y1="142" x2="174" y2="152" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- ============ CROSSED TIMBER A-FRAME ============ -->
+    <!-- Left Pole -->
+    <line x1="95" y1="22" x2="38" y2="148" stroke="url(#tentTimber)" stroke-width="7" stroke-linecap="round"/>
+    <!-- Right Pole -->
+    <line x1="95" y1="22" x2="152" y2="148" stroke="url(#tentTimber)" stroke-width="7" stroke-linecap="round"/>
+    <!-- Crossed Apex Horns -->
+    <line x1="88" y1="12" x2="98" y2="28" stroke="url(#tentTimber)" stroke-width="6" stroke-linecap="round"/>
+    <line x1="102" y1="12" x2="92" y2="28" stroke="url(#tentTimber)" stroke-width="6" stroke-linecap="round"/>
+    <!-- Ridge Rope Lashing -->
+    <rect x="91" y="20" width="8" height="6" rx="2" fill="#D7CCC8" stroke="#8D6E63" stroke-width="1"/>
+
+    <!-- ============ TENT INTERIOR & GLOW ============ -->
+    <!-- Dark Interior Cavity -->
+    <polygon points="95,30 48,145 142,145" fill="#2C1608"/>
+    <!-- Warm Radiant Lantern Glow from Inside -->
+    <polygon points="95,30 48,145 142,145" fill="url(#tentGlow)"/>
+
+    <!-- ============ DRAPED CANVAS CANOPY ============ -->
+    <!-- Left Outer Canvas Slope -->
+    <path d="M95 26 L38 145 L62 145 L95 26 Z" fill="url(#tentSide)" stroke="#634116" stroke-width="1"/>
+
+    <!-- Right Outer Canvas Slope -->
+    <path d="M95 26 L152 145 L128 145 L95 26 Z" fill="url(#tentOuter)" stroke="#634116" stroke-width="1"/>
+
+    <!-- Left Draped Entrance Flap (Rolled Open) -->
+    <path d="M95 28 
+             C82 65 65 105 52 145 
+             C65 145 74 135 78 118 
+             C85 88 92 55 95 28 Z" 
+          fill="url(#tentSide)" 
+          stroke="#5D3A13" 
+          stroke-width="1.2"/>
+    <!-- Leather Tie Strap on Left Flap -->
+    <rect x="66" y="98" width="10" height="3" rx="1.5" fill="#3E2723" transform="rotate(-25 66 98)"/>
+
+    <!-- Right Draped Entrance Flap (Rolled Open) -->
+    <path d="M95 28 
+             C108 65 125 105 138 145 
+             C125 145 116 135 112 118 
+             C105 88 98 55 95 28 Z" 
+          fill="url(#tentOuter)" 
+          stroke="#5D3A13" 
+          stroke-width="1.2"/>
+    <!-- Leather Tie Strap on Right Flap -->
+    <rect x="114" y="98" width="10" height="3" rx="1.5" fill="#3E2723" transform="rotate(25 114 98)"/>
+
+    <!-- Canvas Seam Stitching Accents -->
+    <path d="M95 32 L46 142 M95 32 L144 142" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+
+    <!-- ============ HANGING SAFARI OIL LANTERN ============ -->
+    <!-- Hanging Wire -->
+    <line x1="95" y1="26" x2="95" y2="58" stroke="#3E2723" stroke-width="1.5"/>
+
+    <!-- Lantern Glow Halo -->
+    <circle cx="95" cy="72" r="14" fill="#FFE082" opacity="0.45"/>
+
+    <!-- Lantern Body -->
+    <g transform="translate(95, 72)">
+      <!-- Brass Top Hood -->
+      <path d="M-6 -8 L6 -8 L4 -12 L-4 -12 Z" fill="url(#brassGrad)" stroke="#6D4C41" stroke-width="0.8"/>
+      <circle cx="0" cy="-14" r="2.5" fill="none" stroke="url(#brassGrad)" stroke-width="1.2"/> <!-- Ring Handle -->
+
+      <!-- Glass Chimney with Flame -->
+      <rect x="-5" y="-8" width="10" height="12" rx="2" fill="#FFFDE7" stroke="#FFE082" stroke-width="1"/>
+      <ellipse cx="0" cy="-2" rx="2" ry="3" fill="#FF6F00"/>
+      <ellipse cx="0" cy="-2" rx="1" ry="1.8" fill="#FFFFFF"/>
+
+      <!-- Brass Base -->
+      <rect x="-6" y="4" width="12" height="5" rx="1.5" fill="url(#brassGrad)" stroke="#6D4C41" stroke-width="0.8"/>
+    </g>
+
+    <!-- ============ APEX PENNANT FLAG ============ -->
+    <line x1="95" y1="14" x2="95" y2="-4" stroke="#5D4037" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M95 -4 L122 3 L95 10 Z" fill="#FF5722" stroke="#BF360C" stroke-width="1" stroke-linejoin="round"/>
+    <circle cx="95" cy="-4" r="2.2" fill="#FFD54F"/>
+  </g>
 </svg>

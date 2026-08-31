@@ -1,12 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 220">
-  <!-- hanging jungle vine -->
-  <path d="M30 0 Q18 40 32 80 Q44 120 28 160 Q18 195 34 218" fill="none" stroke="#5C8A4E" stroke-width="5" stroke-linecap="round"/>
-  <g fill="#6FA05A" stroke="#4E7A3F" stroke-width="2" stroke-linejoin="round">
-    <path d="M26 30 Q6 26 8 44 Q22 48 26 30 Z"/>
-    <path d="M34 66 Q54 62 52 80 Q38 84 34 66 Z"/>
-    <path d="M32 110 Q12 106 14 124 Q28 128 32 110 Z"/>
-    <path d="M28 150 Q48 146 46 164 Q32 168 28 150 Z"/>
-    <path d="M32 190 Q12 186 14 204 Q28 208 32 190 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 300">
+  <defs>
+    <linearGradient id="vineStem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#224718"/>
+      <stop offset="50%" stop-color="#3D752E"/>
+      <stop offset="100%" stop-color="#28531E"/>
+    </linearGradient>
+
+    <linearGradient id="vineLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6DB54E"/>
+      <stop offset="60%" stop-color="#417D2D"/>
+      <stop offset="100%" stop-color="#224816"/>
+    </linearGradient>
+
+    <linearGradient id="vineLeafLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8CE06B" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#417D2D" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="petalMain" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFA0B8"/>
+      <stop offset="45%" stop-color="#F0587F"/>
+      <stop offset="100%" stop-color="#BA1E48"/>
+    </linearGradient>
+
+    <linearGradient id="petalCenter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+
+    <filter id="vineShadow" x="-15%" y="-5%" width="130%" height="110%">
+      <feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#0B1A08" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#vineShadow)">
+    <!-- Winding woody vine stem -->
+    <path d="M50 0 
+             C35 40 28 80 48 115 
+             C65 145 62 185 42 220 
+             C32 238 42 255 48 265" 
+          stroke="url(#vineStem)" 
+          stroke-width="4.5" 
+          stroke-linecap="round" 
+          fill="none"/>
+
+    <!-- Leaf 1 (Left, Top) -->
+    <g transform="translate(42, 35) rotate(-35)">
+      <!-- Petiole stalk -->
+      <path d="M0 0 Q-8 2 -16 6" stroke="#3D752E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Leaf blade -->
+      <path d="M-16 6 C-28 -4 -42 -2 -50 10 C-46 22 -32 24 -16 6 Z" fill="url(#vineLeaf)"/>
+      <path d="M-16 6 C-28 -4 -42 -2 -50 10 C-40 4 -28 6 -16 6 Z" fill="url(#vineLeafLight)"/>
+      <path d="M-16 6 Q-32 8 -50 10" stroke="#8CE06B" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- Leaf 2 (Right, Top-Mid) -->
+    <g transform="translate(42, 75) rotate(25)">
+      <path d="M0 0 Q8 2 16 5" stroke="#3D752E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M16 5 C28 -5 42 -3 52 8 C48 20 34 22 16 5 Z" fill="url(#vineLeaf)"/>
+      <path d="M16 5 C28 -5 42 -3 52 8 C42 3 30 5 16 5 Z" fill="url(#vineLeafLight)"/>
+      <path d="M16 5 Q32 7 52 8" stroke="#8CE06B" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- Leaf 3 (Left, Mid) -->
+    <g transform="translate(48, 120) rotate(-40)">
+      <path d="M0 0 Q-8 2 -18 6" stroke="#3D752E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M-18 6 C-30 -5 -45 -3 -54 9 C-50 22 -35 24 -18 6 Z" fill="url(#vineLeaf)"/>
+      <path d="M-18 6 C-30 -5 -45 -3 -54 9 C-44 3 -30 5 -18 6 Z" fill="url(#vineLeafLight)"/>
+      <path d="M-18 6 Q-34 8 -54 9" stroke="#8CE06B" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- Leaf 4 (Right, Mid-Low) -->
+    <g transform="translate(56, 165) rotate(35)">
+      <path d="M0 0 Q8 2 16 6" stroke="#3D752E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M16 6 C28 -4 44 -2 52 10 C48 22 32 24 16 6 Z" fill="url(#vineLeaf)"/>
+      <path d="M16 6 C28 -4 44 -2 52 10 C42 4 30 6 16 6 Z" fill="url(#vineLeafLight)"/>
+      <path d="M16 6 Q32 8 52 10" stroke="#8CE06B" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- Leaf 5 (Left, Low) -->
+    <g transform="translate(44, 210) rotate(-30)">
+      <path d="M0 0 Q-8 2 -16 5" stroke="#3D752E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M-16 5 C-26 -4 -38 -2 -46 8 C-42 19 -30 21 -16 5 Z" fill="url(#vineLeaf)"/>
+      <path d="M-16 5 C-26 -4 -38 -2 -46 8 C-36 3 -26 5 -16 5 Z" fill="url(#vineLeafLight)"/>
+      <path d="M-16 5 Q-30 7 -46 8" stroke="#8CE06B" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- Leaf 6 (Right, Just above flower) -->
+    <g transform="translate(42, 245) rotate(20)">
+      <path d="M0 0 Q6 2 12 4" stroke="#3D752E" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M12 4 C20 -3 32 -1 38 6 C35 15 24 16 12 4 Z" fill="url(#vineLeaf)"/>
+      <path d="M12 4 C20 -3 32 -1 38 6 C30 2 22 4 12 4 Z" fill="url(#vineLeafLight)"/>
+      <path d="M12 4 Q24 5 38 6" stroke="#8CE06B" stroke-width="1" fill="none" opacity="0.8"/>
+    </g>
+
+    <!-- Green Calyx holding the flower -->
+    <path d="M44 260 C42 268 40 272 48 274 C56 272 54 268 52 260 Z" fill="#2D5B20"/>
+
+    <!-- Tropical Orchid / Jungle Flower at the bottom -->
+    <g transform="translate(48, 274)">
+      <!-- Petal Top-Left -->
+      <path d="M0 0 C-10 -8 -18 -4 -20 6 C-21 16 -12 18 0 5 Z" fill="url(#petalMain)"/>
+      <!-- Petal Top-Right -->
+      <path d="M0 0 C10 -8 18 -4 20 6 C21 16 12 18 0 5 Z" fill="url(#petalMain)"/>
+      <!-- Petal Bottom-Left -->
+      <path d="M0 0 C-12 6 -16 18 -8 24 C0 26 6 18 0 4 Z" fill="url(#petalMain)"/>
+      <!-- Petal Bottom-Right -->
+      <path d="M0 0 C12 6 16 18 8 24 C0 26 -6 18 0 4 Z" fill="url(#petalMain)"/>
+      <!-- Center Lower Petal (Lip) -->
+      <path d="M0 0 C-6 8 -8 22 0 28 C8 22 6 8 0 0 Z" fill="#E83E6C"/>
+      <path d="M0 2 C-4 8 -5 18 0 23 C5 18 4 8 0 2 Z" fill="#FFA5BE" opacity="0.6"/>
+
+      <!-- Golden Stamen Center -->
+      <circle cx="0" cy="5" r="4.5" fill="url(#petalCenter)" stroke="#E65100" stroke-width="0.8"/>
+      <!-- Delicate pollen dots -->
+      <circle cx="-1.5" cy="4" r="1" fill="#FFF8E1"/>
+      <circle cx="1.5" cy="4" r="1" fill="#FFF8E1"/>
+      <circle cx="0" cy="6.5" r="1" fill="#FFF8E1"/>
+    </g>
   </g>
-  <circle cx="36" cy="216" r="6" fill="#E36588" stroke="#C74B70" stroke-width="2"/>
 </svg>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leo's Little Safari — First Birthday 🦁</title>
+  <title>Leo's Little Safari — First Birthday</title>
   <meta name="description" content="Leo is turning ONE — join the little safari adventure!">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,11 +28,20 @@
       <img src="assets/lion.svg" alt="Lion cub" class="op-lion">
       <p class="op-roar">ROARRR! An adventure awaits…</p>
       <h1 class="op-title"><span>Leo's</span> <span>Little</span> <span>Safari</span></h1>
-      <p class="op-sub">our cub is turning ONE 🦁</p>
-      <button class="op-rope" id="enterBtn">
-        <span class="rope-line"></span>
-        <span class="rope-tag">Pull to enter the jungle</span>
-      </button>
+      <div class="op-rope-wrap" id="enterBtn" role="button" aria-label="Pull to enter the jungle" tabindex="0">
+        <div class="rope-line">
+          <div class="rope-texture"></div>
+          <div class="rope-knot"></div>
+        </div>
+        <div class="rope-tag">
+          <div class="tag-rivet tl"></div>
+          <div class="tag-rivet tr"></div>
+          <div class="tag-rivet bl"></div>
+          <div class="tag-rivet br"></div>
+          <span class="tag-text">PULL TO ENTER</span>
+          <span class="tag-sub">THE JUNGLE <span class="tag-arrow">↓</span></span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -51,7 +60,42 @@
     <a href="#rsvp" data-sec="rsvp" title="RSVP"></a>
   </aside>
 
-  <button class="music-fab hidden" id="musicBtn" aria-label="Toggle music">🥁</button>
+  <button class="music-fab hidden" id="musicBtn" aria-label="Toggle music">
+    <svg class="playable-drum" viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- Drum Base (Stays steady) -->
+      <g class="drum-base">
+        <!-- Barrel bottom & shadow -->
+        <ellipse cx="70" cy="88" rx="50" ry="17" fill="#8C4424"/>
+        <!-- Main drum body -->
+        <rect x="20" y="38" width="100" height="50" fill="#E36588"/>
+        <!-- Bottom rim shadow overlay -->
+        <ellipse cx="70" cy="88" rx="50" ry="17" fill="#8C4424" opacity="0.35"/>
+        <!-- Drumhead surface -->
+        <ellipse cx="70" cy="38" rx="50" ry="17" fill="#FDF3DC" stroke="#8C4424" stroke-width="3.5"/>
+        <!-- Golden zigzag tension lacing -->
+        <path d="M24 45 L47 82 L70 45 L93 82 L116 45" fill="none" stroke="#F2CE4B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Tension pegs -->
+        <g fill="#6B341B">
+          <circle cx="24" cy="45" r="4"/><circle cx="70" cy="45" r="4"/><circle cx="116" cy="45" r="4"/>
+          <circle cx="47" cy="82" r="4"/><circle cx="93" cy="82" r="4"/>
+        </g>
+      </g>
+
+      <!-- Left Drumstick (Pivots from top-left, strikes drumhead) -->
+      <g class="drum-stick stick-left">
+        <line x1="42" y1="35" x2="16" y2="7" stroke="#6B341B" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="14" cy="6" r="6.5" fill="#FFA559" stroke="#8C4424" stroke-width="2"/>
+        <circle cx="44" cy="37" r="4" fill="#FFA559"/>
+      </g>
+
+      <!-- Right Drumstick (Pivots from top-right, strikes drumhead) -->
+      <g class="drum-stick stick-right">
+        <line x1="98" y1="35" x2="124" y2="7" stroke="#6B341B" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="126" cy="6" r="6.5" fill="#FFA559" stroke="#8C4424" stroke-width="2"/>
+        <circle cx="96" cy="37" r="4" fill="#FFA559"/>
+      </g>
+    </svg>
+  </button>
 
   <main id="site" class="site hidden">
 
@@ -67,10 +111,10 @@
           <img src="assets/img1.jpg" alt="Baby Leo giggling with mama" class="arch-img">
           <img src="assets/monkey.svg" alt="Monkey on a vine" class="arch-monkey">
         </div>
-        <p class="hero-eyebrow">🌿 wild one alert 🌿</p>
+        <p class="hero-eyebrow">wild one alert</p>
         <h1 class="hero-title">LEO IS TURNING <span class="one">ONE</span></h1>
         <p class="hero-date">Saturday · 14 November 2026 · 10:30 AM</p>
-        <a href="#rsvp" class="btn-safari">Join the expedition 🧭</a>
+        <a href="#rsvp" class="btn-safari">Join the expedition</a>
       </div>
       <div class="zigzag"></div>
     </header>
@@ -78,14 +122,14 @@
     <!-- marquee -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track" id="marqueeTrack">
-        <span>🦁 ROAR! LEO IS ONE · 🐒 JUNGLE PARTY · 🦋 14 NOV 2026 · 🌿 WILD MEADOWS FARMSTEAD · </span><span>🦁 ROAR! LEO IS ONE · 🐒 JUNGLE PARTY · 🦋 14 NOV 2026 · 🌿 WILD MEADOWS FARMSTEAD · </span>
+        <span>ROAR! LEO IS ONE · JUNGLE PARTY · 14 NOV 2026 · WILD MEADOWS FARMSTEAD · </span><span>ROAR! LEO IS ONE · JUNGLE PARTY · 14 NOV 2026 · WILD MEADOWS FARMSTEAD · </span>
       </div>
     </div>
 
     <!-- Countdown: flip cards -->
     <section class="countdown" id="countdown">
       <h2 class="h2 rv">The safari starts in…</h2>
-      <p class="sub rv">pack your binoculars 🔭</p>
+      <p class="sub rv">pack your binoculars</p>
       <div class="flips rv" id="flips">
         <div class="flip"><div class="flip-card" id="fDays"><span>0</span></div><label>days</label></div>
         <div class="flip"><div class="flip-card" id="fHours"><span>0</span></div><label>hours</label></div>
@@ -118,30 +162,30 @@
     <!-- Trail map schedule -->
     <section class="trail" id="trail">
       <h2 class="h2 rv">The Expedition Trail</h2>
-      <p class="sub rv">follow the paw prints 🐾</p>
+      <p class="sub rv">follow the paw prints</p>
       <div class="trail-map">
         <img src="assets/paw.svg" alt="" class="trail-paw tp1">
         <img src="assets/paw.svg" alt="" class="trail-paw tp2">
         <img src="assets/paw.svg" alt="" class="trail-paw tp3">
         <div class="stop rv-left">
           <span class="stop-time">10:30</span>
-          <div><h3>🎪 Base camp opens</h3><p>Safari hats &amp; face painting for every cub</p></div>
+          <div><h3>Base camp opens</h3><p>Safari hats &amp; face painting for every cub</p></div>
         </div>
         <div class="stop rv-right">
           <span class="stop-time">11:15</span>
-          <div><h3>🥁 Jungle drum circle</h3><p>Little drummers welcome — bring your rhythm</p></div>
+          <div><h3>Jungle drum circle</h3><p>Little drummers welcome — bring your rhythm</p></div>
         </div>
         <div class="stop rv-left">
           <span class="stop-time">12:00</span>
-          <div><h3>🎂 The great cake hunt</h3><p>One candle, one roar, one giant smash</p></div>
+          <div><h3>The great cake hunt</h3><p>One candle, one roar, one giant smash</p></div>
         </div>
         <div class="stop rv-right">
           <span class="stop-time">12:45</span>
-          <div><h3>🍌 Feast in the wild</h3><p>Jungle brunch buffet + baby-friendly bites</p></div>
+          <div><h3>Feast in the wild</h3><p>Jungle brunch buffet + baby-friendly bites</p></div>
         </div>
         <div class="stop rv-left">
           <span class="stop-time">13:30</span>
-          <div><h3>🫧 Bubble stampede</h3><p>A goodbye parade of a million bubbles</p></div>
+          <div><h3>Bubble stampede</h3><p>A goodbye parade of a million bubbles</p></div>
         </div>
       </div>
       <img src="assets/jeep.svg" alt="Toy safari jeep" class="trail-jeep rv">
@@ -157,7 +201,7 @@
         <figure class="arch-photo rv-tilt"><img src="assets/img4.jpg" alt="Cozy scout"><figcaption>cozy scout</figcaption></figure>
         <figure class="arch-photo tall rv-tilt"><img src="assets/img5.jpg" alt="Story time with dad"><figcaption>map reading w/ dad</figcaption></figure>
         <figure class="arch-photo rv-tilt"><img src="assets/img6.jpg" alt="Family tea break"><figcaption>camp breakfast</figcaption></figure>
-        <figure class="arch-photo badge rv-tilt"><img src="assets/hippo.svg" alt="Party hippo" class="badge-img"><figcaption>you're next! 📸</figcaption></figure>
+        <figure class="arch-photo badge rv-tilt"><img src="assets/hippo.svg" alt="Party hippo" class="badge-img"><figcaption>you're next!</figcaption></figure>
       </div>
     </section>
 
@@ -167,11 +211,25 @@
       <div class="camp-grid">
         <div class="signpost rv-left">
           <img src="assets/tent.svg" alt="Safari tent" class="sign-tent">
-          <div class="plank"><span>WHEN</span>Sat, 14 Nov 2026 · 10:30 AM</div>
-          <div class="plank"><span>WHERE</span>Wild Meadows Farmstead, Whitefield, Bengaluru</div>
-          <div class="plank"><span>WEAR</span>Safari khakis, animal prints &amp; sun hats</div>
-          <div class="plank"><span>BRING</span>Your wildest dance moves (no gifts, hugs only!)</div>
-          <a class="btn-safari" href="https://www.google.com/maps/search/?api=1&query=Whitefield+Bengaluru" target="_blank" rel="noopener">Open trail map 🗺️</a>
+          <div class="planks-wrap">
+            <div class="plank">
+              <span class="plank-tag">📅 WHEN</span>
+              <p class="plank-val">Sat, 14 Nov 2026 · 10:30 AM</p>
+            </div>
+            <div class="plank">
+              <span class="plank-tag">📍 WHERE</span>
+              <p class="plank-val">Wild Meadows Farmstead, Whitefield, Bengaluru</p>
+            </div>
+            <div class="plank">
+              <span class="plank-tag">🧢 WEAR</span>
+              <p class="plank-val">Safari khakis, animal prints &amp; sun hats</p>
+            </div>
+            <div class="plank">
+              <span class="plank-tag">🦁 BRING</span>
+              <p class="plank-val">Your wildest dance moves (no gifts, hugs only!)</p>
+            </div>
+          </div>
+          <a class="btn-safari" href="https://www.google.com/maps/search/?api=1&query=Whitefield+Bengaluru" target="_blank" rel="noopener">Open trail map</a>
         </div>
         <div class="camp-map rv-right">
           <iframe title="Venue map" src="https://www.google.com/maps?q=Whitefield%20Bengaluru&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -182,11 +240,11 @@
     <!-- Wishes: leaf wall -->
     <section class="wishes" id="wishes">
       <h2 class="h2 rv">Leave a Roar for Leo</h2>
-      <p class="sub rv">your wish grows on our jungle wall 🌱</p>
+      <p class="sub rv">your wish grows on our jungle wall</p>
       <form class="wish-form rv" id="wishForm">
         <input type="text" id="wishName" placeholder="Your name" maxlength="30" required>
         <input type="text" id="wishText" placeholder="A wild wish for Leo…" maxlength="120" required>
-        <button type="submit" class="btn-safari">Plant it 🌿</button>
+        <button type="submit" class="btn-safari">Plant it</button>
       </form>
       <div class="leaf-wall" id="leafWall">
         <div class="leaf-note"><p>"Grow wild and wonderful, little lion!"</p><span>— Grandpa Ravi</span></div>
@@ -212,16 +270,16 @@
           <div class="pass-row">
             <select name="attending" required>
               <option value="" disabled selected>Joining the expedition?</option>
-              <option value="yes">Packing my bags! 🎒</option>
-              <option value="no">Lost in another jungle 🙈</option>
+              <option value="yes">Packing my bags!</option>
+              <option value="no">Lost in another jungle</option>
             </select>
             <input type="number" name="guests" placeholder="Party size" min="1" max="10">
           </div>
           <textarea name="note" rows="3" placeholder="Field notes (allergies, high-chair, nap times…)"></textarea>
-          <button type="submit" class="btn-safari wide">Stamp my passport 🐾</button>
+          <button type="submit" class="btn-safari wide">Stamp my passport</button>
         </div>
       </form>
-      <p class="rsvp-done hidden" id="rsvpDone">🐾 Stamped! See you in the wild, explorer!</p>
+      <p class="rsvp-done hidden" id="rsvpDone">Stamped! See you in the wild, explorer!</p>
     </section>
 
     <footer class="footer">
@@ -229,7 +287,7 @@
         <img src="assets/jeep.svg" alt="Safari jeep driving" class="road-jeep">
       </div>
       <p class="foot-line">See you in the jungle!</p>
-      <p class="foot-sub">With love &amp; roars — Arjun, Priya &amp; cub Leo 🦁</p>
+      <p class="foot-sub">With love &amp; roars — Arjun, Priya &amp; cub Leo <img src="assets/lion.svg" alt="Lion" class="inline-lion-svg"></p>
     </footer>
   </main>
 

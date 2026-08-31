@@ -1,16 +1,82 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 110">
-  <!-- explorer binoculars -->
-  <rect x="62" y="30" width="26" height="18" rx="6" fill="#D9823B" stroke="#B25E3A" stroke-width="3"/>
-  <g stroke="#B25E3A" stroke-width="3.5">
-    <rect x="14" y="18" width="44" height="76" rx="20" fill="#E8A25E"/>
-    <rect x="92" y="18" width="44" height="76" rx="20" fill="#E8A25E"/>
+  <defs>
+    <!-- Jungle Green Armor Gradient -->
+    <linearGradient id="binoBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#558B2F"/>
+      <stop offset="50%" stop-color="#33691E"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+
+    <!-- Brushed Brass Gradient -->
+    <linearGradient id="brassGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="40%" stop-color="#FFD54F"/>
+      <stop offset="80%" stop-color="#FFA000"/>
+      <stop offset="100%" stop-color="#B26A00"/>
+    </linearGradient>
+
+    <!-- Crystal Optical Lens Gradient -->
+    <radialGradient id="lensGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="50%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#0277BD"/>
+    </radialGradient>
+
+    <!-- 3D Shadow -->
+    <filter id="binoShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#1A2E0F" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#binoShadow)">
+    <!-- Braided Leather Neck Strap -->
+    <path d="M22 46 C6 62 10 82 24 92" fill="none" stroke="#795548" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Center Focus Bridge & Dial -->
+    <rect x="62" y="32" width="26" height="22" rx="4" fill="url(#brassGrad2)" stroke="#8C6228" stroke-width="1"/>
+    <!-- Focus Knurled Knob -->
+    <rect x="68" y="24" width="14" height="10" rx="2" fill="#2E4F20" stroke="url(#brassGrad2)" stroke-width="1.2"/>
+    <line x1="72" y1="24" x2="72" y2="34" stroke="#FFE082" stroke-width="1"/>
+    <line x1="78" y1="24" x2="78" y2="34" stroke="#FFE082" stroke-width="1"/>
+
+    <!-- ============ LEFT BARREL ============ -->
+    <!-- Eyepiece -->
+    <rect x="22" y="10" width="28" height="14" rx="4" fill="url(#brassGrad2)" stroke="#8C6228" stroke-width="1"/>
+    <rect x="25" y="6" width="22" height="6" rx="2" fill="#2E4F20"/>
+
+    <!-- Main Barrel -->
+    <rect x="14" y="22" width="44" height="68" rx="14" fill="url(#binoBodyGrad)" stroke="#1B5E20" stroke-width="1.5"/>
+    <!-- Grip Texture Ridges -->
+    <line x1="18" y1="42" x2="54" y2="42" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    <line x1="18" y1="50" x2="54" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    <line x1="18" y1="58" x2="54" y2="58" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+
+    <!-- Brass Objective Lens Rim -->
+    <circle cx="36" cy="74" r="18" fill="url(#brassGrad2)" stroke="#8C6228" stroke-width="1"/>
+    <!-- Optical Lens -->
+    <circle cx="36" cy="74" r="14" fill="url(#lensGrad)"/>
+    <!-- Lens Specular Glare -->
+    <path d="M28 66 Q36 62 44 66" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="42" cy="80" r="2" fill="#FFFFFF" opacity="0.6"/>
+
+    <!-- ============ RIGHT BARREL ============ -->
+    <!-- Eyepiece -->
+    <rect x="100" y="10" width="28" height="14" rx="4" fill="url(#brassGrad2)" stroke="#8C6228" stroke-width="1"/>
+    <rect x="103" y="6" width="22" height="6" rx="2" fill="#2E4F20"/>
+
+    <!-- Main Barrel -->
+    <rect x="92" y="22" width="44" height="68" rx="14" fill="url(#binoBodyGrad)" stroke="#1B5E20" stroke-width="1.5"/>
+    <!-- Grip Texture Ridges -->
+    <line x1="96" y1="42" x2="132" y2="42" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    <line x1="96" y1="50" x2="132" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    <line x1="96" y1="58" x2="132" y2="58" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+
+    <!-- Brass Objective Lens Rim -->
+    <circle cx="114" cy="74" r="18" fill="url(#brassGrad2)" stroke="#8C6228" stroke-width="1"/>
+    <!-- Optical Lens -->
+    <circle cx="114" cy="74" r="14" fill="url(#lensGrad)"/>
+    <!-- Lens Specular Glare -->
+    <path d="M106 66 Q114 62 122 66" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="120" cy="80" r="2" fill="#FFFFFF" opacity="0.6"/>
   </g>
-  <circle cx="36" cy="76" r="15" fill="#BEE3E0" stroke="#B25E3A" stroke-width="3.5"/>
-  <circle cx="114" cy="76" r="15" fill="#BEE3E0" stroke="#B25E3A" stroke-width="3.5"/>
-  <circle cx="31" cy="71" r="4" fill="#FDF3DC"/>
-  <circle cx="109" cy="71" r="4" fill="#FDF3DC"/>
-  <rect x="24" y="10" width="24" height="14" rx="6" fill="#8C5A3A"/>
-  <rect x="102" y="10" width="24" height="14" rx="6" fill="#8C5A3A"/>
-  <!-- strap -->
-  <path d="M18 50 Q4 66 12 88" fill="none" stroke="#8C5A3A" stroke-width="4" stroke-linecap="round"/>
 </svg>
