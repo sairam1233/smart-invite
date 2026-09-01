@@ -280,37 +280,35 @@ function createCardEl(w) {
   return card;
 }
 
+function showWishToast(msgText) {
+  let toast = document.getElementById('wishToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'wishToast';
+    toast.className = 'wish-toast';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = `<span>🎉</span> <span>${msgText}</span>`;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 4000);
+}
+
 function renderWishesStream() {
   if (!leafWall) return;
 
   if (activeWishes.length === 0) {
     leafWall.innerHTML = `
-      <div class="leaf-empty-state" id="leafEmptyState">
-        <svg class="empty-quill-svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
-          <circle cx="24" cy="24" r="22" fill="#FAF1E0" stroke="#DE8337" stroke-width="1.8"/>
-          <path d="M32 14c-4 0-10 6-12 12l-2 8 8-2c6-2 12-8 12-12-1-3-3-6-6-6z" fill="#DE8337" opacity="0.85"/>
-          <circle cx="20" cy="32" r="2" fill="#2F5233"/>
-        </svg>
-        <h4 class="empty-title">The Jungle Guestbook is Open</h4>
-        <p class="empty-sub">Be the first explorer to plant a heartfelt blessing for Princess Tara on our expedition wall!</p>
+      <div class="stream-empty-pill" id="leafEmptyState">
+        <span class="stream-pulse-dot"></span>
+        <span class="stream-empty-text"><strong>Savanna Guestbook Active:</strong> Plant the very first blessing above to start the live stream!</span>
       </div>
     `;
     return;
   }
 
-  // If 1-2 wishes, display clean centered layout
-  if (activeWishes.length <= 2) {
-    leafWall.innerHTML = '';
-    const centerWrap = document.createElement('div');
-    centerWrap.className = 'leaf-wall-centered';
-    activeWishes.forEach((w) => {
-      centerWrap.appendChild(createCardEl(w));
-    });
-    leafWall.appendChild(centerWrap);
-    return;
-  }
-
-  // If 3+ wishes, render dual-track continuous infinite marquee stream
+  // Always render smooth continuous dual-track infinite marquee stream
   leafWall.innerHTML = '';
   const container = document.createElement('div');
   container.className = 'jungle-stream-container';
@@ -323,21 +321,21 @@ function renderWishesStream() {
 
   const half = Math.ceil(activeWishes.length / 2);
   const list1 = activeWishes.slice(0, half);
-  const list2 = activeWishes.slice(half);
+  const list2 = activeWishes.slice(half).length > 0 ? activeWishes.slice(half) : activeWishes;
 
-  // Duplicate items for 100% gapless infinite conveyor scrolling
+  // Duplicate items for 100% gapless infinite conveyor scrolling (min 6-10 items per row)
   const repeatCount1 = Math.max(3, Math.ceil(8 / list1.length));
   for (let r = 0; r < repeatCount1; r++) {
     list1.forEach((w) => row1.appendChild(createCardEl(w)));
   }
 
-  const repeatCount2 = Math.max(3, Math.ceil(8 / (list2.length || 1)));
+  const repeatCount2 = Math.max(3, Math.ceil(8 / list2.length));
   for (let r = 0; r < repeatCount2; r++) {
-    (list2.length > 0 ? list2 : list1).forEach((w) => row2.appendChild(createCardEl(w)));
+    list2.forEach((w) => row2.appendChild(createCardEl(w)));
   }
 
   container.appendChild(row1);
-  if (activeWishes.length >= 4) {
+  if (activeWishes.length >= 2) {
     container.appendChild(row2);
   }
   leafWall.appendChild(container);
@@ -442,6 +440,7 @@ if (wishForm) {
     wishForm.reset();
     if (wishCharCountEl) wishCharCountEl.textContent = '0 / 140';
     burstLeaves(80);
+    showWishToast(`Thank you, ${name}! Your blessing is now live on Tara's wall.`);
 
     try {
       await fetch('/api/wishes', {
