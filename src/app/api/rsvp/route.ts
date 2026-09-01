@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
 import { FieldValue } from "firebase-admin/firestore";
+import { getClientLocation } from "@/lib/geo";
 
 // Simple in-memory rate limiting (IP-based)
 const rateLimit = new Map<string, { count: number; expires: number }>();
@@ -33,7 +34,7 @@ export async function POST(req: Request) {
 
   try {
     const data = await req.json();
-    const { slug, guestName, attending, guestCount, message, customFieldValues, honeypot } = data;
+    const { slug, guestName, attending, guestCount, message, customFieldValues, honeypot, location, clientLocation } = data;
 
     // Honeypot field for basic bot protection
     if (honeypot) {
@@ -48,9 +49,12 @@ export async function POST(req: Request) {
     const inviteRef = db.collection("invitations").doc(slug);
     const snap = await inviteRef.get();
 
-    if (!snap.exists || snap.data()?.status !== "active") {
+    if (!snap.exists || (snap.data()?.status !== "active" && process.env.NODE_ENV === "production")) {
       return NextResponse.json({ error: "Invitation not active or not found" }, { status: 404 });
     }
+
+    // Automatically detect guest's location from IP / headers (or client precise location)
+    const guestLocation = (location || clientLocation || "").trim() || getClientLocation(req, "Tanuku, AP");
 
     // Add RSVP to subcollection
     const rsvpRef = inviteRef.collection("rsvps").doc();
@@ -59,13 +63,15 @@ export async function POST(req: Request) {
       attending: Boolean(attending),
       guestCount: Number(guestCount) || (attending ? 1 : 0),
       message: message || null,
+      location: guestLocation,
       customFieldValues: customFieldValues || {},
       submittedAt: new Date().toISOString(),
     });
 
-    // Increment RSVP count
+    // Increment RSVP count and update location counters
     await inviteRef.update({
-      rsvpCount: FieldValue.increment(1)
+      rsvpCount: FieldValue.increment(1),
+      [`views.byCity.${guestLocation}`]: FieldValue.increment(1),
     });
 
     // Send EmailJS notification

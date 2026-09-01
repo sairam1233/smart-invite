@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="swSun" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="swTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A65"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <filter id="swGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#5D4037" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#swGlow)">
+    <!-- Safari Gateway / Tent Arch -->
+    <circle cx="50" cy="50" r="44" fill="#FFFDF8" stroke="#EFE4D2" stroke-width="2"/>
+    <circle cx="50" cy="50" r="38" fill="url(#swSun)" opacity="0.18"/>
+
+    <!-- Tent & Banner -->
+    <path d="M 50 18 L 22 74 L 78 74 Z" fill="url(#swTerra)"/>
+    <path d="M 50 18 L 50 74 L 78 74 Z" fill="#BF360C" opacity="0.3"/>
+    <!-- Tent Door Flap (Open) -->
+    <path d="M 50 38 L 36 74 L 64 74 Z" fill="#FFE082"/>
+    <path d="M 50 38 L 50 74 L 64 74 Z" fill="#FFB300" opacity="0.4"/>
+    <path d="M 50 46 L 43 74 L 57 74 Z" fill="#2E1C0C"/>
+
+    <!-- Flag on top -->
+    <path d="M 50 18 L 50 10 L 64 14 L 50 18" fill="#43A047"/>
+    <circle cx="50" cy="10" r="2" fill="#FFB300"/>
+
+    <!-- Welcome sparkle dots -->
+    <circle cx="26" cy="32" r="3" fill="#FFB300"/>
+    <circle cx="74" cy="32" r="3" fill="#FFB300"/>
+  </g>
+</svg>

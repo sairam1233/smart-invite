@@ -20,9 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await getInviteData(slug);
   if (!data) return { title: "Invitation Not Found" };
 
-  const { couple, ceremony, venue } = data;
-  const title = `${couple.groom} & ${couple.bride} — Wedding Invitation`;
-  const description = `Join us as ${couple.groom} and ${couple.bride} celebrate their wedding on ${ceremony.date} at ${venue.name}, ${venue.address}.`;
+  const { couple, ceremony, venue, child } = data;
+  const title = child?.name
+    ? `${child.name} — 1st Birthday Safari Invitation`
+    : `${couple?.groom ?? "Celebration"} & ${couple?.bride ?? ""} — Wedding Invitation`;
+  const description = child?.name
+    ? `Join us for ${child.name}'s 1st Birthday Safari Celebration on ${ceremony?.date} at ${venue?.name}, ${venue?.address}.`
+    : `Join us as ${couple?.groom} and ${couple?.bride} celebrate their wedding on ${ceremony?.date} at ${venue?.name}, ${venue?.address}.`;
 
   return {
     title,

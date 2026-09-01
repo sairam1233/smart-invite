@@ -14,6 +14,7 @@ export const TEMPLATE_SLUGS = [
   "wedding-midnight-blush",
   "birthday-twinkle",
   "wedding-aanya-arjun",
+  "baby-little-safari",
   // NOTE: wedding-amethyst-pearl, wedding-azure-gold, wedding-marigold-sage,
   // engagement-classic are in TEMPLATE_CATALOGUE (display only) but have no
   // component file yet — loadTemplate returns null for these → page 404s safely.
@@ -36,6 +37,8 @@ export async function loadTemplate(
       return (await import("@/components/templates/BirthdayTwinkle")).default;
     case "wedding-aanya-arjun":
       return (await import("@/components/templates/WeddingAanyaArjun")).default;
+    case "baby-little-safari":
+      return (await import("@/components/templates/BabyLittleSafari")).default;
     default:
       return null;
   }
@@ -113,6 +116,15 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
     category: "birthday",
     previewImage: "/template-previews/birthday-twinkle.jpg",
     tags: ["Birthday", "Colourful", "Fun"],
+  },
+  {
+    slug: "baby-little-safari",
+    name: "Baby Little Safari",
+    description:
+      "Luxury 3D safari expedition theme for 1st birthdays with curtain rope pull, animated safari animals, milestone badges, and interactive RSVP.",
+    category: "birthday",
+    previewImage: "/templates/baby-little-safari/assets/img1.jpg",
+    tags: ["Birthday", "1st Birthday", "Safari", "Interactive", "3D"],
   },
   {
     slug: "engagement-classic",

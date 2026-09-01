@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <linearGradient id="rindGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A8A36"/>
+      <stop offset="100%" stop-color="#1E521B"/>
+    </linearGradient>
+    <linearGradient id="pulpRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5E7E"/>
+      <stop offset="60%" stop-color="#E8244F"/>
+      <stop offset="100%" stop-color="#B81238"/>
+    </linearGradient>
+    <filter id="melonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#401018" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#melonGlow)">
+    <!-- Outer green rind -->
+    <path d="M 18 38 C 22 88, 62 108, 98 94 C 104 92, 106 84, 102 78 L 30 28 C 24 24, 16 30, 18 38 Z" fill="url(#rindGreen)"/>
+    
+    <!-- White inner rind layer -->
+    <path d="M 23 42 C 26 82, 60 101, 92 89 L 32 35 C 28 32, 22 36, 23 42 Z" fill="#EBF7DC"/>
+    
+    <!-- Red juicy pulp -->
+    <path d="M 28 47 C 31 77, 59 94, 86 83 L 36 42 C 32 39, 27 42, 28 47 Z" fill="url(#pulpRed)"/>
+
+    <!-- Black seeds -->
+    <ellipse cx="44" cy="58" rx="2.5" ry="4.5" transform="rotate(-30 44 58)" fill="#2E080E"/>
+    <ellipse cx="58" cy="67" rx="2.5" ry="4.5" transform="rotate(-15 58 67)" fill="#2E080E"/>
+    <ellipse cx="73" cy="73" rx="2.5" ry="4.5" transform="rotate(10 73 73)" fill="#2E080E"/>
+    <ellipse cx="50" cy="74" rx="2.5" ry="4.5" transform="rotate(-35 50 74)" fill="#2E080E"/>
+    <ellipse cx="66" cy="80" rx="2.5" ry="4.5" transform="rotate(0 66 80)" fill="#2E080E"/>
+
+    <!-- Glossy highlights -->
+    <path d="M 33 46 Q 42 62 60 62" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+  </g>
+  
+  <!-- Sparkles -->
+  <path d="M 94 28 L 96 33 L 101 35 L 96 37 L 94 42 L 92 37 L 87 35 L 92 33 Z" fill="#FFE885"/>
+  <circle cx="22" cy="18" r="3" fill="#FFE885"/>
+</svg>

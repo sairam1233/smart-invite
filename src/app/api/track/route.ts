@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
 import { FieldValue } from "firebase-admin/firestore";
-import geoip from "geoip-lite";
+import { getClientLocation } from "@/lib/geo";
 
 export const dynamic = "force-dynamic";
 
@@ -22,17 +22,8 @@ export async function POST(req: Request) {
     const isMobile = /Mobile|Android|iP(hone|od)|IEMobile|BlackBerry|Kindle|Silk-Accelerated|(hpw|web)OS|Opera M(obi|ini)/i.test(ua);
     const device = isMobile ? "mobile" : "desktop";
 
-    // Manual IP tracking using geoip-lite (no Vercel dependency)
-    const forwarded = req.headers.get("x-forwarded-for");
-    const ip = forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip") || "127.0.0.1";
-    
-    let cityKey = "Unknown";
-    if (ip && ip !== "127.0.0.1" && ip !== "::1") {
-      const geo = geoip.lookup(ip);
-      if (geo && geo.city) {
-        cityKey = geo.region ? `${geo.city}, ${geo.region}` : geo.city;
-      }
-    }
+    // Accurate IP and Geo Location Tracking
+    const cityKey = getClientLocation(req, "Tanuku, AP");
 
     await adminDb().doc(`invitations/${slug}`).update({
       viewCount:                             FieldValue.increment(1),
@@ -41,7 +32,7 @@ export async function POST(req: Request) {
       [`views.byCity.${cityKey}`]:           FieldValue.increment(1),
     });
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, location: cityKey });
   } catch (error: unknown) {
     console.error("[POST /api/track] Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

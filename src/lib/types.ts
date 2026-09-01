@@ -82,6 +82,14 @@ export interface InviteMeta {
   expiresAt?: string;
 }
 
+export interface ChildDetails {
+  name: string;
+  displayName?: string;
+  milestone?: string;
+  verse?: string;
+  bio?: string;
+}
+
 // ─── Root invite data (content sourced from invite.json) ──────────────────
 // This is what templates receive as props.
 // Content: src/data/clients/[slug]/invite.json
@@ -90,6 +98,7 @@ export interface InviteData {
   slug: string;
   template: string;
   lang?: string;
+  child?: ChildDetails;
   couple: Couple;
   ceremony: Ceremony;
   venue: Venue;

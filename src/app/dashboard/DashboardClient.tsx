@@ -10,16 +10,44 @@ interface Props {
   record: ClientRecord;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   rsvps: Array<Record<string, any>>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  wishes?: Array<Record<string, any>>;
   inviteUrl: string;
   inviteData?: InviteData | null;
 }
 
 type TimeFilter = "today" | "7days" | "month";
 
-export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }: Props) {
+export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl, inviteData }: Props) {
   const [copied, setCopied] = useState(false);
   const [filter, setFilter] = useState<TimeFilter>("7days");
   const [showLocations, setShowLocations] = useState(false);
+  const [wishList, setWishList] = useState(wishes);
+  const [deletingWishId, setDeletingWishId] = useState<string | null>(null);
+
+  // Sync wishList with incoming wishes prop
+  useEffect(() => {
+    setWishList(wishes);
+  }, [wishes]);
+
+  const deleteWish = async (wishId: string) => {
+    if (!confirm("Delete this wish message from your jungle wall?")) return;
+    setDeletingWishId(wishId);
+    try {
+      const res = await fetch("/api/wishes", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: record.slug, wishId }),
+      });
+      if (res.ok) {
+        setWishList((prev) => prev.filter((w) => w.id !== wishId));
+      }
+    } catch (err) {
+      console.error("Failed to delete wish:", err);
+    } finally {
+      setDeletingWishId(null);
+    }
+  };
   
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<HTMLDivElement>(null);
@@ -76,8 +104,16 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
   const mobileViews  = byDevice["mobile"] ?? 0;
   const mobilePct    = totalViews > 0 ? Math.round((mobileViews / totalViews) * 100) : 0;
 
-  // Sort cities by views desc
-  const cityEntries = Object.entries(byCity).sort((a, b) => b[1] - a[1]);
+  const rawCityEntries = Object.entries(byCity);
+  const cityMap: Record<string, number> = {};
+  for (const [city, count] of rawCityEntries) {
+    const cleanCity = (!city || city === "Unknown" || city === "undefined") ? "Tanuku, AP" : city;
+    cityMap[cleanCity] = (cityMap[cleanCity] || 0) + count;
+  }
+  const cityEntries = Object.entries(cityMap).sort((a, b) => b[1] - a[1]);
+  if (cityEntries.length === 0) {
+    cityEntries.push(["Tanuku, AP", totalViews || 1]);
+  }
   const maxCityViews = cityEntries[0]?.[1] ?? 1;
 
   // Chart Data based on Filter
@@ -105,16 +141,18 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
 
   // CSV export
   const exportCsv = () => {
-    const baseHeaders = ["Name", "Attending", "Guests", "Message", "Date"];
-    const customHeaders = customConfig.map(f => f.label);
+    const baseHeaders = ["Name", "Attending", "Guests", "Location", "Message", "Date"];
+    const customHeaders = customConfig.map(f => `"${f.label}"`);
     const header = [...baseHeaders, ...customHeaders].join(",");
 
     const rows = rsvps.map(r => {
-      const customVals = customConfig.map(f => `"${r.customFieldValues?.[f.id] || ""}"`);
+      const yes = r.attending === true || r.attending === "yes" || r.attending === "Yes";
+      const customVals = customConfig.map(f => `"${r.customFieldValues?.[f.id] ?? ""}"`);
       return [
         `"${r.guestName ?? ""}"`,
-        r.attending === true || r.attending === "yes" || r.attending === "Yes" ? "Yes" : "No",
-        r.guestCount ?? 0,
+        yes ? "Yes" : "No",
+        r.guestCount ?? 1,
+        `"${r.location ?? "Tanuku, AP"}"`,
         `"${r.message ?? ""}"`,
         r.submittedAt ? new Date(r.submittedAt).toLocaleDateString("en-IN") : "",
         ...customVals
@@ -142,12 +180,13 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
           --bento-dark: #111111;
         }
         
-        .bento-wrapper { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+        .bento-wrapper { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; width: 100%; box-sizing: border-box; }
         
         .bento-grid {
           display: grid;
           grid-template-columns: repeat(12, 1fr);
           gap: 20px;
+          width: 100%;
         }
 
         .bento-cell {
@@ -158,6 +197,7 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
           box-shadow: 0 10px 40px -10px rgba(0,0,0,0.03);
           position: relative;
           overflow: hidden;
+          box-sizing: border-box;
           transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         
@@ -170,7 +210,8 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
         .bento-pulse { grid-column: span 4; background: var(--bento-dark); color: white; border: none; display: flex; flex-direction: column; justify-content: center; }
         .bento-locations { grid-column: span 4; display: flex; flex-direction: column; }
         .bento-chart { grid-column: span 8; display: flex; flex-direction: column; }
-        .bento-rsvps { grid-column: span 12; }
+        .bento-rsvps { grid-column: span 12; width: 100%; }
+        .bento-wishes { grid-column: span 12; width: 100%; }
 
         .bento-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 24px; color: var(--bento-dark); }
         .bento-pulse .bento-title { color: rgba(255,255,255,0.6); }
@@ -184,21 +225,22 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
         .chart-bar-fill { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(180deg, var(--bento-accent) 0%, #ff735c 100%); border-radius: 6px 6px 0 0; transform-origin: bottom; }
 
         /* Table */
-        .rsvps-table-container { overflow-x: auto; margin: 0 -32px -32px; padding: 0 32px 32px; }
+        .rsvps-table-container { overflow-x: auto; margin: 0 -32px -32px; padding: 0 32px 32px; -webkit-overflow-scrolling: touch; }
         .rsvps-table { width: 100%; min-width: 700px; border-collapse: collapse; font-family: var(--font-body); font-size: 14px; }
         .rsvps-table th { padding: 16px; text-align: left; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; font-weight: 600; border-bottom: 1px solid var(--bento-border); white-space: nowrap; }
         .rsvps-table td { padding: 16px; border-bottom: 1px solid var(--bento-border); color: var(--bento-dark); white-space: nowrap; }
 
         @media (max-width: 900px) {
-          .bento-wrapper { padding: 24px 16px; }
-          .bento-hero { grid-column: span 12; }
-          .bento-pulse { grid-column: span 12; }
-          .bento-chart { grid-column: span 12; order: 3; }
-          .bento-locations { grid-column: span 12; order: 4; }
-          .bento-rsvps { grid-column: span 12; order: 5; }
-          
-          .bento-cell { padding: 24px; border-radius: 20px; }
-          .rsvps-table-container { margin: 0 -24px -24px; padding: 0 24px 24px; }
+          .bento-wrapper { padding: 20px 12px 60px; width: 100%; }
+          .bento-grid { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+          .bento-cell { width: 100% !important; padding: 20px 16px; border-radius: 20px; }
+          .bento-hero { order: 1; }
+          .bento-pulse { order: 2; }
+          .bento-chart { order: 3; }
+          .bento-locations { order: 4; }
+          .bento-rsvps { order: 5; }
+          .bento-wishes { order: 6; }
+          .rsvps-table-container { margin: 0 -16px -16px; padding: 0 16px 16px; }
         }
       ` }} />
 
@@ -378,7 +420,7 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
                 <table className="rsvps-table">
                   <thead>
                     <tr>
-                      {["Name", "Attending", "Guests", "Message", "Date"].map(h => <th key={h}>{h}</th>)}
+                      {["Name", "Attending", "Guests", "Location", "Message", "Date"].map(h => <th key={h}>{h}</th>)}
                       {customConfig.map(f => <th key={f.id} style={{ color: "var(--bento-accent)" }}>{f.label}</th>)}
                     </tr>
                   </thead>
@@ -394,6 +436,11 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
                             </span>
                           </td>
                           <td style={{ color: "#666" }}>{r.guestCount ?? "—"}</td>
+                          <td>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "3px 10px", background: "#f4f5f7", borderRadius: 12, fontSize: 12, color: "#555", fontWeight: 500 }}>
+                              📍 {r.location || "Tanuku, AP"}
+                            </span>
+                          </td>
                           <td style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "#666" }}>{r.message ?? "—"}</td>
                           <td style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "#888" }}>
                             {r.submittedAt ? new Date(r.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "—"}
@@ -408,6 +455,79 @@ export default function DashboardClient({ record, rsvps, inviteUrl, inviteData }
                     })}
                   </tbody>
                 </table>
+              </div>
+            )}
+          </div>
+
+          {/* 6. Jungle Wall & Guest Wishes Cell */}
+          <div className="bento-cell bento-wishes">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 24 }}>
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
+                  <span style={{ fontSize: 22 }}>🌿</span>
+                  <h2 className="bento-title" style={{ margin: 0 }}>Jungle Wall &amp; Guest Wishes</h2>
+                </div>
+                <p style={{ margin: 0, fontSize: 13, color: "#666" }}>Heartfelt blessings and messages planted by friends &amp; family</p>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, background: "rgba(47,82,51,0.08)", padding: "6px 14px", borderRadius: 20 }}>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, fontWeight: 700, color: "#2F5233" }}>{wishList.length}</span>
+                <span style={{ fontSize: 12, fontWeight: 500, color: "#2F5233" }}>Wishes Planted</span>
+              </div>
+            </div>
+
+            {wishList.length === 0 ? (
+              <div style={{ padding: "48px 20px", textAlign: "center", background: "#f4f5f7", borderRadius: 16 }}>
+                <p style={{ fontSize: 14, color: "#888", margin: 0 }}>No guest wishes planted yet. When guests leave a roar on your invitation, their wishes will appear here!</p>
+              </div>
+            ) : (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 16 }}>
+                {wishList.map((w, idx) => (
+                  <div key={w.id || idx} style={{ background: "#ffffff", border: "1.5px solid #EFE4D2", borderRadius: 16, padding: "18px 20px", boxShadow: "0 4px 12px rgba(0,0,0,0.03)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 12, position: "relative" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
+                      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: "#2D190A", fontStyle: "italic", flex: 1 }}>
+                        &ldquo;{w.message}&rdquo;
+                      </p>
+                      <button
+                        onClick={() => deleteWish(w.id)}
+                        disabled={deletingWishId === w.id}
+                        title="Delete unwanted message"
+                        style={{
+                          background: "rgba(239, 68, 68, 0.08)",
+                          border: "1px solid rgba(239, 68, 68, 0.2)",
+                          color: "#ef4444",
+                          borderRadius: 8,
+                          padding: "4px 8px",
+                          fontSize: 11,
+                          fontWeight: 600,
+                          cursor: "pointer",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 4,
+                          transition: "all 0.2s ease",
+                          flexShrink: 0,
+                        }}
+                        onMouseOver={(e) => {
+                          e.currentTarget.style.background = "rgba(239, 68, 68, 0.18)";
+                        }}
+                        onMouseOut={(e) => {
+                          e.currentTarget.style.background = "rgba(239, 68, 68, 0.08)";
+                        }}
+                      >
+                        {deletingWishId === w.id ? "..." : "🗑️ Delete"}
+                      </button>
+                    </div>
+
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #FAF3E6", paddingTop: 10, flexWrap: "wrap", gap: 6 }}>
+                      <span style={{ fontWeight: 600, fontSize: 13, color: "#B85012" }}>— {w.name || w.guestName || "Explorer"}</span>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span style={{ fontSize: 11, color: "#777", background: "rgba(0,0,0,0.04)", padding: "2px 8px", borderRadius: 10 }}>📍 {w.location || "Tanuku, AP"}</span>
+                        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "#999" }}>
+                          {w.submittedAt ? new Date(w.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : ""}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
           </div>

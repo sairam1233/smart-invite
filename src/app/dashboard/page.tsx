@@ -32,6 +32,20 @@ async function getRsvps(slug: string) {
   }
 }
 
+async function getWishes(slug: string) {
+  try {
+    const snap = await adminDb()
+      .collection("invitations")
+      .doc(slug)
+      .collection("wishes")
+      .orderBy("submittedAt", "desc")
+      .get();
+    return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  } catch {
+    return [];
+  }
+}
+
 export default async function DashboardPage() {
   const cookieStore = await cookies();
   // Support both cookie name variants
@@ -61,10 +75,13 @@ export default async function DashboardPage() {
     );
   }
 
-  const rsvps = await getRsvps(record.slug);
-  const inviteData = await getInviteData(record.slug);
+  const [rsvps, wishes, inviteData] = await Promise.all([
+    getRsvps(record.slug),
+    getWishes(record.slug),
+    getInviteData(record.slug),
+  ]);
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
   const inviteUrl = `${BASE_URL}/invite/${record.template}/${record.slug}`;
 
-  return <DashboardClient record={record} rsvps={rsvps} inviteUrl={inviteUrl} inviteData={inviteData} />;
+  return <DashboardClient record={record} rsvps={rsvps} wishes={wishes} inviteUrl={inviteUrl} inviteData={inviteData} />;
 }

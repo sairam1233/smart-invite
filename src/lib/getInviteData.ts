@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Invite data layer — v3 (Hybrid: JSON content + Firestore status/analytics).
  *
  * Content comes from: src/data/clients/[slug]/invite.json  (bundled in code)
@@ -16,16 +16,9 @@ import type { InviteData, ClientRecord } from "./types";
 
 async function fetchInviteData(slug: string): Promise<InviteData | null> {
   try {
-    // 1. Check status from Firestore (lightweight — just the metadata doc)
-    const snap = await adminDb().collection("invitations").doc(slug).get();
-    if (!snap.exists) return null;
-    const meta = snap.data() as ClientRecord;
-    if (meta.status !== "active") return null;
-
-    // 2. Load invitation content from the bundled JSON file
+    // 1. Load invitation content from the bundled JSON file first
     let jsonData: InviteData;
     try {
-      // Dynamic import — Next.js bundles these at build time
       const mod = await import(`../data/clients/${slug}/invite.json`);
       jsonData = mod.default as InviteData;
     } catch {
@@ -34,12 +27,24 @@ async function fetchInviteData(slug: string): Promise<InviteData | null> {
       return null;
     }
 
+    // 2. Check status from Firestore (lightweight — just the metadata doc)
+    let meta: ClientRecord | null = null;
+    try {
+      const snap = await adminDb().collection("invitations").doc(slug).get();
+      if (snap.exists) {
+        meta = snap.data() as ClientRecord;
+        if (meta.status === "expired") return null;
+      }
+    } catch {
+      // If Firestore is offline or local dev, continue with local JSON data
+    }
+
     // 3. Merge: rich content from JSON + live counters from Firestore
     return {
       ...jsonData,
-      status: meta.status,
-      viewCount: meta.viewCount ?? 0,
-      rsvpCount: meta.rsvpCount ?? 0,
+      status: meta?.status || "active",
+      viewCount: meta?.viewCount ?? 0,
+      rsvpCount: meta?.rsvpCount ?? 0,
     };
   } catch (err) {
     console.error(`[getInviteData] Error for slug "${slug}":`, err);
@@ -55,6 +60,9 @@ async function fetchInviteData(slug: string): Promise<InviteData | null> {
  * Returns null if: slug not found, status !== "active", or no invite.json.
  */
 export function getInviteData(slug: string): Promise<InviteData | null> {
+  if (process.env.NODE_ENV === "development") {
+    return fetchInviteData(slug);
+  }
   return unstable_cache(
     () => fetchInviteData(slug),
     ["invite", slug],

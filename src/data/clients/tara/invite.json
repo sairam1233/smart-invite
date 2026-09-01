@@ -1,0 +1,76 @@
+{
+  "slug": "tara",
+  "template": "baby-little-safari",
+  "lang": "en",
+
+  "child": {
+    "name": "Gloria Crislyn (Tara)",
+    "displayName": "Princess Tara",
+    "milestone": "Turning ONE",
+    "bio": "Chief of mischief, dancing queen, lover of sweet fruits, and the brightest smile in the whole savanna!"
+  },
+
+  "couple": {
+    "groom": "Nukapeyee Mukesh",
+    "bride": "Smt. Rajee",
+    "hashtag": "#TaraTurnsOne"
+  },
+
+  "ceremony": {
+    "date": "6 September 2026",
+    "day": "Sunday",
+    "time": "6:00 PM",
+    "timestamp": "2026-09-06T18:00:00"
+  },
+
+  "venue": {
+    "name": "CM Function Hall (CM Convention)",
+    "address": "Opp. Bellam Market, NH16, Tanuku City",
+    "mapUrl": "https://maps.app.goo.gl/eCU36ESfLBEdvJiz7?g_st=aw"
+  },
+
+  "milestones": [
+    { "icon": "/templates/baby-little-safari/assets/badge-mischief.svg", "label": "mischief & play" },
+    { "icon": "/templates/baby-little-safari/assets/badge-watermelon.svg", "label": "sweet fruits lover" },
+    { "icon": "/templates/baby-little-safari/assets/badge-dancing.svg", "label": "dancing to beats" },
+    { "icon": "/templates/baby-little-safari/assets/badge-drama-queen.svg", "label": "tear-free drama queen" }
+  ],
+
+  "events": [
+    { "time": "6:00 PM", "title": "Grand Entry & Welcome", "note": "Welcome drinks, safari hats & greeting guests" },
+    { "time": "6:30 PM", "title": "Fun & Games", "note": "Jungle drum circle, playtime & interactive celebrations" },
+    { "time": "7:30 PM", "title": "Cake Cutting Ceremony", "note": "Celebrating Tara's 1st birthday milestone with sweet moments", "featured": true },
+    { "time": "9:00 PM", "title": "Royal Dinner Feast", "note": "Delicious dinner buffet & celebratory royal feast" }
+  ],
+
+  "contacts": [
+    { "role": "Parents", "name": "Nukapeyee Mukesh & Rajee", "phone": "6303217218" },
+    { "role": "Coordinator", "name": "Tony", "phone": "9866407072" }
+  ],
+
+  "assets": {
+    "coverImage": "/templates/baby-little-safari/assets/img1.jpg",
+    "music": "/templates/baby-little-safari/assets/audio/tara-birthday-song.mp3",
+    "gallery": [
+      { "src": "/templates/baby-little-safari/assets/img2.jpg", "caption": "sleigh ride" },
+      { "src": "/templates/baby-little-safari/assets/img3.jpg", "caption": "radiant smile", "tall": true },
+      { "src": "/templates/baby-little-safari/assets/img4.jpg", "caption": "curious eyes", "tall": true },
+      { "src": "/templates/baby-little-safari/assets/img5.jpg", "caption": "with mom & dad", "tall": true },
+      { "src": "/templates/baby-little-safari/assets/img6.jpg", "caption": "little star" },
+      { "src": "/templates/baby-little-safari/assets/img1.jpg", "caption": "sweet giggles" }
+    ]
+  },
+
+  "features": {
+    "rsvp": true,
+    "countdown": true,
+    "music": true,
+    "gallery": true,
+    "wishes": true
+  },
+
+  "meta": {
+    "publishedAt": "2026-09-01",
+    "expiresAt": "2026-09-30"
+  }
+}

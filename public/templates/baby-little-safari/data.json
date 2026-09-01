@@ -1,0 +1,50 @@
+{
+  "slug": "tara",
+  "template": "baby-little-safari",
+  "lang": "en",
+  "child": {
+    "name": "Gloria Crislyn (Tara)",
+    "displayName": "Princess Tara",
+    "milestone": "Turning ONE",
+    "bio": "Chief of mischief, dancing queen, lover of sweet fruits, and the brightest smile in the whole savanna!"
+  },
+  "parents": {
+    "father": "Nukapeyee Mukesh",
+    "mother": "Smt. Rajee"
+  },
+  "ceremony": {
+    "date": "6 September 2026",
+    "day": "Sunday",
+    "time": "6:00 PM",
+    "timestamp": "2026-09-06T18:00:00"
+  },
+  "venue": {
+    "name": "CM Function Hall (CM Convention)",
+    "address": "Opp. Bellam Market, NH16, Tanuku City",
+    "mapUrl": "https://maps.app.goo.gl/eCU36ESfLBEdvJiz7?g_st=aw"
+  },
+  "milestones": [
+    { "icon": "assets/badge-mischief.svg", "label": "mischief & play" },
+    { "icon": "assets/badge-watermelon.svg", "label": "sweet fruits lover" },
+    { "icon": "assets/badge-dancing.svg", "label": "dancing to beats" },
+    { "icon": "assets/badge-drama-queen.svg", "label": "tear-free drama queen" }
+  ],
+  "events": [
+    { "time": "6:00 PM", "title": "Grand Entry & Welcome", "note": "Welcome drinks, safari hats & greeting guests" },
+    { "time": "6:30 PM", "title": "Fun & Games", "note": "Jungle drum circle, playtime & interactive celebrations" },
+    { "time": "7:30 PM", "title": "Cake Cutting Ceremony", "note": "Celebrating Tara's 1st birthday milestone with sweet moments" },
+    { "time": "9:00 PM", "title": "Royal Dinner Feast", "note": "Delicious dinner buffet & celebratory royal feast" }
+  ],
+  "assets": {
+    "coverImage": "assets/img1.jpg",
+    "music": "assets/audio/tara-birthday-song.mp3",
+    "gallery": [
+      { "src": "assets/img2.jpg", "caption": "sleigh ride" },
+      { "src": "assets/img3.jpg", "caption": "radiant smile", "tall": true },
+      { "src": "assets/img4.jpg", "caption": "curious eyes", "tall": true },
+      { "src": "assets/img5.jpg", "caption": "with mom & dad", "tall": true },
+      { "src": "assets/img6.jpg", "caption": "little star" },
+      { "src": "assets/img1.jpg", "caption": "sweet giggles" }
+    ]
+  }
+}

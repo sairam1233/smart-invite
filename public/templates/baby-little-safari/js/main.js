@@ -1,5 +1,5 @@
 // ===== Config =====
-const PARTY_DATE = new Date('2026-11-14T10:30:00');
+const PARTY_DATE = new Date('2026-09-06T18:00:00');
 
 // ===== Opening curtains with realistic Interactive Rope Pull =====
 const opening = document.getElementById('opening');
@@ -10,10 +10,37 @@ const dots = document.getElementById('dots');
 const music = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicBtn');
 
-document.body.style.overflowX = 'hidden';
-document.body.style.overflowY = 'hidden';
+// ===== Dev & Refresh State Persistence =====
+const urlParams = new URLSearchParams(window.location.search);
+const forceCurtain = urlParams.has('curtain') || urlParams.has('reset');
+const alreadyOpened = !forceCurtain && sessionStorage.getItem('safari_curtains_opened') === '1';
 
-let isOpening = false;
+if (alreadyOpened && opening) {
+  opening.style.display = 'none';
+  site.classList.remove('hidden');
+  dots.classList.remove('hidden');
+  musicBtn.classList.remove('hidden');
+  document.body.style.overflowX = 'hidden';
+  document.body.style.overflowY = 'auto';
+
+  // Restore previous scroll position on hot refresh
+  const savedScroll = sessionStorage.getItem('safari_scroll_pos');
+  if (savedScroll) {
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: parseInt(savedScroll, 10), behavior: 'instant' });
+    });
+  }
+} else {
+  document.body.style.overflowX = 'hidden';
+  document.body.style.overflowY = 'hidden';
+}
+
+// Track scroll position
+window.addEventListener('scroll', () => {
+  sessionStorage.setItem('safari_scroll_pos', window.scrollY.toString());
+}, { passive: true });
+
+let isOpening = alreadyOpened;
 let isDragging = false;
 let startY = 0;
 let currentPullY = 0;
@@ -24,6 +51,7 @@ const MAX_PULL = 85;
 function triggerOpenSequence() {
   if (isOpening) return;
   isOpening = true;
+  sessionStorage.setItem('safari_curtains_opened', '1');
 
   if (enterBtn) {
     enterBtn.classList.add('pull-snap');
@@ -41,6 +69,27 @@ function triggerOpenSequence() {
     opening.classList.add('open');
     setTimeout(() => opening.remove(), 1500);
   }, 350);
+}
+
+// ===== Live Hot Reloading in Dev (localhost) =====
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+  let lastTimestamp = null;
+  setInterval(async () => {
+    try {
+      const res = await fetch('/api/dev-timestamp', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (lastTimestamp === null) {
+          lastTimestamp = data.timestamp;
+        } else if (data.timestamp > lastTimestamp) {
+          console.log('[Dev Auto-Reload] Code changes detected, hot reloading page...');
+          window.location.reload();
+        }
+      }
+    } catch {
+      // Ignore network errors in polling
+    }
+  }, 1200);
 }
 
 if (enterBtn) {
@@ -194,48 +243,301 @@ dotLinks.forEach((a) => {
   if (sec) secObserver.observe(sec);
 });
 
-// ===== Wishes leaf wall =====
+// ===== Wishes Leaf Wall (Infinite Safari Stream with Dual-Track Marquee) =====
 const wishForm = document.getElementById('wishForm');
 const leafWall = document.getElementById('leafWall');
-const WISH_KEY = 'safariWishesV4';
 
-function addLeaf(name, text, save) {
-  const div = document.createElement('div');
-  div.className = 'leaf-note';
-  const p = document.createElement('p');
-  p.textContent = '"' + text + '"';
-  const span = document.createElement('span');
-  span.textContent = '— ' + name;
-  div.append(p, span);
-  leafWall.prepend(div);
-  if (save) {
-    const arr = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
-    arr.push({ name, text });
-    localStorage.setItem(WISH_KEY, JSON.stringify(arr));
+const wishUrlParams = new URLSearchParams(window.location.search);
+const currentClientSlug = wishUrlParams.get('slug') || (window.TEMPLATE_DATA && window.TEMPLATE_DATA.slug) || 'tara';
+
+let activeWishes = [];
+
+function createCardEl(w) {
+  const card = document.createElement('div');
+  card.className = 'stream-wish-card';
+
+  const stamp = document.createElement('span');
+  stamp.className = 'wish-stamp-badge';
+  stamp.textContent = 'ROYAL BLESSING';
+
+  const msg = document.createElement('p');
+  msg.className = 'wish-msg';
+  msg.textContent = '“' + (w.message || w.text) + '”';
+
+  const foot = document.createElement('div');
+  foot.className = 'wish-foot';
+
+  const author = document.createElement('span');
+  author.className = 'wish-author';
+  author.textContent = '— ' + (w.name || w.guestName || 'Explorer');
+
+  const loc = document.createElement('span');
+  loc.className = 'wish-loc';
+  loc.innerHTML = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#2F5233" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${w.location || 'Tanuku, AP'}`;
+
+  foot.append(author, loc);
+  card.append(stamp, msg, foot);
+  return card;
+}
+
+function renderWishesStream() {
+  if (!leafWall) return;
+
+  if (activeWishes.length === 0) {
+    leafWall.innerHTML = `
+      <div class="leaf-empty-state" id="leafEmptyState">
+        <svg class="empty-quill-svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+          <circle cx="24" cy="24" r="22" fill="#FAF1E0" stroke="#DE8337" stroke-width="1.8"/>
+          <path d="M32 14c-4 0-10 6-12 12l-2 8 8-2c6-2 12-8 12-12-1-3-3-6-6-6z" fill="#DE8337" opacity="0.85"/>
+          <circle cx="20" cy="32" r="2" fill="#2F5233"/>
+        </svg>
+        <h4 class="empty-title">The Jungle Guestbook is Open</h4>
+        <p class="empty-sub">Be the first explorer to plant a heartfelt blessing for Princess Tara on our expedition wall!</p>
+      </div>
+    `;
+    return;
+  }
+
+  // If 1-2 wishes, display clean centered layout
+  if (activeWishes.length <= 2) {
+    leafWall.innerHTML = '';
+    const centerWrap = document.createElement('div');
+    centerWrap.className = 'leaf-wall-centered';
+    activeWishes.forEach((w) => {
+      centerWrap.appendChild(createCardEl(w));
+    });
+    leafWall.appendChild(centerWrap);
+    return;
+  }
+
+  // If 3+ wishes, render dual-track continuous infinite marquee stream
+  leafWall.innerHTML = '';
+  const container = document.createElement('div');
+  container.className = 'jungle-stream-container';
+
+  const row1 = document.createElement('div');
+  row1.className = 'jungle-stream-row scroll-left';
+
+  const row2 = document.createElement('div');
+  row2.className = 'jungle-stream-row scroll-right';
+
+  const half = Math.ceil(activeWishes.length / 2);
+  const list1 = activeWishes.slice(0, half);
+  const list2 = activeWishes.slice(half);
+
+  // Duplicate items for 100% gapless infinite conveyor scrolling
+  const repeatCount1 = Math.max(3, Math.ceil(8 / list1.length));
+  for (let r = 0; r < repeatCount1; r++) {
+    list1.forEach((w) => row1.appendChild(createCardEl(w)));
+  }
+
+  const repeatCount2 = Math.max(3, Math.ceil(8 / (list2.length || 1)));
+  for (let r = 0; r < repeatCount2; r++) {
+    (list2.length > 0 ? list2 : list1).forEach((w) => row2.appendChild(createCardEl(w)));
+  }
+
+  container.appendChild(row1);
+  if (activeWishes.length >= 4) {
+    container.appendChild(row2);
+  }
+  leafWall.appendChild(container);
+}
+
+// Fetch live wishes from Firebase Firestore
+async function loadLiveWishes() {
+  try {
+    const res = await fetch(`/api/wishes?slug=${encodeURIComponent(currentClientSlug)}`);
+    if (res.ok) {
+      const data = await res.json();
+      activeWishes = data.wishes || [];
+      renderWishesStream();
+    }
+  } catch (err) {
+    console.warn('[Wishes Live Fetch]', err);
   }
 }
 
-JSON.parse(localStorage.getItem(WISH_KEY) || '[]').forEach((w) => addLeaf(w.name, w.text, false));
+loadLiveWishes();
 
-wishForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('wishName').value.trim();
-  const text = document.getElementById('wishText').value.trim();
-  if (!name || !text) return;
-  addLeaf(name, text, true);
-  wishForm.reset();
-  burstLeaves(60);
+// High-precision client location resolution
+let resolvedGuestLocation = '';
+
+async function detectPreciseLocation() {
+  try {
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          try {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+            const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+            if (res.ok) {
+              const data = await res.json();
+              const locality = data.locality || data.city || data.principalSubdivision;
+              const region = data.principalSubdivision === 'Andhra Pradesh' ? 'AP' : (data.principalSubdivision || '');
+              if (locality) {
+                resolvedGuestLocation = region ? `${locality}, ${region}` : locality;
+              }
+            }
+          } catch (e) {}
+        },
+        () => {},
+        { timeout: 3500, maximumAge: 300000 }
+      );
+    }
+  } catch (e) {}
+}
+
+detectPreciseLocation();
+
+// Quick-pick inspiration chip buttons
+document.querySelectorAll('.wish-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const textInput = document.getElementById('wishText');
+    const charCount = document.getElementById('wishCharCount');
+    if (textInput) {
+      textInput.value = btn.getAttribute('data-text') || '';
+      textInput.focus();
+      if (charCount) {
+        charCount.textContent = `${textInput.value.length} / 140`;
+      }
+    }
+  });
 });
 
-// ===== RSVP =====
+const wishTextEl = document.getElementById('wishText');
+const wishCharCountEl = document.getElementById('wishCharCount');
+if (wishTextEl && wishCharCountEl) {
+  wishTextEl.addEventListener('input', () => {
+    wishCharCountEl.textContent = `${wishTextEl.value.length} / 140`;
+  });
+}
+
+if (wishForm) {
+  wishForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById('wishName');
+    const textInput = document.getElementById('wishText');
+    const submitBtn = document.getElementById('wishSubmitBtn');
+
+    const name = (nameInput ? nameInput.value : '').trim();
+    const text = (textInput ? textInput.value : '').trim();
+    if (!name || !text) return;
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Planting Blessing...</span>`;
+    }
+
+    const newWish = {
+      id: `local-${Date.now()}`,
+      name,
+      message: text,
+      location: resolvedGuestLocation || 'Tanuku, AP',
+      submittedAt: new Date().toISOString(),
+    };
+
+    activeWishes.unshift(newWish);
+    renderWishesStream();
+    wishForm.reset();
+    if (wishCharCountEl) wishCharCountEl.textContent = '0 / 140';
+    burstLeaves(80);
+
+    try {
+      await fetch('/api/wishes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug: currentClientSlug,
+          name,
+          message: text,
+          clientLocation: resolvedGuestLocation || undefined,
+        }),
+      });
+    } catch (err) {
+      console.warn('[Wish Post Error]', err);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
+          <svg class="wish-btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#FFFDF8"/>
+          </svg>
+          <span class="wish-btn-text">Plant Your Blessing</span>
+          <svg class="wish-arrow-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        `;
+      }
+    }
+  });
+}
+
+// ===== RSVP Passport Permit Submission =====
 const rsvpForm = document.getElementById('rsvpForm');
 const rsvpDone = document.getElementById('rsvpDone');
-rsvpForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  rsvpForm.classList.add('hidden');
-  rsvpDone.classList.remove('hidden');
-  burstLeaves();
-});
+
+if (rsvpForm) {
+  rsvpForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerText = 'Stamping Permit...';
+    }
+
+    const formData = new FormData(rsvpForm);
+    const guestName = (formData.get('name') || '').trim();
+    const phone = (formData.get('phone') || '').trim();
+    const attending = formData.get('attending') === 'yes';
+    const guestCount = parseInt(formData.get('guests') || formData.get('count') || '1', 10) || 1;
+    const note = (formData.get('note') || '').trim();
+
+    // Dynamic slug from URL query params or data config
+    const urlParams = new URLSearchParams(window.location.search);
+    const slug = urlParams.get('slug') || (window.TEMPLATE_DATA && window.TEMPLATE_DATA.slug) || 'tara';
+
+    try {
+      await fetch('/api/rsvp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug,
+          guestName,
+          attending,
+          guestCount: attending ? guestCount : 0,
+          message: note,
+          clientLocation: resolvedGuestLocation || undefined,
+          customFieldValues: {
+            phone: phone || undefined,
+          },
+        }),
+      });
+    } catch (err) {
+      console.warn('[RSVP Post Error]', err);
+    }
+
+    rsvpForm.classList.add('hidden');
+    if (rsvpDone) {
+      rsvpDone.classList.remove('hidden');
+      rsvpDone.innerHTML = `
+        <div style="background: linear-gradient(145deg, #FFFDF8 0%, #FAF0DD 100%); border: 2.5px solid #5B8E46; border-radius: 24px; padding: 32px 24px; max-width: 480px; margin: 0 auto; box-shadow: 0 12px 30px rgba(45,25,10,0.12), 0 4px 0 #3D6B2C; text-align: center;">
+          <div style="width: 52px; height: 52px; margin: 0 auto 12px; background: #2F5233; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(47,82,51,0.3);">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#F2CE4B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3 style="font-family: 'Lilita One', cursive; color: #2F5233; font-size: 1.6rem; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.8px;">Passport Stamped!</h3>
+          <p style="color: #5C4A38; font-size: 1.02rem; margin: 0; line-height: 1.5;">Thank you, <strong>${guestName}</strong>! Your expedition entry permit is confirmed. See you in the safari on <strong>6 September</strong>!</p>
+        </div>
+      `;
+    }
+    burstLeaves(90);
+  });
+}
 
 // ===== Leaf & petal confetti =====
 const canvas = document.getElementById('leafConfetti');
