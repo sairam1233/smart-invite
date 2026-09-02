@@ -2214,8 +2214,9 @@ section {
 
 /* Dispatch Blessing Card */
 .wish-dispatch-card {
-  max-width: 680px;
-  margin: 0 auto 50px;
+  max-width: 580px;
+  width: calc(100% - 40px);
+  margin: 0 auto 36px;
   background: linear-gradient(145deg, #FFFDF8 0%, #FAF2E4 100%);
   border-radius: 28px;
   border: 2px solid #EADBCE;
@@ -2224,7 +2225,7 @@ section {
     0 4px 0 #D8C3A8;
   overflow: hidden;
   position: relative;
-  margin: 10px;
+  box-sizing: border-box;
 }
 
 .wish-dispatch-header {
