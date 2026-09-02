@@ -16,25 +16,58 @@ export async function generateStaticParams() {
 
 // ─── Per-page metadata ───────────────────────────────────────────────────────
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { template, slug } = await params;
   const data = await getInviteData(slug);
   if (!data) return { title: "Invitation Not Found" };
 
-  const { couple, ceremony, venue, child } = data;
+  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
+  const { couple, ceremony, venue, child, assets } = data;
+
   const title = child?.name
-    ? `${child.name} — 1st Birthday Safari Invitation`
+    ? `${child.displayName || child.name}'s 1st Birthday Safari Expedition 🦁🎂`
     : `${couple?.groom ?? "Celebration"} & ${couple?.bride ?? ""} — Wedding Invitation`;
+
   const description = child?.name
-    ? `Join us for ${child.name}'s 1st Birthday Safari Celebration on ${ceremony?.date} at ${venue?.name}, ${venue?.address}.`
+    ? `You're warmly invited to celebrate Princess Tara's 1st Birthday Safari Adventure on ${ceremony?.date || "Sunday, 6 September 2026"} at ${venue?.name || "CM Function Hall, Tanuku"}! RSVP, event schedule & blessings inside 🎟️✨`
     : `Join us as ${couple?.groom} and ${couple?.bride} celebrate their wedding on ${ceremony?.date} at ${venue?.name}, ${venue?.address}.`;
+
+  const rawImage =
+    assets?.shareImage ||
+    assets?.coverImage ||
+    `/templates/${template}/assets/baby-tara-share.jpg`;
+
+  const imageUrl = rawImage.startsWith("http") ? rawImage : `${BASE_URL}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
+  const pageUrl = `${BASE_URL}/invite/${template}/${slug}`;
 
   return {
     title,
     description,
+    metadataBase: new URL(BASE_URL),
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
+      type: "website",
+      url: pageUrl,
+      siteName: child?.displayName || "Smart Invites",
       title,
       description,
-      images: data.assets?.coverImage ? [{ url: data.assets.coverImage }] : [],
+      images: [
+        {
+          url: imageUrl,
+          secureUrl: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+          type: "image/jpeg",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
     },
   };
 }

@@ -50,6 +50,7 @@ export interface ContactEntry {
 // ─── Assets ────────────────────────────────────────────────────────────────
 export interface InviteAssets {
   coverImage?: string;
+  shareImage?: string;
   groomPhoto?: string;
   bridePhoto?: string;
   music?: string;

@@ -36,7 +36,8 @@
     { "time": "9:00 PM", "title": "Royal Dinner Feast", "note": "Delicious dinner buffet & celebratory royal feast" }
   ],
   "assets": {
-    "coverImage": "assets/img1.jpg",
+    "coverImage": "assets/baby-tara-share.jpg",
+    "shareImage": "assets/baby-tara-share.jpg",
     "music": "assets/audio/tara-birthday-song.mp3",
     "gallery": [
       { "src": "assets/img2.jpg", "caption": "sleigh ride" },

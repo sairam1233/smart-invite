@@ -49,7 +49,8 @@
   ],
 
   "assets": {
-    "coverImage": "/templates/baby-little-safari/assets/img1.jpg",
+    "coverImage": "/templates/baby-little-safari/assets/baby-tara-share.jpg",
+    "shareImage": "/templates/baby-little-safari/assets/baby-tara-share.jpg",
     "music": "/templates/baby-little-safari/assets/audio/tara-birthday-song.mp3",
     "gallery": [
       { "src": "/templates/baby-little-safari/assets/img2.jpg", "caption": "sleigh ride" },
