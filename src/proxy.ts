@@ -6,6 +6,14 @@ export function proxy(req: NextRequest) {
 
   // If visiting /login, redirect to dashboard if already logged in
   if (pathname === "/login") {
+    // A page found the session cookie invalid/revoked: clear it, otherwise
+    // /login -> /dashboard -> /login loops forever.
+    if (req.nextUrl.searchParams.has("expired")) {
+      const res = NextResponse.next();
+      res.cookies.delete("smartinvite-admin-session");
+      res.cookies.delete("smartinvite-client-session");
+      return res;
+    }
     const adminSession = req.cookies.get("smartinvite-admin-session");
     if (adminSession) return NextResponse.redirect(new URL("/admin", req.url));
     const clientSession = req.cookies.get("smartinvite-client-session");

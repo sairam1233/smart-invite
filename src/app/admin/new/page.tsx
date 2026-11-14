@@ -88,7 +88,7 @@ export default function NewInvitationPage() {
 
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
   const autoSlug = slug || (clientName ? clientName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "new-client");
-  const inviteUrl = `${BASE_URL}/invite/${template}/${autoSlug}`;
+  const inviteUrl = `${BASE_URL}/${autoSlug}`;
 
   const PLAN_PRICES: Record<string, string> = {
     Basic: "999", Premium: "1499", Custom: "3499", "Fully Custom": "8000",

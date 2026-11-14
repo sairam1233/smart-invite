@@ -1,0 +1,345 @@
+/* ============================================================
+   Mangalmay — Maroon & Gold wedding invitation
+   Ported from public/templates/Mangalmay-Maroon-Gold/styles.css.
+   Every rule is scoped under .mgm so it can't leak into the site.
+   ============================================================ */
+.mgm{
+  --maroon:#5a1320;
+  --maroon-d:#430d18;
+  --maroon-dd:#350a12;
+  --maroon-l:#6e1a29;
+  --gold:#d8b25a;
+  --gold-l:#f0d893;
+  --gold-d:#a87f2e;
+  --cream:#f6ecd6;
+  --cream-2:#efe2c4;
+  --ink:#2a0f14;
+  --script:"Great Vibes",cursive;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Jost",system-ui,sans-serif;
+  --wrap:680px;
+  --ease:cubic-bezier(.22,1,.36,1);           /* soft "spring-out", Apple-like */
+  --focus:0 0 0 3px rgba(240,216,147,.55);
+
+  position:relative;min-height:100dvh;
+  font-family:var(--serif);
+  color:var(--cream);
+  background:
+    radial-gradient(140% 90% at 50% 0%, var(--maroon-l) 0%, var(--maroon) 42%, var(--maroon-d) 100%)
+    fixed,
+    var(--maroon-d);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* Other templates' global CSS (WeddingRoyal: body{max-width:480px}, AanyaArjun: ivory body)
+   is bundled on every invite page — undo it only on pages that render this template. */
+body:has(.mgm){max-width:none;margin:0;background:#430d18}
+.mgm *{box-sizing:border-box;margin:0;padding:0}
+.mgm img{display:block;max-width:100%}
+.mgm sup{font-size:.55em;vertical-align:super}
+.mgm h1,.mgm h2,.mgm h3{text-wrap:balance}
+.mgm p{text-wrap:pretty}
+.mgm .mgm-intro-mantra,.mgm .mgm-mantra{display:flex !important;flex-wrap:wrap;justify-content:center;gap:.35em 1.2em}
+.mgm .mgm-intro-mantra span,.mgm .mgm-mantra span{white-space:nowrap}
+.mgm .mgm-intro-bless,.mgm .mgm-hero-lead,.mgm .mgm-mantra,.mgm .mgm-rel,.mgm .mgm-foot-invited{text-wrap:balance}
+
+/* fine film grain so the maroon doesn't look like a flat fill */
+.mgm::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* faint half-drop buta (paisley) print behind everything */
+.mgm::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("/templates/Mangalmay-Maroon-Gold/assets/pattern.svg");
+  background-size:120px;background-repeat:repeat;
+  opacity:.05;
+}
+
+.mgm .mgm-divider{width:230px;margin:14px auto;opacity:.92}
+.mgm .mgm-divider.mgm-flip{transform:scaleY(-1)}
+
+/* =================== OPENING COVER =================== */
+.mgm .mgm-intro{
+  position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  padding:22px;
+  background:
+    radial-gradient(130% 100% at 50% 18%, var(--maroon-l) 0%, var(--maroon) 45%, var(--maroon-dd) 100%);
+  transition:opacity 1s ease, visibility 1s;
+}
+.mgm .mgm-intro.mgm-done{opacity:0;visibility:hidden}
+/* opening: the card zooms gently toward you and dissolves, revealing the page */
+.mgm .mgm-intro-card{transition:transform 1s var(--ease),filter 1s var(--ease),opacity .8s ease}
+.mgm .mgm-intro.mgm-done .mgm-intro-card{transform:scale(1.12);filter:blur(8px);opacity:0}
+.mgm .mgm-intro-card{
+  position:relative;width:min(440px,100%);
+  padding:48px 30px 40px;text-align:center;
+  border:1px solid rgba(216,178,90,.5);
+  border-radius:6px;
+  box-shadow:0 0 0 6px rgba(216,178,90,.10), inset 0 0 60px rgba(0,0,0,.35);
+}
+.mgm .mgm-ic-corner{position:absolute;width:118px;opacity:.95}
+.mgm .mgm-ic-tl{top:-2px;left:-2px}
+.mgm .mgm-ic-tr{top:-2px;right:-2px;transform:scaleX(-1)}
+.mgm .mgm-ic-bl{bottom:-2px;left:-2px;transform:scaleY(-1)}
+.mgm .mgm-ic-br{bottom:-2px;right:-2px;transform:scale(-1)}
+.mgm .mgm-intro-inner>*{opacity:0;transform:translateY(14px);animation:mgm-rise 1s var(--ease) forwards}
+.mgm .mgm-intro-ganesha{width:100px;margin:0 auto 10px;animation-delay:.1s}
+.mgm .mgm-intro-mantra{display:block;font-family:var(--sans);font-size:.74rem;letter-spacing:.22em;
+  color:var(--gold-l);text-transform:uppercase;animation-delay:.35s}
+.mgm .mgm-intro-bless{display:block;margin-top:12px;font-size:1.06rem;font-style:italic;color:var(--cream-2);animation-delay:.55s}
+.mgm .mgm-intro-sub{display:block;margin-top:22px;font-family:var(--sans);font-size:.68rem;font-weight:500;
+  letter-spacing:.32em;text-transform:uppercase;color:var(--gold);animation-delay:.75s}
+/* the couple's names are the hero of the cover */
+.mgm .mgm-intro-title{font-family:var(--script);font-size:clamp(3.1rem,15vw,4.4rem);font-weight:400;line-height:.95;
+  color:var(--gold-l);margin:10px 0 4px;animation-delay:.95s;
+  text-shadow:0 2px 22px rgba(30,4,10,.55)}
+.mgm .mgm-intro-title span{display:block}
+.mgm .mgm-intro-title em{display:block;font-style:normal;font-size:.5em;color:var(--gold);line-height:1.1}
+.mgm .mgm-intro-date{display:block;margin-top:10px;font-size:1.08rem;letter-spacing:.02em;color:var(--cream);animation-delay:1.1s}
+.mgm .mgm-open-btn{
+  margin-top:28px;animation-delay:1.3s;min-height:48px;
+  font-family:var(--sans);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--maroon-d);background:linear-gradient(180deg,var(--gold-l),var(--gold));
+  border:0;padding:13px 30px;border-radius:999px;cursor:pointer;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s}
+.mgm .mgm-open-btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(0,0,0,.7)}
+.mgm .mgm-open-btn:active,.mgm .mgm-btn-gold:active{transform:scale(.97);transition-duration:.1s}
+.mgm .mgm-open-btn:focus-visible,.mgm .mgm-btn-gold:focus-visible,.mgm .mgm-music-btn:focus-visible{outline:none;box-shadow:var(--focus)}
+@keyframes mgm-rise{to{opacity:1;transform:none}}
+
+/* =================== FIXED FRAME =================== */
+.mgm .mgm-frame{position:fixed;inset:0;z-index:40;pointer-events:none}
+.mgm .mgm-fc{position:absolute;width:112px;opacity:.85;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.mgm .mgm-fc-tl{top:6px;left:6px}
+.mgm .mgm-fc-tr{top:6px;right:6px;transform:scaleX(-1)}
+.mgm .mgm-fc-bl{bottom:6px;left:6px;transform:scaleY(-1)}
+.mgm .mgm-fc-br{bottom:6px;right:6px;transform:scale(-1)}
+
+/* =================== MUSIC BUTTON =================== */
+.mgm .mgm-music-btn{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;
+  width:48px;height:48px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:50%;cursor:pointer;
+  background:rgba(67,13,24,.85);border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px -8px rgba(0,0,0,.6);transition:transform .2s}
+.mgm .mgm-music-btn:hover{transform:scale(1.08)}
+.mgm .mgm-eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+.mgm .mgm-eq i{width:3px;height:6px;background:var(--gold-l);border-radius:2px}
+.mgm .mgm-music-btn.mgm-playing .mgm-eq i{animation:mgm-bounce .9s ease-in-out infinite}
+.mgm .mgm-music-btn.mgm-playing .mgm-eq i:nth-child(2){animation-delay:.2s}
+.mgm .mgm-music-btn.mgm-playing .mgm-eq i:nth-child(3){animation-delay:.4s}
+.mgm .mgm-music-btn.mgm-playing .mgm-eq i:nth-child(4){animation-delay:.15s}
+@keyframes mgm-bounce{0%,100%{height:5px}50%{height:17px}}
+
+/* =================== LAYOUT =================== */
+.mgm main{position:relative;z-index:10}
+.mgm .mgm-section{max-width:var(--wrap);margin:0 auto;padding:74px 26px}
+.mgm .mgm-head{text-align:center;margin-bottom:34px}
+.mgm .mgm-kicker{display:inline-block;font-family:var(--serif);font-style:italic;font-size:1.1rem;
+  letter-spacing:.01em;color:var(--gold)}
+.mgm .mgm-head h2{font-size:clamp(2.3rem,9vw,2.8rem);font-weight:500;line-height:1.05;color:var(--cream);
+  margin-top:2px;letter-spacing:-.015em}
+.mgm .mgm-mantra{font-family:var(--sans);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l)}
+
+/* =================== HERO =================== */
+.mgm .mgm-hero{position:relative;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  padding:120px 22px 80px}
+.mgm .mgm-hero-card{
+  position:relative;z-index:2;width:min(480px,100%);text-align:center;
+  padding:54px 34px 46px;
+  background:linear-gradient(180deg, rgba(110,26,41,.55), rgba(67,13,24,.55));
+  border:1px solid rgba(216,178,90,.45);border-radius:8px;
+  box-shadow:0 0 0 5px rgba(216,178,90,.10), 0 30px 70px -34px rgba(0,0,0,.7),
+    inset 0 0 70px rgba(0,0,0,.28)}
+.mgm .mgm-hero-ganesha{width:104px;margin:0 auto 12px}
+.mgm .mgm-hero-lead{margin-top:10px;font-size:1.12rem;font-style:italic;color:var(--cream-2);line-height:1.5}
+.mgm .mgm-hero-body{margin:6px auto 0;max-width:30ch;font-size:1.14rem;color:var(--cream-2);line-height:1.55}
+/* full names with honorifics, as on the printed card */
+.mgm .mgm-script-name{margin-top:18px;font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,7vw,2.1rem);
+  line-height:1.15;letter-spacing:-.01em;color:var(--gold-l);text-shadow:0 2px 20px rgba(30,4,10,.45)}
+.mgm .mgm-script-name span{display:block}
+.mgm .mgm-script-name em{display:block;margin:4px 0;font-family:var(--script);font-style:normal;font-weight:400;
+  font-size:1.6em;line-height:1;color:var(--gold)}
+.mgm .mgm-hero-foot{font-size:1.05rem;line-height:1.6;color:var(--cream-2);margin-top:4px}
+.mgm .mgm-hero-foot strong{font-weight:600;color:var(--cream);letter-spacing:.01em}
+.mgm .mgm-paisley-float{position:absolute;z-index:1;opacity:.5}
+.mgm .mgm-paisley-float img{width:84px}
+.mgm .mgm-p1{top:14%;left:6%;transform:rotate(-12deg)}
+.mgm .mgm-p2{bottom:12%;right:7%;transform:rotate(168deg)}
+
+/* =================== COUPLE =================== */
+.mgm .mgm-couple-grid{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.mgm .mgm-person{flex:1 1 230px;max-width:280px;text-align:center}
+.mgm .mgm-portrait{position:relative;width:170px;height:170px;margin:0 auto 18px}
+.mgm .mgm-portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%;
+  border:2px solid var(--gold);box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+.mgm .mgm-portrait .mgm-ring{position:absolute;inset:-9px;border:1px solid rgba(216,178,90,.5);border-radius:50%}
+.mgm .mgm-person h3{font-size:1.55rem;color:var(--gold-l);font-weight:500}
+.mgm .mgm-person .mgm-rel{font-family:var(--sans);font-size:.78rem;letter-spacing:.04em;color:var(--cream-2);margin:4px 0 10px}
+.mgm .mgm-person .mgm-bio{font-size:1.06rem;color:var(--cream-2);line-height:1.5}
+.mgm .mgm-amp{font-family:var(--script);font-size:3rem;color:var(--gold);align-self:center}
+
+/* =================== DETAILS =================== */
+/* glass card: soft inner highlight on the top edge, tinted (maroon) shadow */
+.mgm .mgm-detail-card{display:flex;align-items:center;gap:0;max-width:560px;margin:0 auto;
+  background:linear-gradient(180deg,rgba(110,26,41,.55),rgba(53,10,18,.55));
+  border:1px solid rgba(216,178,90,.35);border-radius:22px;padding:26px 24px;
+  box-shadow:inset 0 1px 0 rgba(240,216,147,.18),0 30px 60px -30px rgba(25,3,8,.85);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mgm .mgm-when,.mgm .mgm-where{flex:1;display:flex;align-items:center;gap:18px;text-align:left;padding:0 10px}
+.mgm .mgm-when-text,.mgm .mgm-where>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mgm .mgm-when strong,.mgm .mgm-where strong{font-size:1.45rem;font-weight:600;line-height:1.2;color:var(--cream)}
+.mgm .mgm-when-text span,.mgm .mgm-where span{font-size:1.04rem;line-height:1.4;color:var(--cream-2);text-wrap:balance}
+.mgm .mgm-when-text .mgm-soft{font-style:italic;color:var(--gold-l)}
+.mgm .mgm-dlabel{font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.mgm .mgm-where span.mgm-dlabel,.mgm .mgm-when-text span.mgm-dlabel{font-size:.66rem;color:var(--gold)}
+.mgm .mgm-dicon{flex:none;width:44px;height:44px;padding:10px;border-radius:14px;stroke:var(--gold-l);stroke-width:1.5;fill:none;
+  background:rgba(216,178,90,.12);border:1px solid rgba(216,178,90,.3)}
+/* calendar tile, Apple-Calendar-icon style */
+.mgm .mgm-cal{flex:none;width:86px;border-radius:18px;overflow:hidden;text-align:center;
+  background:linear-gradient(180deg,#fbf3e1,#efe0c0);
+  box-shadow:0 14px 26px -12px rgba(20,3,8,.75),inset 0 -2px 0 rgba(168,127,46,.25)}
+.mgm .mgm-cal-m{display:block;padding:5px 0 4px;font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--cream);background:linear-gradient(180deg,var(--maroon-l),var(--maroon))}
+.mgm .mgm-cal b{display:block;font-family:var(--serif);font-size:2.9rem;font-weight:600;line-height:1;color:var(--maroon);
+  margin-top:6px;font-variant-numeric:lining-nums}
+.mgm .mgm-cal-y{display:block;padding:2px 0 9px;font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.16em;color:rgba(110,26,41,.72)}
+.mgm .mgm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mgm .mgm-dsep{align-self:stretch;width:1px;background:linear-gradient(180deg,transparent,rgba(216,178,90,.6),transparent);margin:0 8px}
+.mgm .mgm-detail-note{margin-top:18px;text-align:center;font-style:italic;font-size:1.15rem;color:var(--gold-l)}
+.mgm .mgm-cd-done{margin:34px auto 6px;max-width:30ch;text-align:center;font-size:1.25rem;font-style:italic;color:var(--gold-l)}
+/* countdown: one connected strip, like the Clock app */
+.mgm .mgm-countdown{margin:34px auto 0;max-width:440px;text-align:center}
+.mgm .mgm-cd-label{display:block;margin-bottom:12px;font-style:italic;font-size:1.02rem;color:var(--cream-2)}
+.mgm .mgm-cd-strip{display:grid;grid-template-columns:repeat(4,1fr);border-radius:18px;overflow:hidden;
+  border:1px solid rgba(216,178,90,.35);background:rgba(53,10,18,.45);
+  box-shadow:inset 0 1px 0 rgba(240,216,147,.15)}
+.mgm .mgm-cd{padding:14px 4px 12px;text-align:center}
+.mgm .mgm-cd+.mgm-cd{border-left:1px solid rgba(216,178,90,.22)}
+.mgm .mgm-cd b{display:block;font-family:var(--sans);font-size:1.9rem;font-weight:300;line-height:1.1;color:var(--gold-l);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mgm .mgm-cd span{font-family:var(--sans);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-2)}
+/* buttons */
+.mgm .mgm-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.mgm .mgm-btn-gold,.mgm .mgm-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;padding:13px 26px;border-radius:999px;cursor:pointer;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
+.mgm .mgm-btn-gold{color:var(--maroon-d);background:linear-gradient(180deg,var(--gold-l),var(--gold));border:0;
+  box-shadow:0 12px 26px -12px rgba(20,3,8,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+.mgm .mgm-btn-ghost{color:var(--gold-l);background:rgba(216,178,90,.08);border:1px solid rgba(216,178,90,.5)}
+.mgm .mgm-btn-gold svg,.mgm .mgm-btn-ghost svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.mgm .mgm-btn-gold:hover,.mgm .mgm-btn-ghost:hover{transform:translateY(-2px)}
+.mgm .mgm-btn-ghost:hover{background:rgba(216,178,90,.16)}
+.mgm .mgm-btn-ghost:active{transform:scale(.97);transition-duration:.1s}
+.mgm .mgm-btn-ghost:focus-visible{outline:none;box-shadow:var(--focus)}
+.mgm .mgm-btn-gold:disabled{opacity:.6;cursor:default;transform:none}
+.mgm .mgm-rsvp-form .mgm-btn-gold{justify-self:center;width:max-content}
+
+/* =================== EVENTS =================== */
+.mgm .mgm-event-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mgm .mgm-event{padding:26px 20px;text-align:center;border-radius:8px;
+  background:rgba(67,13,24,.45);border:1px solid rgba(216,178,90,.34);
+  transition:transform .3s, border-color .3s}
+.mgm .mgm-event:hover{transform:translateY(-4px);border-color:var(--gold)}
+.mgm .mgm-ev-lotus{width:48px;margin:0 auto 8px;opacity:.92}
+.mgm .mgm-event h3{font-size:1.5rem;color:var(--gold-l);font-weight:500}
+.mgm .mgm-ev-date{display:block;font-family:var(--sans);font-size:.74rem;letter-spacing:.1em;color:var(--gold);margin:3px 0 8px}
+.mgm .mgm-event p{font-size:1.02rem;color:var(--cream-2);line-height:1.45}
+.mgm .mgm-event.mgm-feature{grid-column:1 / -1;
+  background:linear-gradient(180deg,rgba(110,26,41,.7),rgba(67,13,24,.7));
+  border-color:var(--gold)}
+.mgm .mgm-ev-tag{display:inline-block;font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--maroon-d);background:var(--gold);padding:3px 12px;border-radius:999px;margin-bottom:6px}
+
+/* =================== RSVP =================== */
+.mgm .mgm-rsvp-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px;margin:0 auto}
+/* shared RSVPForm markup: name + guests side by side, everything else full width */
+.mgm .mgm-rsvp-form>select,.mgm .mgm-rsvp-form>textarea,.mgm .mgm-rsvp-form>p{grid-column:1 / -1}
+.mgm .mgm-rsvp-form ::placeholder{color:rgba(239,226,196,.55)}
+.mgm .mgm-rsvp-form option{background:var(--maroon-d);color:var(--cream)}
+.mgm .mgm-rsvp-form input,.mgm .mgm-rsvp-form select,.mgm .mgm-rsvp-form textarea{
+  font-family:var(--serif);font-size:1.05rem;color:var(--cream);
+  background:rgba(53,10,18,.6);border:1px solid rgba(216,178,90,.4);
+  border-radius:10px;padding:12px 14px;min-height:48px;outline:none;width:100%;
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.mgm .mgm-rsvp-form input:focus,.mgm .mgm-rsvp-form select:focus,.mgm .mgm-rsvp-form textarea:focus{border-color:var(--gold);box-shadow:var(--focus)}
+.mgm .mgm-rsvp-form .mgm-btn-gold{grid-column:1 / -1;margin-top:4px}
+/* thanks message is rendered by the shared RSVPForm with its own class name */
+.mgm .rsvp-thanks{color:var(--gold-l) !important;font-size:1.25rem}
+
+/* =================== FOOTER =================== */
+.mgm .mgm-footer{text-align:center;padding:60px 26px 110px;
+  background:linear-gradient(180deg,transparent, var(--maroon-dd));position:relative}
+.mgm .mgm-foot-kalash{width:64px;margin:0 auto 14px}
+.mgm .mgm-foot-bless{font-family:var(--sans);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.mgm .mgm-foot-fam{font-size:1.7rem;color:var(--cream);margin-top:6px}
+.mgm .mgm-foot-invited{font-size:1.35rem;color:var(--gold-l);line-height:1.45;margin-top:6px}
+.mgm .mgm-foot-gap{margin-top:26px}
+.mgm .mgm-foot-names{font-family:var(--script);font-size:2.4rem;color:var(--gold-l);margin-top:6px}
+.mgm .mgm-foot-names em{font-style:normal;font-family:var(--serif);font-size:1.1rem;color:var(--cream-2);margin:0 6px;vertical-align:middle}
+.mgm .mgm-foot-date{font-family:var(--sans);font-size:.84rem;letter-spacing:.12em;color:var(--cream-2);margin-top:4px}
+
+/* =================== DELIGHT =================== */
+/* gold-foil names: a soft highlight sweeps across every few seconds */
+.mgm .mgm-foil,.mgm .mgm-foil *{color:transparent !important}
+.mgm .mgm-foil{
+  background:linear-gradient(100deg,#c99a3e 0%,#f0d893 30%,#fff6d8 45%,#f0d893 55%,#c99a3e 85%) 0 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;text-shadow:none;
+  filter:drop-shadow(0 2px 14px rgba(30,4,10,.55));
+  animation:mgm-rise 1s var(--ease) .95s forwards,mgm-foil 6s ease-in-out 2.4s infinite}
+.mgm .mgm-foot-names.mgm-foil{animation:mgm-foil 6s ease-in-out 1s infinite}
+@keyframes mgm-foil{0%,55%{background-position:100% 0}100%{background-position:-60% 0}}
+
+/* reading progress hairline */
+.mgm .mgm-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold-l));box-shadow:0 0 8px rgba(240,216,147,.6)}
+
+/* petal shower on opening */
+.mgm .mgm-petals{position:fixed;inset:0;z-index:115;pointer-events:none;overflow:hidden}
+.mgm .mgm-petal{position:absolute;top:-6vh;border-radius:80% 0 80% 0;opacity:0;
+  animation:mgm-fall linear forwards;will-change:transform,opacity}
+.mgm .mgm-petal-marigold{background:radial-gradient(circle at 30% 30%,#ffc55a,#f08c1c 70%,#c8660e)}
+.mgm .mgm-petal-jasmine{background:radial-gradient(circle at 30% 30%,#fffdf6,#f3ead6 70%,#d9cba8);border-radius:50% 50% 50% 0}
+@keyframes mgm-fall{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}
+  10%{opacity:.95}
+  85%{opacity:.85}
+  100%{opacity:0;transform:translate3d(var(--drift),112vh,0) rotate(540deg)}}
+
+/* share */
+.mgm .mgm-share{margin-top:26px}
+.mgm .mgm-share-note{margin-top:10px;font-family:var(--sans);font-size:.8rem;color:var(--cream-2)}
+
+/* =================== REVEAL =================== */
+.mgm .mgm-reveal{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease), transform 1s var(--ease)}
+.mgm .mgm-reveal.mgm-in{opacity:1;transform:none}
+.mgm .mgm-reveal.mgm-d1{transition-delay:.12s}
+.mgm .mgm-reveal.mgm-d2{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  .mgm .mgm-reveal{opacity:1;transform:none;transition:none}
+  .mgm .mgm-intro-inner>*{animation:none;opacity:1;transform:none}
+  .mgm .mgm-foil{animation:none}
+  .mgm .mgm-petals{display:none}
+}
+
+/* =================== RESPONSIVE =================== */
+@media (max-width:600px){
+  /* small, quiet corners so they never sit on top of headings */
+  .mgm .mgm-fc{width:68px;opacity:.7}
+  .mgm .mgm-ic-corner{width:96px}
+  .mgm .mgm-section{padding:64px 22px 72px}
+  .mgm .mgm-hero{padding:96px 18px 72px}
+  .mgm .mgm-hero-card{padding:42px 22px 38px}
+  .mgm .mgm-event-grid{grid-template-columns:1fr}
+  .mgm .mgm-rsvp-form{grid-template-columns:1fr}
+  .mgm .mgm-detail-card{flex-direction:column;align-items:stretch;gap:20px;padding:22px 18px}
+  .mgm .mgm-when,.mgm .mgm-where{padding:0}
+  .mgm .mgm-dsep{align-self:auto;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(216,178,90,.55),transparent);margin:0}
+  .mgm .mgm-cd b{font-size:1.6rem}
+  .mgm .mgm-actions .mgm-btn-gold,.mgm .mgm-actions .mgm-btn-ghost{flex:1 1 140px;padding:13px 12px;white-space:nowrap;letter-spacing:.08em}
+  .mgm .mgm-amp{display:none}
+}

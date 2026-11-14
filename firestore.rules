@@ -4,15 +4,19 @@ service cloud.firestore {
 
     // ── Client invitation records ───────────────────────────────────────────
     // Collection: invitations/{slug}
-    // Active invitations can be read publicly (guests opening invite link).
-    // Draft/expired: blocked here — server-side code handles those paths.
-    // ALL WRITES via Admin SDK server routes only — never from browser.
+    // No browser access at all: these docs hold the client's email, mobile and
+    // payment amount. Guests and dashboards go through server routes (Admin SDK),
+    // which bypass these rules.
     match /invitations/{slug} {
-      allow read: if resource.data.status == 'active';
-      allow write: if false;
+      allow read, write: if false;
 
       // RSVPs: written only via /api/rsvp (Admin SDK) — no client access
       match /rsvps/{id} {
+        allow read, write: if false;
+      }
+
+      // Wishes: written only via /api/wishes (Admin SDK) — no client access
+      match /wishes/{id} {
         allow read, write: if false;
       }
     }

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
-import { FieldValue } from "firebase-admin/firestore";
+import { FieldPath, FieldValue } from "firebase-admin/firestore";
 import { getClientLocation } from "@/lib/geo";
+import { cleanLocation, cleanText, isValidSlug } from "@/lib/validate";
 
 // Simple in-memory rate limiting (IP-based)
 const rateLimit = new Map<string, { count: number; expires: number }>();
@@ -34,14 +35,16 @@ export async function POST(req: Request) {
 
   try {
     const data = await req.json();
-    const { slug, guestName, attending, guestCount, message, customFieldValues, honeypot, location, clientLocation } = data;
+    const { slug, attending, guestCount, customFieldValues, honeypot, location, clientLocation } = data;
+    const guestName = cleanText(data.guestName, 60);
+    const message = cleanText(data.message, 500);
 
     // Honeypot field for basic bot protection
     if (honeypot) {
       return NextResponse.json({ success: true }); // Fake success for bots
     }
 
-    if (!slug || !guestName) {
+    if (!isValidSlug(slug) || !guestName) {
       return NextResponse.json({ error: "Missing slug or name" }, { status: 400 });
     }
 
@@ -54,25 +57,33 @@ export async function POST(req: Request) {
     }
 
     // Automatically detect guest's location from IP / headers (or client precise location)
-    const guestLocation = (location || clientLocation || "").trim() || getClientLocation(req, "Tanuku, AP");
+    const guestLocation =
+      cleanLocation(location || clientLocation) ||
+      cleanLocation(getClientLocation(req, slug === "tara" ? "Tanuku, AP" : "Unknown")) ||
+      "Unknown";
+
+    // Accept boolean or "yes"/"no" strings — Boolean("no") would be true.
+    const isAttending = attending === true || String(attending).toLowerCase() === "yes";
 
     // Add RSVP to subcollection
     const rsvpRef = inviteRef.collection("rsvps").doc();
     await rsvpRef.set({
       guestName,
-      attending: Boolean(attending),
-      guestCount: Number(guestCount) || (attending ? 1 : 0),
+      attending: isAttending,
+      // Declines count 0; attendees 1–20 (stops "guestCount: 9999" from skewing the dashboard)
+      guestCount: isAttending ? Math.min(Math.max(Math.trunc(Number(guestCount)) || 1, 1), 20) : 0,
       message: message || null,
       location: guestLocation,
-      customFieldValues: customFieldValues || {},
+      customFieldValues: cleanCustomFields(customFieldValues),
       submittedAt: new Date().toISOString(),
     });
 
     // Increment RSVP count and update location counters
-    await inviteRef.update({
-      rsvpCount: FieldValue.increment(1),
-      [`views.byCity.${guestLocation}`]: FieldValue.increment(1),
-    });
+    // FieldPath (not a dotted string) so a "." in the city name stays one map key
+    await inviteRef.update(
+      "rsvpCount", FieldValue.increment(1),
+      new FieldPath("views", "byCity", guestLocation), FieldValue.increment(1),
+    );
 
     // Send EmailJS notification
     const emailjsServiceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
@@ -90,10 +101,10 @@ export async function POST(req: Request) {
             user_id: emailjsPublicKey,
             template_params: {
               guest_name: guestName,
-              attending: attending ? "Yes" : "No",
-              guest_count: guestCount,
+              attending: isAttending ? "Yes" : "No",
+              guest_count: isAttending ? guestCount : 0,
               phone: "Removed per privacy policy",
-              note: message || customFieldValues?.note || "None",
+              note: message || cleanText(customFieldValues?.note, 500) || "None",
               slug: slug,
             }
           })
@@ -109,4 +120,15 @@ export async function POST(req: Request) {
     console.error("[POST /api/rsvp] Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
+}
+
+/** Keep at most 10 short string answers from the RSVP form's custom fields. */
+function cleanCustomFields(value: unknown): Record<string, string> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(value).slice(0, 10)) {
+    const key = cleanText(k, 40).replace(/[^A-Za-z0-9_ -]/g, "");
+    if (key) out[key] = cleanText(String(v ?? ""), 300);
+  }
+  return out;
 }

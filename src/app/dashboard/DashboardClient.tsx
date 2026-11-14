@@ -49,6 +49,23 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
     }
   };
   
+  // Birthday (safari) invites have a child + a wishes wall; weddings have a couple.
+  const isBirthday = !!inviteData?.child;
+  const showWishes = isBirthday || wishList.length > 0;
+  const shareText = isBirthday
+    ? `👑 ${inviteData?.child?.displayName || inviteData?.child?.name || "Princess Tara"} is Turning ONE! 🦁🎂\n\n` +
+      `You're warmly invited to join our 1st Birthday Safari Adventure!\n` +
+      `📅 Sunday, 6 September 2026 at 6:00 PM\n` +
+      `📍 CM Function Hall, Tanuku\n\n` +
+      `✨ View Interactive Invitation & RSVP:\n${inviteUrl}`
+    : inviteData?.couple
+      ? `💍 ${inviteData.couple.groom} & ${inviteData.couple.bride} — Wedding Invitation\n\n` +
+        `We solicit your gracious presence to bless the couple.\n` +
+        `📅 ${[inviteData.ceremony?.day, inviteData.ceremony?.date].filter(Boolean).join(", ")}${inviteData.ceremony?.time ? ` at ${inviteData.ceremony.time}` : ""}\n` +
+        `📍 ${[inviteData.venue?.name, inviteData.venue?.address].filter(Boolean).join(", ")}\n\n` +
+        `✨ View invitation & RSVP:\n${inviteUrl}`
+      : `You're invited! View the invitation & RSVP:\n${inviteUrl}`;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<HTMLDivElement>(null);
 
@@ -104,14 +121,16 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
   const mobileViews  = byDevice["mobile"] ?? 0;
   const mobilePct    = totalViews > 0 ? Math.round((mobileViews / totalViews) * 100) : 0;
 
+  // Tara's (birthday) dashboard keeps its original Tanuku fallback; other clients see "Unknown".
+  const fallbackCity = isBirthday ? "Tanuku, AP" : "Unknown";
   const rawCityEntries = Object.entries(byCity);
   const cityMap: Record<string, number> = {};
   for (const [city, count] of rawCityEntries) {
-    const cleanCity = (!city || city === "Unknown" || city === "undefined") ? "Tanuku, AP" : city;
+    const cleanCity = (!city || city === "Unknown" || city === "undefined") ? fallbackCity : city;
     cityMap[cleanCity] = (cityMap[cleanCity] || 0) + count;
   }
   const cityEntries = Object.entries(cityMap).sort((a, b) => b[1] - a[1]);
-  if (cityEntries.length === 0) {
+  if (cityEntries.length === 0 && isBirthday) {
     cityEntries.push(["Tanuku, AP", totalViews || 1]);
   }
   const maxCityViews = cityEntries[0]?.[1] ?? 1;
@@ -134,7 +153,9 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
   // RSVPs summary
   const confirmed  = rsvps.filter(r => r.attending === true || r.attending === "yes" || r.attending === "Yes").length;
   const declined   = rsvps.filter(r => r.attending === false || r.attending === "no"  || r.attending === "No").length;
-  const totalGuests = rsvps.reduce((s, r) => s + (Number(r.guestCount) || 0), 0);
+  const isYes = (r: (typeof rsvps)[number]) => r.attending === true || r.attending === "yes" || r.attending === "Yes";
+  // Only people who are coming count toward the headcount
+  const totalGuests = rsvps.reduce((s, r) => s + (isYes(r) ? Number(r.guestCount) || 1 : 0), 0);
 
   // Dynamic Custom RSVP Fields
   const customConfig = inviteData?.features?.rsvpFields || [];
@@ -142,18 +163,18 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
   // CSV export
   const exportCsv = () => {
     const baseHeaders = ["Name", "Attending", "Guests", "Location", "Message", "Date"];
-    const customHeaders = customConfig.map(f => `"${f.label}"`);
+    const customHeaders = customConfig.map(f => csvCell(f.label));
     const header = [...baseHeaders, ...customHeaders].join(",");
 
     const rows = rsvps.map(r => {
-      const yes = r.attending === true || r.attending === "yes" || r.attending === "Yes";
-      const customVals = customConfig.map(f => `"${r.customFieldValues?.[f.id] ?? ""}"`);
+      const yes = isYes(r);
+      const customVals = customConfig.map(f => csvCell(r.customFieldValues?.[f.id]));
       return [
-        `"${r.guestName ?? ""}"`,
+        csvCell(r.guestName),
         yes ? "Yes" : "No",
-        r.guestCount ?? 1,
-        `"${r.location ?? "Tanuku, AP"}"`,
-        `"${r.message ?? ""}"`,
+        yes ? Number(r.guestCount) || 1 : 0,
+        csvCell(r.location ?? fallbackCity),
+        csvCell(r.message),
         r.submittedAt ? new Date(r.submittedAt).toLocaleDateString("en-IN") : "",
         ...customVals
       ].join(",");
@@ -286,13 +307,7 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
               {isActive && (
                 <>
                   <a
-                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                      `👑 ${inviteData?.child?.displayName || inviteData?.child?.name || "Princess Tara"} is Turning ONE! 🦁🎂\n\n` +
-                      `You're warmly invited to join our 1st Birthday Safari Adventure!\n` +
-                      `📅 Sunday, 6 September 2026 at 6:00 PM\n` +
-                      `📍 CM Function Hall, Tanuku\n\n` +
-                      `✨ View Interactive Invitation & RSVP:\n${inviteUrl}`
-                    )}`}
+                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -342,7 +357,7 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
               </div>
               <div>
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "rgba(255,255,255,0.5)", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: 4 }}>Desktop</span>
-                <span style={{ fontSize: 18, fontWeight: 500 }}>{100 - mobilePct}%</span>
+                <span style={{ fontSize: 18, fontWeight: 500 }}>{totalViews > 0 ? 100 - mobilePct : 0}%</span>
               </div>
             </div>
           </div>
@@ -473,7 +488,7 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
                           <td style={{ color: "#666" }}>{r.guestCount ?? "—"}</td>
                           <td>
                             <span style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "3px 10px", background: "#f4f5f7", borderRadius: 12, fontSize: 12, color: "#555", fontWeight: 500 }}>
-                              📍 {r.location || "Tanuku, AP"}
+                              📍 {r.location || fallbackCity}
                             </span>
                           </td>
                           <td style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "#666" }}>{r.message ?? "—"}</td>
@@ -495,6 +510,7 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
           </div>
 
           {/* 6. Jungle Wall & Guest Wishes Cell */}
+          {showWishes && (
           <div className="bento-cell bento-wishes">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 24 }}>
               <div>
@@ -555,7 +571,7 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #FAF3E6", paddingTop: 10, flexWrap: "wrap", gap: 6 }}>
                       <span style={{ fontWeight: 600, fontSize: 13, color: "#B85012" }}>— {w.name || w.guestName || "Explorer"}</span>
                       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span style={{ fontSize: 11, color: "#777", background: "rgba(0,0,0,0.04)", padding: "2px 8px", borderRadius: 10 }}>📍 {w.location || "Tanuku, AP"}</span>
+                        <span style={{ fontSize: 11, color: "#777", background: "rgba(0,0,0,0.04)", padding: "2px 8px", borderRadius: 10 }}>📍 {w.location || fallbackCity}</span>
                         <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "#999" }}>
                           {w.submittedAt ? new Date(w.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : ""}
                         </span>
@@ -566,6 +582,7 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
               </div>
             )}
           </div>
+          )}
 
         </div>
       </div>
@@ -597,4 +614,14 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
 
     </div>
   );
+}
+
+/**
+ * One quoted CSV cell. Doubles inner quotes (so a guest's `"` can't break the row) and
+ * prefixes = + - @ with ' so Excel/Sheets never run a guest-typed formula.
+ */
+function csvCell(value: unknown): string {
+  let text = value == null ? "" : String(value);
+  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+  return `"${text.replace(/"/g, '""')}"`;
 }

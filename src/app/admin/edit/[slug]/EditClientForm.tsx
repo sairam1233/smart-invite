@@ -145,7 +145,7 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
   };
 
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
-  const inviteUrl = `${BASE_URL}/invite/${record.template}/${record.slug}`;
+  const inviteUrl = `${BASE_URL}/${record.slug}`;
   const dashboardUrl = `${BASE_URL}/login`;
 
   const statusColor = record.status === "active" ? "#10b981" : record.status === "expired" ? "#ef4444" : "#f59e0b";

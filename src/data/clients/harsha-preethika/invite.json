@@ -1,0 +1,76 @@
+{
+  "slug": "harsha-preethika",
+  "template": "wedding-mangalmay",
+  "lang": "en",
+
+  "couple": {
+    "groom": "Harsha",
+    "groomFull": "Chi. Venkata Harsha",
+    "groomParents": "Only S/o. Smt. & Sri Ramineni Nirmala - Kalingarao",
+    "groomBio": "IIT Kharagpur, Software Engineer",
+    "bride": "Preethika",
+    "brideFull": "Chi.La.Sow. Dr. Preethika",
+    "brideParents": "Elder D/o. Smt. & Sri Bathini Matha - Paramesh",
+    "brideBio": "MBBS, (MS OBGY)",
+    "hashtag": "#HarshaWedsPreethika"
+  },
+
+  "ceremony": {
+    "date": "25th November 2026",
+    "day": "Wednesday",
+    "time": "10:12 a.m.",
+    "muhurtham": "\"Dhanur Lagnam\" Karthika Masam",
+    "timestamp": "2026-11-25T10:12:00+05:30"
+  },
+
+  "venue": {
+    "name": "GSR Convention",
+    "address": "Hasthinapuram, LB Nagar, Hyderabad",
+    "mapUrl": "https://www.google.com/maps/place/GSR+Conventions/@17.3318462,78.5533703,17z/data=!4m6!3m5!1s0x3bcba301e98091f7:0x76bbd05c63cd5bfe!8m2!3d17.3318462!4d78.5533703!16s%2Fg%2F11q3x47nk3"
+  },
+
+  "card": {
+    "mantra": "Srirasthu · Shubhamasthu · Avighnamasthu",
+    "lead": "",
+    "inviteNote": "We solicit your gracious presence with family & friends on the auspicious occasion of the marriage of our only son",
+    "invitedBy": ["Ramineni Nirmala", "Ramineni Kalingarao (ACP, Cyberabad)"],
+    "note": "Lunch follows",
+    "compliments": "Shruthi & Nirup, Near & Dear",
+    "footerPlace": "Hyderabad"
+  },
+
+  "events": [
+    {
+      "name": "Sumuhurtham",
+      "date": "25 Nov",
+      "time": "10:12 a.m.",
+      "note": "\"Dhanur Lagnam\" Karthika Masam at GSR Convention. Lunch follows.",
+      "featured": true
+    }
+  ],
+
+  "contacts": [],
+
+  "assets": {
+    "coverImage": "/customer-assets/harsha-preethika/share.jpg",
+    "shareImage": "/customer-assets/harsha-preethika/share.jpg",
+    "groomPhoto": "/templates/Mangalmay-Maroon-Gold/assets/groom.jpg",
+    "bridePhoto": "/templates/Mangalmay-Maroon-Gold/assets/bride.jpg",
+    "music": "/customer-assets/harsha-preethika/music.mp3"
+  },
+
+  "features": {
+    "rsvp": true,
+    "countdown": true,
+    "music": true
+  },
+
+  "meta": {
+    "publishedAt": "2026-11-14",
+    "expiresAt": "2026-12-10"
+  },
+
+  "_placeholders": "groomPhoto and bridePhoto are template placeholders — replace when the client sends real files. venue.mapUrl is the exact pin decoded from the QR code on the printed card (Google Maps: GSR Conventions, 17.3318462,78.5533703).",
+  "_music": "music.mp3 = 'South India Nadaswaram Thavil - Kappi Raga' by Saseendran (0:00-0:27.5) crossfaded into 'Free Soul Indian Sitar Flute Tabla Mridangam Nadaswaram' by kalsstockmedia (0:00-3:20), both from pixabay.com under the Pixabay Content License (free commercial use, no attribution required); loudness-matched to about -17 LUFS, 128 kbps, 3:43.",
+  "_cardAudit": "Text checked line-by-line against the printed card on 2026-11-14. lead is intentionally empty: the card has no such line."
+}

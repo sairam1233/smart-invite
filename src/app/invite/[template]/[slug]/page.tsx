@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `/templates/${template}/assets/baby-tara-share.jpg`;
 
   const imageUrl = rawImage.startsWith("http") ? rawImage : `${BASE_URL}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
-  const pageUrl = `${BASE_URL}/invite/${template}/${slug}`;
+  const pageUrl = `${BASE_URL}/${slug}`; // short link (rewrite in next.config.ts)
 
   return {
     title,
@@ -46,6 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: pageUrl,
     },
+    // Private family pages: robots.ts only blocks /invite/, not the short /<slug> links
+    robots: { index: false, follow: false },
     openGraph: {
       type: "website",
       url: pageUrl,

@@ -273,11 +273,16 @@ function createCardEl(w) {
 
   const loc = document.createElement('span');
   loc.className = 'wish-loc';
-  loc.innerHTML = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#2F5233" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${w.location || 'Tanuku, AP'}`;
+  loc.innerHTML = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#2F5233" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${escapeHtml(w.location || 'Tanuku, AP')}`;
 
   foot.append(author, loc);
   card.append(stamp, msg, foot);
   return card;
+}
+
+// Guest-typed text (names, cities) must never be parsed as HTML.
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 function showWishToast(msgText) {
@@ -288,7 +293,7 @@ function showWishToast(msgText) {
     toast.className = 'wish-toast';
     document.body.appendChild(toast);
   }
-  toast.innerHTML = `<span>🎉</span> <span>${msgText}</span>`;
+  toast.innerHTML = `<span>🎉</span> <span>${escapeHtml(msgText)}</span>`;
   toast.classList.add('show');
   setTimeout(() => {
     toast.classList.remove('show');
@@ -530,7 +535,7 @@ if (rsvpForm) {
             </svg>
           </div>
           <h3 style="font-family: 'Lilita One', cursive; color: #2F5233; font-size: 1.6rem; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.8px;">Passport Stamped!</h3>
-          <p style="color: #5C4A38; font-size: 1.02rem; margin: 0; line-height: 1.5;">Thank you, <strong>${guestName}</strong>! Your expedition entry permit is confirmed. See you in the safari on <strong>6 September</strong>!</p>
+          <p style="color: #5C4A38; font-size: 1.02rem; margin: 0; line-height: 1.5;">Thank you, <strong>${escapeHtml(guestName)}</strong>! Your expedition entry permit is confirmed. See you in the safari on <strong>6 September</strong>!</p>
         </div>
       `;
     }

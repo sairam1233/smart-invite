@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
-import { FieldValue } from "firebase-admin/firestore";
+import { FieldPath, FieldValue } from "firebase-admin/firestore";
 import { getClientLocation } from "@/lib/geo";
+import { cleanLocation, isValidSlug } from "@/lib/validate";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export async function POST(req: Request) {
     const data = await req.json();
     const { slug } = data;
 
-    if (!slug) {
+    if (!isValidSlug(slug)) {
       return NextResponse.json({ error: "Missing slug" }, { status: 400 });
     }
 
@@ -23,14 +24,16 @@ export async function POST(req: Request) {
     const device = isMobile ? "mobile" : "desktop";
 
     // Accurate IP and Geo Location Tracking
-    const cityKey = getClientLocation(req, "Tanuku, AP");
+    // Headers like cf-ipcity can be sent by anyone, so clean before using as a map key
+    const cityKey = cleanLocation(getClientLocation(req, slug === "tara" ? "Tanuku, AP" : "Unknown")) || "Unknown";
 
-    await adminDb().doc(`invitations/${slug}`).update({
-      viewCount:                             FieldValue.increment(1),
-      [`views.byDay.${yyyymmdd}`]:           FieldValue.increment(1),
-      [`views.byDevice.${device}`]:          FieldValue.increment(1),
-      [`views.byCity.${cityKey}`]:           FieldValue.increment(1),
-    });
+    // update() fails on a missing doc, so unknown slugs can't create invitations
+    await adminDb().doc(`invitations/${slug}`).update(
+      "viewCount", FieldValue.increment(1),
+      new FieldPath("views", "byDay", yyyymmdd), FieldValue.increment(1),
+      new FieldPath("views", "byDevice", device), FieldValue.increment(1),
+      new FieldPath("views", "byCity", cityKey), FieldValue.increment(1),
+    );
 
     return NextResponse.json({ success: true, location: cityKey });
   } catch (error: unknown) {

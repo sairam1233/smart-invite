@@ -60,7 +60,8 @@ export default async function DashboardPage() {
     const decoded = await adminAuth().verifySessionCookie(sessionCookie, true);
     uid = decoded.uid;
   } catch {
-    redirect("/login");
+    // Invalid/revoked cookie: ?expired tells proxy.ts to clear it instead of bouncing back here.
+    redirect("/login?expired=1");
   }
 
   const record = await getClientRecord(uid);
@@ -81,7 +82,7 @@ export default async function DashboardPage() {
     getInviteData(record.slug),
   ]);
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
-  const inviteUrl = `${BASE_URL}/invite/${record.template}/${record.slug}`;
+  const inviteUrl = `${BASE_URL}/${record.slug}`;
 
   return <DashboardClient record={record} rsvps={rsvps} wishes={wishes} inviteUrl={inviteUrl} inviteData={inviteData} />;
 }

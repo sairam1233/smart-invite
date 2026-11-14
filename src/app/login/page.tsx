@@ -20,7 +20,9 @@ function LoginForm() {
   
   const router = useRouter();
   const searchParams = useSearchParams();
-  const from = searchParams.get("from");
+  // Only same-site paths: "//evil.com" or "/\evil.com" would leave the site after login
+  const fromParam = searchParams.get("from");
+  const from = fromParam && /^\/(?![/\\])/.test(fromParam) ? fromParam : null;
   const formRef = useRef<HTMLFormElement>(null);
 
   useGSAP(() => {

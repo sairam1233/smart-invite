@@ -6,6 +6,8 @@ export interface Couple {
   bride: string;
   brideFull?: string;
   brideParents?: string;
+  groomBio?: string;
+  brideBio?: string;
   hashtag?: string;
 }
 
@@ -15,6 +17,7 @@ export interface Ceremony {
   day?: string;
   time?: string;
   muhurtham?: string;
+  timestamp?: string; // ISO date-time with offset, drives the countdown
 }
 
 // ─── Venue ─────────────────────────────────────────────────────────────────

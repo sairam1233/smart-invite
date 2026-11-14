@@ -206,7 +206,7 @@ export default function AdminClient({ invites }: Props) {
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             {invites.map((inv) => {
-              const url = `${BASE_URL}/invite/${inv.template}/${inv.slug}`;
+              const url = `${BASE_URL}/${inv.slug}`;
               const templateInfo = TEMPLATE_CATALOGUE.find((t) => t.slug === inv.template);
               return (
                 <InviteCard key={inv.slug} inv={inv} url={url} templateName={templateInfo?.name} />

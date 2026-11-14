@@ -83,7 +83,7 @@ export default function RSVPForm({ data, className, inputClassName, buttonClassN
       {error && <p style={{ color: "red", fontSize: 13, marginBottom: 10 }}>{error}</p>}
       
       <input type="text" required className={inputClassName} placeholder={l.yourName} value={guestName} onChange={e => setGuestName(e.target.value)} />
-      <input type="number" required className={inputClassName} placeholder={l.guestCount} min="1" value={guestCount} onChange={e => setGuestCount(e.target.value)} />
+      <input type="number" required={attending !== "no"} className={inputClassName} placeholder={l.guestCount} min="1" max="20" value={guestCount} onChange={e => setGuestCount(e.target.value)} />
       
       <select required className={inputClassName} value={attending} onChange={e => setAttending(e.target.value)}>
         <option value="">{l.willAttend}</option>
