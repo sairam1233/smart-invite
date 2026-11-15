@@ -71,6 +71,6 @@
   },
 
   "_placeholders": "groomPhoto and bridePhoto are template placeholders — replace when the client sends real files. venue.mapUrl is the exact pin decoded from the QR code on the printed card (Google Maps: GSR Conventions, 17.3318462,78.5533703).",
-  "_music": "music.mp3 = 'South India Nadaswaram Thavil - Kappi Raga' by Saseendran (0:00-0:27.5) crossfaded into 'Free Soul Indian Sitar Flute Tabla Mridangam Nadaswaram' by kalsstockmedia (0:00-3:20), both from pixabay.com under the Pixabay Content License (free commercial use, no attribution required); loudness-matched to about -17 LUFS, 128 kbps, 3:43.",
+  "_music": "music.mp3 = audio file supplied by Smart Invites on 2026-11-15 (WhatsApp Audio, 45 s); loudness-matched to about -16 LUFS with a 0.35 s fade-in and 2.5 s fade-out so it loops cleanly, 128 kbps. Rights to this track are the supplier's responsibility. Previous Pixabay nadaswaram mix kept outside the repo.",
   "_cardAudit": "Text checked line-by-line against the printed card on 2026-11-14. lead is intentionally empty: the card has no such line."
 }
