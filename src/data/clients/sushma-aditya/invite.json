@@ -22,8 +22,7 @@
 
   "venue": {
     "name": "Sree Conventions",
-    "address": "Opp. Cricket Stadium, P.M. Palem, Madhurawada, Visakhapatnam",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sree+Conventions+PM+Palem+Madhurawada+Visakhapatnam"
+    "address": "Opp. Cricket Stadium, P.M. Palem, Madhurawada, Visakhapatnam"
   },
 
   "card": {
@@ -40,7 +39,7 @@
     "groomNote": "(Only son of Sri Mungamuri Dhruva & Smt. Sandhya Rukmini of Bengaluru)",
     "blocks": [
       { "head": "Sumuhurtham", "day": "On Saturday", "big": "20th February 2027", "text": ["Night at 10:23 hrs.", "Makha Nakshatram, Tula Lagnam."] },
-      { "head": "Venue", "big": "Sree Conventions", "text": ["Opp. Cricket Stadium, P.M. Palem,", "Madhurawada, Visakhapatnam."], "map": "https://www.google.com/maps/search/?api=1&query=Sree+Conventions+PM+Palem+Madhurawada+Visakhapatnam" },
+      { "head": "Venue", "big": "Sree Conventions", "text": ["Opp. Cricket Stadium, P.M. Palem,", "Madhurawada, Visakhapatnam."] },
       { "head": "Dinner", "day": "On Saturday 20th February 2027", "big": "from 07:00\u00a0p.m. onwards", "text": ["at the marriage venue."] }
     ],
     "invitedLabel": "Invited by",
@@ -67,5 +66,5 @@
     "expiresAt": "2027-03-10"
   },
 
-  "_cardAudit": "Every word shown comes from the family's printed card, checked line by line on 2026-12-22. Additions that are not on the card: the Google Maps button (a search for the venue, not an exact pin) and the harp music. The three symbols are taken from the card itself."
+  "_cardAudit": "Every word shown comes from the family's printed card, checked line by line on 2026-12-22. Only addition: the harp music. No map button: no online listing for the venue was found, so add \"map\" to the Venue block when the family sends the exact pin. The three symbols are taken from the card itself."
 }
