@@ -6,10 +6,10 @@
   const SAMPLE = {
     assets: { music: '/template-assets/wedding-aanya-arjun/wedding-harp.mp3' },
     card: {
-      words: ['Srirasthu', 'Subhamasthu', 'Avighnamasthu'], title: 'Wedding Invitation', bride: 'Aanya', with: 'With', groom: 'Arjun', request: 'Solicit your gracious presence',
+      words: ['Srirasthu', 'Subhamasthu', 'Avighnamasthu'], title: 'Wedding Invitation', bride: 'Aanya', with: 'With', groom: 'Arjun', request: 'You are invited', requestNote: 'to our wedding',
       brideNote: 'Daughter of', brideParents: 'Sri Rajesh Varma & Smt. Lakshmi', groomNote: 'Son of', groomParents: 'Sri Mohan Rao & Smt. Kavitha',
-      dayHead: 'Sumuhurtham', day: '20th February', year: '2027', time: 'Saturday, morning at 9:15',
-      venue: 'The Lake Palace', place: 'Udaipur, Rajasthan', dinner: 'Dinner from 7:00\u00a0p.m. onwards', map: 'https://www.google.com/maps/search/?api=1&query=Lake+Palace+Udaipur',
+      dayHead: 'Wedding day', day: '20th February', year: '2027', time: 'Saturday, morning at 9:15',
+      venue: 'The Lake Palace', place: 'Udaipur, Rajasthan', dinner: 'Dinner from 7:00\u00a0p.m.', pin: '24.5753,73.6800', map: 'https://www.google.com/maps/search/?api=1&query=Lake+Palace+Udaipur',
       blessings: 'With the blessings of', elders: 'Sri Venkata Varma & Smt. Annapurna',
     },
   };
@@ -18,7 +18,7 @@
   const card = data.card || {}, el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
 
   $$('[data-t]').forEach(e => { const v = card[e.dataset.t]; if (v) { if (/ & /.test(v) && e.matches('h2,.parents')) { const [a, b] = v.split(' & '); e.append(el('span', '', a + ' & '), el('span', '', b)); } else e.textContent = v; } else e.remove(); });
-  const map = $('.map'); if (card.map) map.href = card.map; else map.remove();
+  const map = $('.map'); if (card.map) map.href = card.map; else $('.find').remove();
   window.inviteCard = card;      // scene.js makes the solid gold words from these
   const gods = ['ganesha', 'balaji', 'sai'];
   $('.gods').append(...(card.words || []).map((w, i) => { const s = el('span'), b = el('b'); b.style.setProperty('--pic', `url(palace/${gods[i]}.webp)`); s.append(b, el('span', '', w)); return s; }));
@@ -40,7 +40,7 @@
         const r = await fetch('/api/rsvp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: data.slug, guestName: name, attending: a === 'yes', guestCount: a === 'yes' ? people : 0, honeypot: f.website.value }) });
         if (!r.ok) throw new Error(r.status);
       }
-      const d = el('div', 'done'); d.tabIndex = -1; d.append(el('h2', '', 'Thank you'), el('p', '', a === 'yes' ? `${name}, we look forward to seeing you.` : `${name}, thank you for letting us know.`)); f.replaceWith(d); d.focus({ preventScroll: true });
+      const d = el('div', 'done'); d.tabIndex = -1; d.append(el('h2', '', 'Thank you'), el('p', '', a === 'yes' ? `${name}, we look forward to seeing you.` : `${name}, thank you for letting us know.`)); f.replaceWith(d); d.focus({ preventScroll: true }); if (a === 'yes') dispatchEvent(new Event('party'));
     } catch { out.textContent = 'It was not sent. Please check your internet and try again.'; b.disabled = false; b.textContent = 'Send RSVP'; }
   };
 
@@ -56,7 +56,7 @@
   });
 
   /* words appear as they come into view */
-  const see = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); see.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  const see = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); see.unobserve(e.target); } }), { rootMargin: '0px 0px -3% 0px' });
   $$('#page .rise').forEach(e => { if (!e.closest('#hero')) see.observe(e); });
 
   const papers = $$('#letter,#rsvp'), deep = $$('.near-far');
@@ -69,6 +69,9 @@
   /* flowers on the letter move at different speeds and turn a little */
   const move = () => { fly(); papers.forEach(l => { const r = l.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const m = r.top + r.height / 2 - innerHeight / 2; l.querySelectorAll('[data-move]').forEach(e => e.style.setProperty('--y', (m * e.dataset.move).toFixed(1) + 'px') || e.style.setProperty('--t', (m * e.dataset.move * .09).toFixed(2) + 'deg')); }); };
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { addEventListener('scroll', move, { passive: true }); move(); }
+
+  /* the true height of the screen: on phones it changes when the address bar hides, and svh/lvh do not follow inside a frame */
+  const tall = () => root.style.setProperty('--full', innerHeight + 'px'); addEventListener('resize', tall); tall();
 
   /* opening and music */
   const music = $('#music'), sound = $('#sound'), song = data.assets && data.assets.music;

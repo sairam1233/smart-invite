@@ -81,7 +81,7 @@ for (const side of [-1, 1]) {
         o=clamp(open*1.26-late,0.,1.);o=o*o*(3.-2.*o);
         float wide=mix(aspect*1.045,aspect*max(.27,1.08-rest),o);
         float edge=mix(-.028*aspect,aspect*rest,o);           // inner edge, from the middle outwards
-        edge+=step(rest,1.)*o*aspect*(.055*exp(-pow((y-.36)*7.,2.))-.035*exp(-pow((y-.72)*3.,2.)));   // gathered by a tie
+        edge+=step(rest,1.)*o*aspect*(.035*exp(-pow((y-.36)*7.,2.))-.03*exp(-pow((y-.72)*3.,2.)));   // gathered by a tie
         float sway=sin(time*.7+y*2.+a.x*5.)*.006*(1.-y)+sin(open*3.1416)*.10*(1.-y)*sin(y*2.4);
         float x=edge+a.x*wide+sway;
         float d=fold(a.x,y)*mix(.034,.075,o)*(1.+.25*(1.-y));
@@ -122,7 +122,7 @@ const top = new THREE.Mesh(new THREE.PlaneGeometry(2, 1), new THREE.ShaderMateri
     float h(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
     void main(){
       float d=p.y/big,x=(p.x/aspect*.5+.5)*swags,s=fract(x)*2.-1.,a=abs(s);
-      float drop=.265+.125*(1.-s*s)+.004*sin(time*.8+floor(x)*2.),t=d/drop;
+      float drop=.225+.125*(1.-s*s)+.004*sin(time*.8+floor(x)*2.),t=d/drop;
       float w=t*20.+1.8*a*a+.9*sin(a*2.4+floor(x)),f=sin(w)*.72+.28*sin(w*2.3+a*4.);
       float lit=smoothstep(-1.,1.,sin(w+1.1));
       vec3 c=mix(vec3(.13,.02,.075),vec3(.52,.095,.285),lit*lit)*(.35+.75*smoothstep(-1.,.4,f))+vec3(.62,.28,.42)*pow(max(sin(w+1.7),0.),6.)*.22;
@@ -132,7 +132,7 @@ const top = new THREE.Mesh(new THREE.PlaneGeometry(2, 1), new THREE.ShaderMateri
       if(t>.965){float cord=.5+.5*sin(p.x/big*260.);c=mix(vec3(.45,.27,.08),vec3(1.,.82,.48),cord);}
       if(fr>.0){float line=.35+.65*abs(sin(p.x/big*361.));c=mix(vec3(1.,.80,.42),vec3(.52,.31,.10),clamp(fr,0.,1.))*line;alpha=step(fr,.72+.28*strand);
         if(alpha<.5){c=vec3(.05,.01,.04);alpha=.5*smoothstep(2.6,.9,fr);}}
-      float k=.215,u=p.x/big/(k*4.94)+.5,m=mod(u,2.);m=m>1.?2.-m:m;
+      float k=.185,u=p.x/big/(k*4.94)+.5,m=mod(u,2.);m=m>1.?2.-m:m;
       vec4 g=texture2D(map,vec2(m,1.-clamp((d+.012)/k,0.,1.)));if(d>k-.013)g.a=0.;
       float sh=smoothstep(k+.05,k-.01,d);c*=1.-.6*sh;
       g.rgb=pow(g.rgb,vec3(.78));float gy=dot(g.rgb,vec3(.33));g.rgb=max(mix(vec3(gy),g.rgb,1.55),0.)*vec3(1.42,1.08,1.18);c=mix(c,g.rgb,g.a);alpha=max(alpha,g.a);
@@ -228,10 +228,11 @@ async function loadWords() {
   await Promise.race([Promise.all(fonts.map(f => document.fonts.load(f, 'Dr. Sushma 2027'))).catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
   const add = (name, lines, wide, upright) => { gold[name] = words(lines, wide, upright, small, 8); };
   const halves = t => { const a = (t || '').split(' '), n = Math.ceil(a.length / 2); return a.length < 2 ? [{ t }] : [{ t: a.slice(0, n).join(' ') }, { t: a.slice(n).join(' ') }]; };
-  add('names', () => [{ t: say.bride }, { t: say.with, size: .46, face: 'soft' }, { t: say.groom }], [.66, .52, .40], [.70, .80, .34]);
-  add('request', () => halves(say.request), [.52, .56, .38], [.64, .82, .3]);
-  add('day', () => [{ t: say.dayHead, size: .6, face: 'soft' }, { t: say.day }, { t: say.year }, { t: say.time, size: .46, face: 'plain' }], [.60, .46, .58], [.48, .82, .44]);
-  add('venue', up => up ? halves(say.venue) : [{ t: say.venue }], [.42, .56, .3], [.34, .82, .26]);
+  // wide screens: one line low over the path, so the palace stays in full view
+  add('names', up => up ? [{ t: say.bride }, { t: say.with, size: .46, face: 'soft' }, { t: say.groom }] : [{ t: `${say.bride} & ${say.groom}` }], [.83, .70, .2], [.70, .80, .34]);
+  add('request', up => [...(up ? halves(say.request) : [{ t: say.request }]), { t: say.requestNote, size: .55, face: 'soft' }], [.80, .48, .27], [.68, .74, .3]);
+  add('day', () => [{ t: say.dayHead, size: .6, face: 'soft' }, { t: say.day }, { t: say.year }, { t: say.time, size: .46, face: 'plain' }], [.58, .46, .54], [.48, .82, .44]);
+  add('venue', up => up ? halves(say.venue) : [{ t: say.venue }], [.62, .50, .2], [.34, .82, .26]);
 }
 
 /* on wide screens the curtains stay at both sides, like a stage */
@@ -240,7 +241,7 @@ const framed = () => aspect > 1.2;
 /* ---- sizes ---- */
 let W = 0, H = 0, aspect = 1, scale = 0;
 function size() {
-  const w = innerWidth, h = $('#ruler').offsetHeight || innerHeight, want = Math.min(devicePixelRatio || 1, small ? 2 : 1.5);
+  const w = innerWidth, h = canvas.clientHeight || innerHeight, want = Math.min(devicePixelRatio || 1, small ? 2 : 1.5);
   if (w !== W || h !== H || want !== scale) { W = w; H = h; scale = want; gl.setPixelRatio(want); gl.setSize(w, h, false); }
   aspect = W / H;
   const up = aspect < 1; 
@@ -255,7 +256,7 @@ function size() {
   wordsCam.aspect = aspect; wordsCam.updateProjectionMatrix(); Object.values(gold).forEach(g => g.size(W, H, up));
   flat.left = -aspect; flat.right = aspect; flat.updateProjectionMatrix();
   cloth.forEach(m => { m.material.uniforms.aspect.value = aspect; m.material.uniforms.folds.value = Math.max(4.5, aspect * 5.6); m.material.uniforms.rest.value = framed() ? .80 : 1.34; });
-  Object.assign(top.material.uniforms.aspect, { value: aspect }); top.material.uniforms.swags.value = aspect > 1.2 ? 5 : aspect > .7 ? 3 : 2; top.material.uniforms.big.value = aspect > 1.2 ? 1 : .82;
+  Object.assign(top.material.uniforms.aspect, { value: aspect }); top.material.uniforms.swags.value = aspect > 1.2 ? 5 : aspect > .7 ? 3 : 2;
 }
 
 /* the palace is seen from two places: the garden path, and (for the venue) the lake side */
@@ -263,11 +264,11 @@ let look = '';
 function view(evening, e) {
   const up = aspect < 1, t = clamp((1.35 - aspect) / .6), name = evening + '' + up;
   if (evening) {
-    let vh = up ? 985 : 870, vw = vh * aspect; if (vw > 1580) { vw = 1580; vh = vw / aspect; }
-    palace.frame(up ? mix(262, 640, e) : mix(690, 800, e), up ? 1016 : mix(1000, 965, e), vw, vh);
+    let vh = up ? 985 : 860, vw = vh * aspect; if (vw > 1480) { vw = 1480; vh = vw / aspect; }
+    palace.frame(up ? mix(262, 640, e) : mix(680, 740, e), up ? 1016 : Math.min(1000, 104 + vh), vw, vh);
   } else if (look !== name) {
-    let vh = mix(1062, 1226, t), vw = vh * aspect; if (vw > 1890) { vw = 1890; vh = vw / aspect; }
-    palace.frame(mix(772, 874, t), framed() ? Math.min(1004, 540 + vh * .47) : 1018, vw, vh);
+    let vh = mix(1062, 1226, t), vw = vh * aspect; if (framed() && vw > 1680) { vw = 1680; vh = vw / aspect; }
+    palace.frame(mix(776, 874, t), framed() ? Math.min(1004, 78 + vh) : 1018, vw, vh);
   }
   if (look !== name) { look = name; const T = up && !evening; tall.value = +T; for (const [k, m] of Object.entries(flowers)) m.visible = k === 'urn' || /Tall/.test(k) === T; }
 }
@@ -290,9 +291,10 @@ function gilded(t) {
   const walk = parts.walk.getBoundingClientRect();
   show(gold.names, first, clamp((y / H - .12) / .85), !on);
   show(gold.request, clamp((H * .55 - walk.top) / (H * .9)), clamp(1 - (walk.bottom - H * .9) / (H * .6)), !on);
-  show(gold.day, ...stay(parts.stage.firstElementChild), on && !eveningNow); show(gold.venue, ...stay(parts.evening.firstElementChild), eveningNow);
+  show(gold.day, dated ? clamp((performance.now() - dated) / 1700) : 0, stay(parts.stage.firstElementChild)[1], on && !eveningNow); show(gold.venue, ...stay(parts.evening.firstElementChild), eveningNow);
   if (any) { gl.clearDepth(); gl.render(wordsScene, wordsCam); }
 }
+let dated = 0; addEventListener('date-open', () => { dated = performance.now(); });
 let onStageNow = false, eveningNow = false;
 
 function draw(now) {
@@ -319,7 +321,7 @@ function draw(now) {
   if (curtain.open > 0) {
     if (c === palace) {
       view(evening, late);
-      const z = evening ? late * 1.1 : mix(0, framed() ? .35 : .75, glide) + ease(walk) * (framed() ? 2.1 : 5.4), side = (sx * .10 + Math.sin(t * .33) * .035 * sway) * (1 + z * .25);
+      const z = evening ? late * (framed() ? .5 : 1.1) : mix(0, framed() ? .35 : .75, glide) + ease(walk) * (framed() ? 1 : 5.4), side = (sx * .10 + Math.sin(t * .33) * .035 * sway) * (1 + z * .25);
       palace.cam.position.set(z * (890 - 768) / 1100 + side, -z * 8 / 1100 - sy * .04 + Math.sin(t * .41) * .012 * sway, -z);
       if (glow) glow.material.uniforms.time.value = still ? 0 : t;
     } else {
@@ -337,8 +339,9 @@ function draw(now) {
   }
   // the curtain closes for a moment while the flower stage changes to the lake side, and closes again at the end
   const o = onStage ? Math.min(1 - ease(clamp(shut * 1.15)), ease(clamp((Math.abs(cut.top - H * .5) / H - .06) / .5))) : curtain.open;
-  if (framed()) { const rest = c === stage ? mix(.80, .60, ease(clamp(pass * 1.5))) : evening ? .80 : mix(.80, .72, ease(walk)); cloth.forEach(m => { m.material.uniforms.rest.value = rest; }); }
+  if (framed()) { const rest = c === stage ? mix(.82, .52, ease(clamp(pass * 1.5))) : .87; cloth.forEach(m => { m.material.uniforms.rest.value = rest; }); }
   if (o < 1 || framed()) {
+    top.material.uniforms.big.value = framed() ? mix(1.1, .56, ease(o)) : .92;      // open: the border draws up and leaves the view free
     top.material.uniforms.up.value = framed() ? 0 : .62 * ease(clamp(o * 1.4)); top.material.uniforms.time.value = still ? 0 : t;
     gl.clearDepth();
     cloth.forEach(m => { m.material.uniforms.open.value = o; m.material.uniforms.time.value = still ? 0 : t; });
@@ -346,7 +349,7 @@ function draw(now) {
   }
 }
 
-addEventListener('resize', size); size();
+new ResizeObserver(size).observe(canvas); size();
 picture('pelmet').then(m => { top.material.uniforms.map.value = m; }).catch(() => {}).then(() => {
 requestAnimationFrame(draw); requestAnimationFrame(() => root.classList.add('cloth'));
 });
