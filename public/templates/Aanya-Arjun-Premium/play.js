@@ -30,6 +30,7 @@
     pen.textAlign = 'center'; pen.textBaseline = 'middle'; pen.fillStyle = '#4b1a10';
     const f = Math.min(w * .098, 50); pen.font = `600 ${f}px "Bodoni Moda",Didot,serif`; pen.fillText('Scratch here', w / 2, h * .44); pen.font = `600 ${f * .52}px "Cormorant Garamond",Georgia,serif`; pen.fillText('to see the wedding date', w / 2, h * .44 + f * 1.05);
   };
+  let tries = 0; gold.onerror = () => { if (tries++ < 4) setTimeout(() => { gold.src = 'palace/foil.webp?' + tries; }, 700 * tries); };
   gold.onload = paint; addEventListener('resize', paint); document.fonts.ready.then(() => { painted = 0; paint(); });
   const reveal = async quick => {
     if (shown) return; shown = true; card.classList.add('clear'); if (!quick) dispatchEvent(new Event('party'));

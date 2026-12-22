@@ -18,10 +18,12 @@ gl.outputColorSpace = THREE.LinearSRGBColorSpace;          // the pictures are s
 gl.setClearColor(0x0d0713);
 
 const loader = new THREE.TextureLoader();
-const picture = n => loader.loadAsync(`palace/${n}.webp`).then(t => {
+/* a phone on a weak connection can lose a file: ask again before giving up the 3D */
+const again = (get, left = 4) => get().catch(e => { if (!left) throw e; return new Promise(r => setTimeout(r, (5 - left) * 700)).then(() => again(get, left - 1)); });
+const picture = n => again(() => loader.loadAsync(`palace/${n}.webp`)).then(t => {
   t.anisotropy = 4; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
 });
-const depthOf = n => new Promise((ok, no) => {
+const depthOf = n => again(() => new Promise((ok, no) => {
   const i = new Image(); i.onerror = no; i.src = `palace/${n}.webp`;
   i.onload = () => {
     const c = document.createElement('canvas'), w = c.width = i.width, h = c.height = i.height, x = c.getContext('2d');
@@ -33,7 +35,7 @@ const depthOf = n => new Promise((ok, no) => {
       return s / 9;
     } });
   };
-});
+}));
 
 const plain = (map, extra = {}) => new THREE.ShaderMaterial({
   uniforms: { map: { value: map }, tint: { value: 1 } }, transparent: true, depthWrite: false,
