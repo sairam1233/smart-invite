@@ -21,13 +21,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return { title: "Invitation Not Found" };
 
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
-  const { couple, ceremony, venue, child, assets } = data;
+  const { couple, ceremony, venue, child, assets, meta } = data;
 
-  const title = child?.name
+  const title = meta?.title ? meta.title : child?.name
     ? `${child.displayName || child.name}'s 1st Birthday Safari Expedition 🦁🎂`
     : `${couple?.groom ?? "Celebration"} & ${couple?.bride ?? ""} — Wedding Invitation`;
 
-  const description = child?.name
+  const description = meta?.description ? meta.description : child?.name
     ? `You're warmly invited to celebrate Princess Tara's 1st Birthday Safari Adventure on ${ceremony?.date || "Sunday, 6 September 2026"} at ${venue?.name || "CM Function Hall, Tanuku"}! RSVP, event schedule & blessings inside 🎟️✨`
     : `Join us as ${couple?.groom} and ${couple?.bride} celebrate their wedding on ${ceremony?.date} at ${venue?.name}, ${venue?.address}.`;
 

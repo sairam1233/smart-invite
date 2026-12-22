@@ -12,7 +12,7 @@ export const TEMPLATES: Template[] = [
   // 3D Experience
   { cat: "3D Experience", name: "3D Temple Wedding", label: "3D",        folder: "temple-3d",      color: "#1b3c80", theme: "dark", cover: "/templates/temple-3d/preview.webp" },
   // Modern
-  { cat: "Modern",      name: "Aanya & Arjun Premium",label: "Premium",      folder: "Aanya-Arjun-Premium", color: "#320b20", theme: "dark" },
+  { cat: "Modern",      name: "Aanya & Arjun Premium",label: "Premium",      folder: "Aanya-Arjun-Premium", color: "#320b20", theme: "dark", cover: "/templates/Aanya-Arjun-Premium/preview.webp" },
   { cat: "Modern",      name: "Midnight & Blush",  label: "Modern",      folder: "Midnight-Blush", color: "#181818", theme: "dark" },
   { cat: "Modern",      name: "Botanical Bliss",   label: "Floral",      folder: "botanical-wedding-invite", color: "#143b2d", theme: "dark" },
   { cat: "Modern",      name: "Azure & Gold",      label: "Elegant",     folder: "Azure-Gold",     color: "#1a2b56", theme: "dark" },

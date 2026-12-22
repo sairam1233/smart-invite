@@ -1,25 +1,9 @@
-# Aanya & Arjun — Premium Wedding Invitation
+# Aanya & Arjun Premium
 
-## Run locally
+Velvet curtain, lakeside palace walk, flower stage. Plain HTML, CSS and JavaScript with Three.js (shared from `../temple-3d/vendor`).
 
-```bash
-npm install
-npm run dev
-```
-
-Open the URL printed by Vite.
-
-## Production build
-
-```bash
-npm run build
-npm run preview
-```
-
-The production files are generated in `dist/`.
-
-## Customize
-
-Edit names, dates, venue details, events, story, FAQ, and RSVP copy in `index.html`. Replace images and music inside `assets/` while keeping the same filenames, or update their paths in the HTML/CSS.
-
-The included background track is “Wedding Harp” by Francisco Alvear, supplied under the [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree).
+- `index.html`, `style.css`: the page
+- `content.js`: puts the words in place. A client's words come from `card` in `src/data/clients/<slug>/invite.json`; without a client the sample is shown.
+- `scene.js`: the 3D scenes
+- `palace/`: pictures cut into layers, with `-d` files holding the distance of every point. The flower stage photograph is credited in `../temple-3d/CREDITS.md`.
+- `assets/`, `src/`, `package.json`: the previous version, no longer used by the page.

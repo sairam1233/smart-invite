@@ -61,10 +61,10 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
   {
     slug: "wedding-aanya-arjun",
     name: "Royal Cinematic Premium",
-    description: "An incredibly lush premium template with smooth scrolling, cinematic animations, and interactive sound.",
+    description: "Velvet curtains open on a lakeside palace at dusk. Walk the candlelit path in 3D, pass through a gate of flowers and read the card scene by scene, with music.",
     category: "wedding",
-    previewImage: "/template-assets/wedding-aanya-arjun/couple-hero.webp",
-    tags: ["Premium", "Cinematic", "Modern"],
+    previewImage: "/templates/Aanya-Arjun-Premium/preview.webp",
+    tags: ["Premium", "3D Walk", "Modern"],
   },
   {
     slug: "wedding-royal",
