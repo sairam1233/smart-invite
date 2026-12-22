@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { trackWhatsAppClick, trackTemplatePreview } from "@/lib/analytics";
 
-const CATEGORIES = ["All", "Modern", "Traditional", "Baby Shower"];
+const CATEGORIES = ["All", "3D Experience", "Modern", "Traditional", "Baby Shower"];
 
 import { TEMPLATES, Template } from "@/data/templates";
 
@@ -210,6 +210,22 @@ export default function TemplateShowcase() {
                 flex-shrink: 1;
               }
               .ts-preview-title { display: none; }
+              .ts-preview-bar { gap: 8px; padding: 8px; }
+              .ts-preview-bar a { min-height: 44px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
+              .ts-preview-full {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                border: 1px solid rgba(255,255,255,0.55);
+                border-radius: 100px;
+                color: #fff;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background 0.15s ease;
+              }
+              .ts-preview-full:hover { background: rgba(255,255,255,0.16); }
+              .ts-preview-full:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+              .ts-preview-full svg { display: none; }
               @media (min-width: 768px) {
                 .ts-preview-frame {
                   max-width: 340px;
@@ -218,6 +234,9 @@ export default function TemplateShowcase() {
                   border: 8px solid #222;
                 }
                 .ts-preview-title { display: block; }
+                .ts-preview-bar { gap: 12px; padding: 12px 12px 12px 24px; }
+                .ts-preview-bar a { padding: 0 24px; font-size: 15px; }
+                .ts-preview-full svg { display: block; }
               }
             `}</style>
             
@@ -263,6 +282,7 @@ export default function TemplateShowcase() {
 
             {/* Floating Action Pill */}
             <motion.div 
+              className="ts-preview-bar"
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 50, opacity: 0 }}
@@ -270,11 +290,9 @@ export default function TemplateShowcase() {
               style={{
               display: "flex",
               alignItems: "center",
-              gap: "16px",
               background: "rgba(255,255,255,0.12)",
               backdropFilter: "blur(20px)",
               WebkitBackdropFilter: "blur(20px)",
-              padding: "12px 12px 12px 24px",
               borderRadius: "100px",
               border: "1px solid rgba(255,255,255,0.25)",
               boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
@@ -286,12 +304,22 @@ export default function TemplateShowcase() {
               <span className="ts-preview-title" style={{ color: "#fff", fontWeight: 500, fontSize: "15px", whiteSpace: "nowrap" }}>
                 {previewTemplate.name}
               </span>
+              <a
+                href={`/templates/${previewTemplate.folder}/index.html`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ts-preview-full"
+              >
+                Open full website
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6M21 3l-11 11M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                </svg>
+              </a>
               <a 
                 href={`https://wa.me/919618629730?text=${encodeURIComponent(`Hi Smart Invites! 🎉\n\nI'd like to order the *${previewTemplate.name}* template.\n\n👰 Bride's Name:\n🤵 Groom's Name:\n📅 Wedding Date:\n📍 Venue:\n🎨 Color Theme:\n📸 Photos ready? (Yes/No):\n\nPlease share pricing and next steps. Thank you!`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-volt"
-                style={{ padding: "10px 24px", margin: 0, whiteSpace: "nowrap" }}
                 onClick={() => trackWhatsAppClick(previewTemplate.name)}
               >
                 Order on WhatsApp

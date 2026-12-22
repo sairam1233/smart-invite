@@ -8,6 +8,8 @@ export interface Template {
 }
 
 export const TEMPLATES: Template[] = [
+  // 3D Experience
+  { cat: "3D Experience", name: "3D Temple Wedding", label: "3D",        folder: "temple-3d",      color: "#6d0f1e", theme: "dark" },
   // Modern
   { cat: "Modern",      name: "Aanya & Arjun Premium",label: "Premium",      folder: "Aanya-Arjun-Premium", color: "#320b20", theme: "dark" },
   { cat: "Modern",      name: "Midnight & Blush",  label: "Modern",      folder: "Midnight-Blush", color: "#181818", theme: "dark" },

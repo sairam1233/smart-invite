@@ -106,6 +106,8 @@ All writes go through the Admin SDK on the server; `firestore.rules` blocks brow
    - Static HTML template in `public/templates/<folder>/` → personalise (copy folder per
      client, or make it data-driven), then add a thin iframe wrapper in
      `src/components/templates/<Name>/index.tsx` passing `?slug=`.
+   - `wedding-temple-3d` needs no copied folder: every detail comes from `invite.json` (add a `te` block for Telugu;
+     see the sample in `public/templates/temple-3d/content.js` and `docs/planning/TEMPLE_3D_PLAN.md`).
    - Register it in `src/lib/templates.ts` (all three places).
 3. **Content:** `src/data/clients/<slug>/invite.json` (shape: `InviteData` in `src/lib/types.ts`).
 4. **Assets:** compress photos (mobile-first, keep files small — Tara's `img1.jpg` is 11 MB

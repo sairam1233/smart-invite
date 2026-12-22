@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Credits for the 3D models, photographs and fonts: CREDITS.md in this folder -->
+<meta charset="utf-8">
+<title>Wedding invitation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="assets/sky-wide.webp" media="(min-aspect-ratio:4/5)">
+<link rel="preload" as="image" href="assets/sky-tall.webp" media="(max-aspect-ratio:4/5)">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="vendor/marcellus-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="vendor/great-vibes-latin-400-normal.woff2">
+<link rel="preload" as="image" href="assets/lanterns-wide.webp" media="(min-aspect-ratio:4/5)">
+<link rel="preload" as="image" href="assets/lanterns-tall.webp" media="(max-aspect-ratio:4/5)">
+<link rel="stylesheet" href="details.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
+<link rel="modulepreload" href="vendor/three.min.js" fetchpriority="low">
+<link rel="modulepreload" href="main.js" fetchpriority="low">
+<script src="content.js"></script>
+<style>
+@font-face{font-family:"Great Vibes";src:url(vendor/great-vibes-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:Marcellus;src:url(vendor/marcellus-latin-400-normal.woff2);font-display:block}
+:root{--ivory:#fff8e8;--gold:#ffe0a0;--maroon:#4a1018}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:#1c2f6b}
+body{color:var(--ivory);font-family:Marcellus,"Noto Serif Telugu",Georgia,serif;overflow-x:clip}
+#stage{position:fixed;inset:0 0 auto 0;height:100lvh}
+canvas{display:block;width:100%;height:100%}
+.line{position:fixed;left:0;right:0;padding:0 20px;text-align:center;opacity:0;visibility:hidden;pointer-events:none;
+  text-shadow:0 1px 2px rgba(12,8,16,.95),0 0 5px rgba(12,8,16,.7),0 3px 16px rgba(12,8,16,.6)}
+.small{font-size:clamp(19px,1.9vw,30px);line-height:1.35;color:var(--gold)}
+.mid{font-size:clamp(21px,2.2vw,36px);line-height:1.35}
+.big{font-size:clamp(29px,3.7vw,60px);line-height:1.2;text-wrap:balance}
+h1{font:400 clamp(74px,calc(62px + 6.2vw),176px)/1 "Great Vibes",cursive;padding:.16em .1em .16em;text-wrap:balance;
+  text-shadow:0 2px 2px rgba(20,14,50,.75),0 0 10px rgba(20,24,70,.55),0 4px 26px rgba(20,24,70,.5)}
+#a{top:15svh}#b{top:4.5svh}
+@media (max-aspect-ratio:4/5){#b{top:11svh}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#light{position:fixed;left:50%;top:86svh;transform:translateX(-50%);min-height:52px;padding:0 30px;border:1px solid var(--gold);
+  border-radius:4px;background:var(--maroon);color:var(--ivory);font:19px Marcellus,"Noto Serif Telugu",serif;cursor:pointer;
+  opacity:0;visibility:hidden;transition:opacity .4s,background .2s;white-space:nowrap}
+#light:hover{background:#6a1a24}
+#light:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+#hint{top:89svh}#more{top:auto;bottom:max(24px,env(safe-area-inset-bottom));text-shadow:none}#more span{display:inline-block;padding:9px 20px;border-radius:4px;background:rgba(77,8,19,.88);color:var(--ivory);font-size:19px;animation:nudge 2.2s ease-in-out infinite}
+/* opening: a soft copy of the sky is in the page itself, the sharp one follows at once, then the live 3D sky takes over unseen */
+#stage{background:#2d4f9c url(data:image/webp;base64,UklGRnQFAABXRUJQVlA4IGgFAADQPACdASpAAYUAPqVKnUomN6mhrLpakvAUiWctgFoMSBclOE3iqiuSW//zAf/+F7osXaTHQcrzcnCbhL8pKSH10kBKSvBHAoDD5EhNIYnwSw4A4nuKJDuL4cyV+nyDQJZJJfyknTZAszQVLEVgEA4KISDOxg840uRQeNEUbLFKpgO6RHYW1Hz74yHMFasR3gCYuuMS3kQW1k8wldoU7kHcrC0lWhDIldV1acdNBS6KVgQTH9ZfhoPQRL4g50C37OVI05r5GthhS0XXmPKJ+aRwrwRNPBO8EYVXiq0tEai6vUHpUosrrvDpBKMkZo+Pc1fd1DvTMw+PPLmNQCM3b7URWpIit6eYMvUasu/05ShHnFB2KuqjZo+qj0lkrOF88ROF+zIAx+YEaKWzazUL0cFTuVWZku2l5p2fnklLuA5Lt9V3n4B5DydBVC/Gjb6ysldEt/1WTkXk7KzrL4s5hXqbkER7zx45s8kpBWTkj7ck80QcLe83DdYQP+7vYeNkYzVVoMa1IWnrRdvcQVlGETa4fMA4R8R+o22RYBMomUYKdcbwolicezzdZYBvIKnYP1HO50wTETKpitIPy5eODbGmPgFBfNh1VwCCPfBUK0acVLCgrsWr4TDBHMK2RwELjffjrZMggDljkd/b7gDAQAAA/vAfGH8UO/DvwGXveI4bNzXplvO5MNxkCRpqCE1kp/lUr6fuDEQVfNN5fbMGiaO1UfPoEPKVoEU62nUt8czPnszq9ZUKDMnKbMcR5aiij9+RHhxiSA4c55gTgM47P7sTPE4irLqo1pwKA7TulYt4DUgwOHBKbqk7kBLa8a4gAEGEVd9rfMD3QHqI5boxf8PCx6/RyspL18tpYVQhWMhZaMl3xZJFADF2KwsUwHlFhfWC8AQIlOBF4J4C8DOev9hFL8V8TnfjFWD2DkISk2ZnOIwwCcA8IljQ88QlpPPM1jPLWF6f8dpNxNZclgxERalJjqOpBRyf31AzMd6O8P8i1j5GIvkXoEY46Hz14KP5r1rtFl0iZKqdZ1NaiwesspuLu5yiRzI1piFpPIoG7Wjl+DHkrtDcE4hld2FP+/3Op8lBQauJoAEIcYsV99kqS0KO7bSMjj2NMtlOzyQJVMGKLTWx+4GUZLVSb2U94rqi30LDZSY4TWwBdwpgmMAN8XAylS7ii0vTSO3Y88Ri4aLvmFl7OFc8YtQhopDK9V7z5+Gi6k8r22K2DbGbQDfGewNjDarVALuNIw1ATN0ZHGZyB8dN42AGsqwD09dKo46We0fB9BvEQ4n46DWygCsnWvmynps80CQ256Iz4v7i6HKtplhJuh/76OOEjpKRbfX+XC04bi8ki8on3NQrwuBhNRV9cJ/x76sx9chL+zr+oi6hCrpI1411MJ5ZWyZBBuizv1peHumYXeJundva7BkFo5zx4gIvFIS60S9tQasSKoIDcdFXwyXU9o+huFmSDUMmwbB3jhbklu19QB9E9/ty8cHoJHrzueqxVCBpijRISIqQHvUDqfOA1xkMRPHP/B10rVQv8rRnnJIZST8llxN8C2dun7RLQghZjovBaRyB2URla11eO97Aje/TKU3WR+Ui5IyN1ZUG7mC+xHNM1EwZDRLDPzLpzqV5HfUpYDJ1l15hXtIU+pYjNRSf0vbP7wBaMHrsmC8IYUYihybBm0lmTMuxhwAokI+cbbP7+h7sI7nbwMmh0hIuSwMFT+mGRYlcb4lyFjecTB9ffC+7UHoM0gQGSufVSyfl15y4AQLPJojAyPioNKUHQDIN1jn7wkk0lVbdI+5YLlGWkdHeEy3B5FFv1kjPHKS/hiXWS4M1JOiQqvUBFlYyzgAA) center/cover}
+#stage::before{content:"";position:absolute;inset:0;background:url(assets/sky-wide.webp) center/cover;animation:show .6s ease-out both}
+@media (max-aspect-ratio:4/5){#stage{background-image:url(data:image/webp;base64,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)}#stage::before{background-image:url(assets/sky-tall.webp)}}
+/* the lanterns, drawn: they arrive with the names and float on their own, however busy the phone is; the 3D ones replace them unseen */
+#still{position:absolute;inset:0;overflow:hidden}
+#still i::before{content:"";position:absolute;inset:-55% -50% -45%;background:radial-gradient(closest-side,rgba(255,205,125,.42),rgba(255,170,85,.16) 28%,rgba(255,140,50,0))}
+#still b{position:absolute;inset:0}
+#still i{position:absolute;animation:arise 1.5s cubic-bezier(.2,.7,.2,1) both,bob 6s 1.8s ease-in-out infinite alternate}
+@keyframes arise{from{opacity:0;translate:0 7vh}}
+@keyframes bob{to{transform:translate(3%,-13%)}}
+/* everything starts together, once the letters and pictures are here */
+html:not(.begun) :is(#a *,#stage::before,#still i),html:not(.begun) #stage::before{animation-play-state:paused!important}
+#stage canvas{position:relative;opacity:0;transition:opacity .7s}
+#stage.on canvas{opacity:1}#stage.cut canvas{opacity:0;transition-duration:.25s}
+#a,#hint{opacity:1;visibility:visible}
+#a .small{animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) both}
+h1 span{display:inline-block;animation:bloom 1.25s cubic-bezier(.2,.7,.2,1) both}
+h1 span:nth-child(1){animation-delay:.4s}h1 span:nth-child(2){animation-delay:.65s}h1 span:nth-child(3){animation-delay:.85s}
+#a .mid{animation:rise 1s 1.5s cubic-bezier(.2,.7,.2,1) both}
+#hint span{display:inline-block;animation:rise .9s both,nudge 2.2s 1.2s ease-in-out infinite}
+html:not(.open):not(.flat) #hint span:first-child,:is(.open,.flat) #hint span+span{display:none}
+#hint span+span{animation:show 1s 3.5s both}
+@keyframes show{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes bloom{from{opacity:0;transform:translateY(22px) scale(.96)}}
+@keyframes nudge{50%{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){#a *,#hint span,#more span,#stage::before,#still i{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><div id="still"></div></div>
+<button id="music" type="button" hidden>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><g class="note" fill="currentColor"><path d="M12.4 7.3 25 4.6v15.9h-2.2V10.6l-8.2 1.8v11.3h-2.2z"/><ellipse cx="10.9" cy="23.7" rx="3.9" ry="3" transform="rotate(-18 10.9 23.7)"/><ellipse cx="21.3" cy="20.6" rx="3.9" ry="3" transform="rotate(-18 21.3 20.6)"/></g><g class="bars" fill="currentColor"><rect x="5" y="7" width="3.4" height="18" rx="1.7"/><rect x="11.2" y="7" width="3.4" height="18" rx="1.7"/><rect x="17.4" y="7" width="3.4" height="18" rx="1.7"/><rect x="23.6" y="7" width="3.4" height="18" rx="1.7"/></g></svg>
+</button>
+<header id="journey">
+  <div class="line" id="a">
+    <p class="small" data-t="weddingOf"></p>
+    <h1><span data-v="couple.groom"></span> <span data-t="and"></span> <span data-v="couple.bride"></span></h1>
+    <p class="mid" data-t="invited"></p>
+  </div>
+  <p class="line small" id="hint"><span data-t="scroll"></span><span data-t="wait"></span></p>
+  <p class="line big" id="b" data-t="atTemple"></p>
+  <p class="sr" id="date" aria-live="polite"></p>
+  <p class="line small" id="more"><span data-t="more"></span></p>
+  <button id="light" type="button" data-t="light"></button>
+  <a class="go map act" id="map3" target="_blank" rel="noopener noreferrer" data-t="map"></a>
+</header>
+<script>
+invite.fill();
+/* Where the sky lanterns hang: [across %, down %, height %]. A fourth value means "down" is counted inside the free space between the names and the words at the bottom,
+   so no lantern ever hangs behind the text, whatever the screen or the length of the names. */
+const SKY={
+ tall:[[13,6,5.2],[86,8,4],[20,13,4.2,1],[80,21,7.2,1],[49,34,3,1],[91,51,3,1],[17,54,8.6,1],[63,62,4.4,1],[37,82,3.2,1],[83,82,5.4,1],[9,95,3,1]],
+ wide:[[7,15,10.5],[10,45,5],[5,68,6.5],[14,84,8.5],[94,12,6],[94,43,8],[95,66,5],[86,80,7],[30,6,4],[66,6.5,4.6],[25,22,5,1],[37,60,8.5,1],[50,36,3.6,1],[63,70,4.6,1],[75,28,7,1]],
+ tallEnd:[[9,6,2.8],[88,10,3.6],[7,29,2.6],[93,36,2.4],[13,57,3.2],[86,61,3.8]],
+ wideEnd:[[7,15,10.5],[10,45,5],[5,68,6.5],[14,84,8.5],[94,12,6],[94,43,8],[95,66,5],[86,80,7],[30,6,4],[66,6.5,4.6],[25,60,5],[38,28,6.5],[50,50,3.6],[62,22,4.6],[75,60,5.5]]};
+const DRAWN={tall:[460,382,[[112,188,88,112,-0.46,-0.744,1.003,1.276],[2,188,107,113,-0.812,-0.978,1.585,1.674],[203,188,111,106,-0.804,-0.736,1.566,1.495],[148,2,122,154,-0.527,-0.662,1.004,1.267],[169,304,77,72,-0.735,-0.762,1.521,1.422],[86,304,80,74,-0.766,-0.699,1.58,1.461],[2,2,143,183,-0.445,-0.638,0.985,1.261],[317,188,115,102,-0.786,-0.724,1.548,1.373],[2,304,81,76,-0.77,-0.681,1.5,1.407],[273,2,92,119,-0.564,-0.656,1.009,1.306],[249,304,82,69,-0.814,-0.691,1.619,1.363]]],wide:[640,536,[[2,2,158,184,-0.481,-0.709,1.115,1.298],[166,334,115,94,-0.815,-0.763,1.704,1.393],[2,334,161,116,-0.946,-0.661,1.835,1.322],[2,189,124,142,-0.465,-0.627,1.081,1.237],[285,189,139,122,-0.894,-0.864,1.716,1.506],[163,2,191,160,-0.837,-0.718,1.769,1.481],[485,334,78,84,-0.652,-0.637,1.156,1.244],[427,189,159,120,-0.885,-0.656,1.683,1.27],[398,334,84,92,-0.796,-0.833,1.556,1.704],[566,334,64,83,-0.573,-0.721,1.031,1.337],[284,334,111,93,-0.83,-0.736,1.644,1.378],[357,2,176,152,-0.786,-0.656,1.534,1.325],[101,453,50,62,-0.514,-0.658,1.029,1.276],[2,453,96,81,-0.77,-0.666,1.546,1.304],[129,189,153,131,-0.762,-0.683,1.619,1.386]]]}; // where each drawn lantern sits in its picture
+const skyPlaces=(W,H,end)=>{const kind=W/H<.8?'tall':'wide',a=document.getElementById('a'),top=(a.offsetTop+a.offsetHeight)/H,space=document.getElementById('hint').offsetTop/H-top,fit=Math.min(1,space/(kind==='tall'?.36:.3)),names=document.createRange();names.selectNodeContents(a.querySelector('h1'));const wide=names.getBoundingClientRect().width/W/2+.01;
+ return SKY[end?kind+'End':kind].map(([x,y,h,free])=>{x/=100;y/=100;h/=100;if(free)return[x,top+space*y,h*fit];
+  return[x,y,!end&&y+h>a.offsetTop/H&&y-h<top&&Math.abs(x-.5)<wide+h*.7*H/W?0:h]})}; // a lantern that would touch the names stays away
+{const stage=document.getElementById('stage'),still=document.getElementById('still'),kind=()=>stage.clientWidth/stage.clientHeight<.8?'tall':'wide';
+ const draw=()=>{if(!still.isConnected)return;const W=stage.clientWidth,H=stage.clientHeight,k=kind(),[SW,SH,list]=DRAWN[k];if(!list)return;
+  while(still.children.length>list.length)still.lastChild.remove();while(still.children.length<list.length)still.append(Object.assign(document.createElement('i'),{innerHTML:'<b></b>'}));
+  skyPlaces(W,H).forEach(([x,y,h],i)=>{const[sx,sy,sw,sh,dx,dy,dw,dh]=list[i],s=still.children[i].style;s.left=x*W+dx*h*H+'px';s.top=y*H+dy*h*H+'px';s.width=dw*h*H+'px';s.height=dh*h*H+'px';
+   still.children[i].firstChild.style.background=`url(assets/lanterns-${k}.webp) ${sx/(SW-sw)*100}% ${sy/(SH-sh)*100}%/${SW/sw*100}% ${SH/sh*100}% no-repeat`;s.animationDelay=`${(.25+i*.618%1*.7).toFixed(2)}s,${(2+i*.37%1).toFixed(2)}s`;s.animationDuration=`1.5s,${(5+i*.618%1*3).toFixed(2)}s`})};
+ const picture=u=>{const m=new Image();m.src=u;return m.decode().catch(()=>{})},wait=ms=>new Promise(r=>setTimeout(r,ms));
+ addEventListener('resize',draw);
+ /* start the opening once letters and pictures are here (or after 2.5 seconds at the latest); "shown" = everything has arrived */
+ window.shown=Promise.race([wait(2500),Promise.all([document.fonts.load('80px "Great Vibes"'),document.fonts.load('20px Marcellus'),picture(`assets/sky-${kind()}.webp`),picture(`assets/lanterns-${kind()}.webp`)])]).then(()=>{draw();document.documentElement.classList.add('begun');return wait(matchMedia('(prefers-reduced-motion:reduce)').matches?0:2500)});
+ /* the journey begins when the temple is ready: until then a swipe does not run ahead */
+ const hold=new AbortController(),stop=e=>{if(/\b(open|flat)\b/.test(document.documentElement.className))hold.abort();else e.preventDefault()};for(const e of['wheel','touchmove'])addEventListener(e,stop,{passive:false,signal:hold.signal})}
+</script>
+
+<main id="details">
+  <section class="cloth zari families" id="families" tabindex="-1">
+    <div class="strings" aria-hidden="true"><img src="photos/string-a.webp" alt="" loading="lazy" width="321" height="663"><img src="photos/string-a.webp" alt="" loading="lazy" width="321" height="663"><img src="photos/string-a.webp" alt="" loading="lazy" width="321" height="663"><img src="photos/string-a.webp" alt="" loading="lazy" width="321" height="663"></div>
+    <div class="split">
+      <div class="shot" id="family-photo"></div>
+      <div class="rise">
+        <h2 data-t="familiesTitle"></h2>
+        <p style="margin-top:1em" data-t="familiesText"></p>
+        <p class="person"><b data-v="couple.groom"></b><span data-v="couple.groomParents"></span></p>
+        <p class="person"><b data-v="couple.bride"></b><span data-v="couple.brideParents"></span></p>
+      </div>
+    </div>
+  </section>
+  <section class="cloth count" id="count"><p id="left" class="rise"></p></section>
+  <section id="celebrations">
+    <div class="cloth zari events-title"><h2 class="rise" data-t="eventsTitle"></h2></div>
+    <div id="events"></div>
+  </section>
+  <section class="cloth zari venue" id="venue">
+    <div class="split flip">
+      <div class="shot" id="venue-photo"></div>
+      <div class="rise">
+        <h2 data-t="venueTitle"></h2>
+        <address><b data-v="venue.name"></b><span data-v="venue.address"></span></address>
+        <a class="go map" target="_blank" rel="noopener noreferrer" data-t="map"></a>
+      </div>
+    </div>
+  </section>
+  <section class="cloth" id="photos" style="padding-top:0">
+    <h2 class="rise" data-t="photosTitle"></h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+  <section class="cloth zari" id="wall"><h2 data-t="wishesTitle"></h2><ul id="wishes"></ul></section>
+</main>
+
+<div class="act" id="asks">
+  <p class="mid" data-t="endTitle"></p>
+  <button class="go gold" type="button" data-open="answer" data-t="rsvpTitle"></button><button class="go" type="button" data-open="blessings" data-t="sendWish"></button>
+</div>
+
+<dialog id="answer" aria-labelledby="r-title"><img class="tassel" src="photos/string-a.webp" alt="" loading="lazy" width="321" height="663"><img class="tassel right" src="photos/string-a.webp" alt="" loading="lazy" width="321" height="663">
+  <div class="silk">
+    <button class="x shut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <div class="fill">
+      <h2 id="r-title" data-t="rsvpTitle"></h2>
+      <p data-t="rsvpText"></p>
+      <form id="rsvp" novalidate>
+        <div><label for="r-name" data-t="name"></label><input id="r-name" name="guestName" type="text" maxlength="60" autocomplete="name"></div>
+        <fieldset aria-labelledby="r-title"><div class="choices">
+          <label class="choice"><input type="radio" name="attending" value="yes"><span data-t="yes"></span></label>
+          <label class="choice"><input type="radio" name="attending" value="no"><span data-t="no"></span></label>
+        </div></fieldset>
+        <div id="guests" hidden><span id="g-label" data-t="guests"></span><div class="step" role="group" aria-labelledby="g-label"><button type="button" data-step="-1" aria-label="-1">&minus;</button><output id="howmany" aria-live="polite">1</output><button type="button" data-step="1" aria-label="+1">+</button></div></div>
+        <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="say" role="alert"></p>
+        <button class="go gold" data-t="send"></button>
+      </form>
+    </div>
+    <div class="thanks" role="status" tabindex="-1"><p class="script" data-t="thankYou"></p><p class="msg"></p><p class="note" data-t="sampleSent"></p><button class="go shut" type="button" data-t="close"></button></div>
+  </div>
+</dialog>
+<dialog id="blessings" aria-labelledby="b-title"><img class="tassel" src="photos/string-a.webp" alt="" loading="lazy" width="321" height="663"><img class="tassel right" src="photos/string-a.webp" alt="" loading="lazy" width="321" height="663">
+  <div class="silk">
+    <button class="x shut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <div class="fill">
+      <h2 id="b-title" data-t="wishesTitle"></h2>
+      <p data-t="wishesText"></p>
+      <form id="bless" novalidate>
+        <div><label for="b-name" data-t="name"></label><input id="b-name" name="guestName" type="text" maxlength="60" autocomplete="name"></div>
+        <div><label for="b-wish" data-t="wish"></label><textarea id="b-wish" name="message" maxlength="500"></textarea></div>
+        <p class="say" role="alert"></p>
+        <button class="go gold" data-t="sendWish"></button>
+      </form>
+    </div>
+    <div class="thanks" role="status" tabindex="-1"><p class="script" data-t="thankYou"></p><p class="msg"></p><p class="note" data-t="sampleSent"></p><button class="go shut" type="button" data-t="close"></button></div>
+  </div>
+</dialog>
+
+<script type="module" src="details.js"></script>
+<script type="module">
+// let the sky and names reach the screen before any 3D work begins
+requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>import('./main.js').catch(e=>{console.warn('3D is not available, showing the details only:',e.message);document.documentElement.classList.add('flat');dispatchEvent(new Event('resize'))}),60)));
+</script>
+</body>
+</html>

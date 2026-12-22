@@ -4,7 +4,7 @@ import { useState } from "react";
 import styles from "./page.module.css";
 import { Template } from "@/data/templates";
 
-const CATEGORIES = ["All", "Modern", "Traditional", "Baby Shower"];
+const CATEGORIES = ["All", "3D Experience", "Modern", "Traditional", "Baby Shower"];
 
 export default function TemplateGrid({ templates }: { templates: Template[] }) {
   const [activeCat, setActiveCat] = useState("All");

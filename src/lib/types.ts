@@ -33,6 +33,7 @@ export interface WeddingEvent {
   date: string;
   time: string;
   note?: string;
+  photo?: string; // 3D temple: haldi | mehndi | muhurtham | reception | mandapam | stage, or a picture URL
   featured?: boolean;
 }
 

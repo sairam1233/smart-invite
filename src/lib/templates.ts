@@ -15,6 +15,7 @@ export const TEMPLATE_SLUGS = [
   "birthday-twinkle",
   "wedding-aanya-arjun",
   "baby-little-safari",
+  "wedding-temple-3d",
   // NOTE: wedding-amethyst-pearl, wedding-azure-gold, wedding-marigold-sage,
   // engagement-classic are in TEMPLATE_CATALOGUE (display only) but have no
   // component file yet — loadTemplate returns null for these → page 404s safely.
@@ -39,6 +40,8 @@ export async function loadTemplate(
       return (await import("@/components/templates/WeddingAanyaArjun")).default;
     case "baby-little-safari":
       return (await import("@/components/templates/BabyLittleSafari")).default;
+    case "wedding-temple-3d":
+      return (await import("@/components/templates/WeddingTemple3D")).default;
     default:
       return null;
   }
@@ -46,6 +49,15 @@ export async function loadTemplate(
 
 // ─── Template catalogue (shown on /templates page) ──────────────────────────
 export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
+  {
+    slug: "wedding-temple-3d",
+    name: "3D Temple Wedding",
+    description:
+      "Float down from a sky of lanterns to a real 3D South Indian temple, then walk in to meet the families and see the events, venue, photos and RSVP. In English or Telugu.",
+    category: "wedding",
+    previewImage: "/templates/temple-3d/preview.webp",
+    tags: ["3D Experience", "Premium", "Telugu"],
+  },
   {
     slug: "wedding-aanya-arjun",
     name: "Royal Cinematic Premium",
