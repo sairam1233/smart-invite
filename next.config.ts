@@ -22,6 +22,8 @@ function shortInviteLinks() {
   });
 }
 
+const VERCEL_HOST = "smartinvite-app.vercel.app";
+
 const nextConfig: NextConfig = {
   images: {
     qualities: [75, 100],
@@ -31,6 +33,20 @@ const nextConfig: NextConfig = {
     ],
   },
   serverExternalPackages: ["firebase-admin", "geoip-lite"],
+  async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
+    return [
+      { source: "/templates/:page(.*\\.html)", headers: noindex }, // samples with made-up couples
+      { source: "/customer-assets/:file*", headers: noindex }, // clients' own photos
+    ];
+  },
+  // Once NEXT_PUBLIC_BASE_URL is our own domain, the free vercel.app address forwards to it: links already
+  // shared keep working and Google sees one website.
+  async redirects() {
+    const base = process.env.NEXT_PUBLIC_BASE_URL;
+    if (!base || !base.startsWith("https://") || new URL(base).host === VERCEL_HOST) return [];
+    return [{ source: "/:path((?!api/|_next/).*)", has: [{ type: "host", value: VERCEL_HOST }], destination: `${new URL(base).origin}/:path`, permanent: true }];
+  },
   async rewrites() {
     return shortInviteLinks();
   },

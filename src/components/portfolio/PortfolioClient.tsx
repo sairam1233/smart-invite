@@ -7,6 +7,7 @@ import Image from "next/image";
 import HeroCarousel from "./HeroCarousel";
 import TemplateShowcase from "./TemplateShowcase";
 import { trackWhatsAppClick } from "@/lib/analytics";
+import { FAQS } from "@/data/faqs";
 
 /* ─── WhatsApp helper ──────────────────────────────────────────── */
 const WA_NUMBER = "919618629730";
@@ -67,23 +68,11 @@ const REVIEWS = [
 ];
 
 const PROCESS_STEPS = [
-  { n: "01.", themeClass: "os-process-card--01", title: "Select",  body: "Browse 50+ premium animated templates crafted for modern weddings." },
+  { n: "01.", themeClass: "os-process-card--01", title: "Select",  body: "Browse 20 premium animated templates crafted for modern weddings." },
   { n: "02.", themeClass: "os-process-card--02", title: "Customize", body: "Provide your names, dates, and photos. Our designers take over from here." },
   { n: "03.", themeClass: "os-process-card--03", title: "Share", body: "Send your custom link via WhatsApp or email. Track RSVPs instantly." },
 ];
 
-const FAQS = [
-  { q: "How long does it take to receive my invitation?", a: "Instantly. Once you pick a template and provide your details, your custom link is generated and ready to share immediately." },
-  { q: "Can I customize the colors, typography, and music?", a: "Yes. Our designers ensure the animations remain flawless while adapting to your wedding's specific color palette and vibe." },
-  { q: "Do my guests need to download an app to view it?", a: "No app required. The invitation is a responsive website that opens instantly in any mobile or desktop browser." },
-  { q: "Can I track RSVPs through the digital invitation?", a: "Absolutely. Every template includes an integrated RSVP form that pings you the moment a guest responds." },
-  { q: "What if I need to make changes after it's sent?", a: "No problem. Since it's a live web link, any updates you make (like a venue change or time adjustment) will reflect instantly for all guests." },
-  { q: "How much does a digital wedding invitation cost in India?", a: "Smart Invites digital wedding invitations start at ₹999 for a standard animated package and go up to ₹2,999 for premium cinematic packages with bilingual content and custom music. All packages include unlimited sharing and RSVP tracking." },
-  { q: "Can I send the invitation as a WhatsApp card?", a: "Yes. You receive a single web link that you can paste into any WhatsApp group, broadcast list, or individual chat. Guests open the animated invitation directly in their phone browser — no app, no file download." },
-  { q: "Do you make Telugu wedding digital invitations?", a: "Yes — we specialise in bilingual Telugu and English digital wedding invitations. We include muhurtham timings, multiple ceremony sections (Pellikoduku, Pellikuthuru, Reception), and traditional design elements in both scripts." },
-  { q: "What cities in India do you serve?", a: "Smart Invites is a fully digital service — we work with couples across all of India including Hyderabad, Bengaluru, Mumbai, Delhi, Chennai, Pune, Visakhapatnam, Vijayawada and more. Everything is delivered digitally within 24 hours regardless of location." },
-  { q: "Can you make a digital birthday invitation?", a: "Absolutely. We create animated digital birthday invitations for all ages — from colourful kids birthday parties to elegant adult milestone celebrations. Each includes RSVP tracking, music, and a venue map." },
-];
 
 const TOP_TAGS = [
   "NEW TEMPLATES ADDED",
@@ -588,6 +577,7 @@ export default function PortfolioClient() {
                 .bento-item-2 { grid-column: span 1; }
                 .bento-item-3 { grid-column: span 1; }
                 .bento-item-4 { grid-column: span 1; }
+                .bento-item-5 { grid-column: span 3; }
               }
             `}} />
 
@@ -627,6 +617,13 @@ export default function PortfolioClient() {
                   title: "Digital Birthday Invitation",
                   body: "Animated birthday invitations for all ages — kids parties, milestone birthdays, and adult celebrations. Delivered within 24 hours.",
                   tag: null,
+                },
+                {
+                  href: "/3d-wedding-invitation",
+                  icon: <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5"/><path d="M12 12v10"/></svg>,
+                  title: "3D Wedding Invitation",
+                  body: "Guests float down from a sky of lanterns and walk through a real 3D temple to meet the families, see the events and send blessings.",
+                  tag: "New",
                 },
               ].map((item, i) => (
                 <motion.a

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import JsonLd from "./JsonLd";
 
 interface Faq {
   q: string;
@@ -26,6 +27,8 @@ interface SeoPageProps {
   relatedLinks?: RelatedLink[];
   ctaLabel?: string;
   ctaHref?: string;
+  /** Replaces "Starts at ₹999…" under the buttons */
+  priceNote?: string;
 }
 
 const WA = "https://wa.me/919618629730";
@@ -41,9 +44,11 @@ export default function SeoPage({
   relatedLinks,
   ctaLabel = "Order on WhatsApp →",
   ctaHref = WA,
+  priceNote,
 }: SeoPageProps) {
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
@@ -234,7 +239,7 @@ export default function SeoPage({
             <a href={ctaHref} target={ctaHref.startsWith("http") ? "_blank" : undefined} rel={ctaHref.startsWith("http") ? "noopener noreferrer" : undefined} className="seo-btn-primary">{ctaLabel}</a>
             <Link href="/#templates" className="seo-btn-ghost">Browse templates</Link>
           </div>
-          <p className="seo-price-note">Starts at <strong>₹999</strong> (customizations charged extra) · Delivered within 24 hours · No app needed</p>
+          <p className="seo-price-note">{priceNote ?? <>Starts at <strong>₹999</strong> (customizations charged extra) · Delivered within 24 hours · No app needed</>}</p>
         </section>
 
         {/* Features */}

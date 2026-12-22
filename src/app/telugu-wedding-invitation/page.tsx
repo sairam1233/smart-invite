@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoPage from "@/components/seo/SeoPage";
 
 export const metadata: Metadata = {
-  title: "Telugu Wedding Invitation Digital — Bilingual Telugu & English | Smart Invites",
+  title: "Telugu Wedding Invitation Digital — Bilingual Telugu & English",
   description:
     "Beautiful digital Telugu wedding invitations with bilingual Telugu & English content. Includes muhurtham timing, Pellikoduku, Pellikuthuru, traditional design. Share on WhatsApp. From ₹999.",
   alternates: { canonical: "/telugu-wedding-invitation" },
@@ -145,6 +145,11 @@ export default function TeluguWeddingInvitationPage() {
       bodyContent={body}
       faqs={faqs}
       relatedLinks={[
+        {
+          label: "3D Wedding Invitation",
+          href: "/3d-wedding-invitation",
+          description: "Guests walk through a real 3D South Indian temple.",
+        },
         {
           label: "Digital Wedding Invitation India",
           href: "/digital-wedding-invitation",

@@ -1,5 +1,12 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import SimplePageLayout from '@/components/shared/SimplePageLayout';
+
+export const metadata: Metadata = {
+  title: "Refund Policy",
+  description: "When Smart Invites refunds a digital invitation order, and how to ask for a refund.",
+  alternates: { canonical: "/refund" },
+};
 
 export default function RefundPage() {
   return (

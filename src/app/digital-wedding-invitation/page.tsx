@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoPage from "@/components/seo/SeoPage";
 
 export const metadata: Metadata = {
-  title: "Digital Wedding Invitation India — Animated, Instant & Affordable | Smart Invites",
+  title: "Digital Wedding Invitation India — Animated, Instant & Affordable",
   description:
     "Create a stunning digital wedding invitation for India. Animated, mobile-friendly, shareable on WhatsApp in one link. Includes RSVP tracking, background music & Google Maps. Starts at ₹999.",
   alternates: { canonical: "/digital-wedding-invitation" },
@@ -153,6 +153,11 @@ export default function DigitalWeddingInvitationPage() {
       bodyContent={body}
       faqs={faqs}
       relatedLinks={[
+        {
+          label: "3D Wedding Invitation",
+          href: "/3d-wedding-invitation",
+          description: "Guests walk through a real 3D South Indian temple.",
+        },
         {
           label: "WhatsApp Wedding Card",
           href: "/whatsapp-wedding-card",

@@ -2,8 +2,9 @@ import EnvelopeReveal from "@/components/3d-reveal/EnvelopeReveal";
 import ScrollVideoBackground from "@/components/3d-reveal/ScrollVideoBackground";
 
 export const metadata = {
-  title: "3D Reveal Invitation | Smart Invites",
+  title: "3D Reveal Invitation",
   description: "An interactive 3D reveal envelope invitation.",
+  robots: { index: false, follow: false }, // a technical demo, not a page for customers
 };
 
 export default function ThreeDRevealTemplate() {

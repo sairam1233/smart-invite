@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           "/admin/",   // Block admin dashboard from indexing
           "/api/",     // Block API routes
-          "/invite/",  // Block individual invite pages (private content)
+          // /invite/ stays open: those pages say "noindex" themselves, which Google can only read if it may open them
         ],
       },
     ],

@@ -3,7 +3,7 @@ import React from 'react';
 import SimplePageLayout from '@/components/shared/SimplePageLayout';
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Smart Invites",
+  title: "Privacy Policy",
   description: "Read Smart Invites' privacy policy. We are committed to protecting your personal data and keeping your invitation details secure.",
   alternates: { canonical: "/privacy" },
   robots: { index: true, follow: true },

@@ -1,5 +1,12 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import SimplePageLayout from '@/components/shared/SimplePageLayout';
+
+export const metadata: Metadata = {
+  title: "Shipping & Delivery",
+  description: "How your Smart Invites digital invitation is delivered: a link on WhatsApp, usually within 24 hours. Nothing is shipped.",
+  alternates: { canonical: "/shipping" },
+};
 
 export default function ShippingPage() {
   return (

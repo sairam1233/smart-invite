@@ -16,6 +16,8 @@ function CardContent({ t }: { t: Template }) {
   
   return (
     <>
+      {/* eslint-disable-next-line @next/next/no-img-element -- already a small webp */}
+      {t.cover && <img className="ts-card__cover" src={t.cover} alt={`${t.name} digital invitation`} draggable={false} />}
       <div className="ts-card__content" style={{ color: textColor }}>
         <div className="ts-card__pill" style={{ background: pillBg }}>
           {t.label} <strong>TEMPLATE</strong>
@@ -26,7 +28,7 @@ function CardContent({ t }: { t: Template }) {
           Click to open interactive preview.
         </p>
       </div>
-      <div className="ts-card__img-wrap" style={{ position: 'relative', overflow: 'hidden', background: t.color }}>
+      {!t.cover && <div className="ts-card__img-wrap" style={{ position: 'relative', overflow: 'hidden', background: t.color }}>
         <iframe 
           src={`/templates/${t.folder}/preview.html`}
           style={{ 
@@ -45,7 +47,7 @@ function CardContent({ t }: { t: Template }) {
         />
         {/* Invisible overlay to catch all clicks so the card can still be swiped/clicked */}
         <div style={{ position: 'absolute', inset: 0, zIndex: 10 }} />
-      </div>
+      </div>}
 
     </>
   );

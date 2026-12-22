@@ -7,7 +7,7 @@
 
 ## 1. What the product is
 
-A Next.js 16 site (`smartinvite.in`, deployed on Vercel) that sells hand-built animated
+A Next.js 16 site (live at `smartinvite-app.vercel.app` on Vercel; the address everywhere comes from `NEXT_PUBLIC_BASE_URL` in Vercel, and once that is our own domain the vercel.app address forwards to it; `smartinvite.in` is a different website) that sells hand-built animated
 digital invitations (weddings, birthdays). Model: client pays over WhatsApp/UPI → admin
 onboards them → developer builds the invite → guests open a link, RSVP and leave wishes →
 the client logs in to a dashboard to see views, RSVPs and wishes.

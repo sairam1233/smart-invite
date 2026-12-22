@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoPage from "@/components/seo/SeoPage";
 
 export const metadata: Metadata = {
-  title: "WhatsApp Wedding Card — Send Your Invitation via WhatsApp | Smart Invites",
+  title: "WhatsApp Wedding Card — Send Your Invitation via WhatsApp",
   description:
     "Share your wedding invitation on WhatsApp instantly. One link, animated, mobile-friendly, no app needed. Guests open it right in WhatsApp. RSVP tracking included. From ₹999.",
   alternates: { canonical: "/whatsapp-wedding-card" },

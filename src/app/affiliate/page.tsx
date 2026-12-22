@@ -3,13 +3,14 @@ import React from 'react';
 import SimplePageLayout from '@/components/shared/SimplePageLayout';
 
 export const metadata: Metadata = {
-  title: "Affiliate Program — Earn with Smart Invites",
+  title: "Affiliate Program — Earn 20% Commission",
   description: "Join the Smart Invites affiliate program. Earn 20% commission on every digital invitation sold. Perfect for wedding photographers, event planners, and lifestyle bloggers in India.",
   alternates: { canonical: "/affiliate" },
   openGraph: {
     title: "Smart Invites Affiliate Program — Earn 20% Commission",
     description: "Earn money by referring customers to Smart Invites. Ideal for event planners and wedding professionals.",
     url: "/affiliate",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
 };
 

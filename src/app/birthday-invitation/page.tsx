@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoPage from "@/components/seo/SeoPage";
 
 export const metadata: Metadata = {
-  title: "Digital Birthday Invitation India — Animated, Instant, Affordable | Smart Invites",
+  title: "Digital Birthday Invitation India — Animated, Instant, Affordable",
   description:
     "Create a beautiful animated digital birthday invitation for any age. Share on WhatsApp instantly, no app needed. RSVP tracking, music & animated effects included. Starts at ₹999.",
   alternates: { canonical: "/birthday-invitation" },

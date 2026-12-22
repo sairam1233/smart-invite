@@ -1,5 +1,12 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import SimplePageLayout from '@/components/shared/SimplePageLayout';
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description: "The terms for using Smart Invites and ordering a digital invitation: use of designs, digital delivery, payments and changes.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   return (
