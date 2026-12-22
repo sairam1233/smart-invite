@@ -22,9 +22,14 @@ function shortInviteLinks() {
   });
 }
 
+// The website's public address. To move to another domain: connect it in Vercel first, then change it here.
+const SITE_URL = "https://smartinvite.photomitra.com";
 const VERCEL_HOST = "smartinvite-app.vercel.app";
+const isLive = process.env.VERCEL_ENV === "production"; // not on this computer, not in Vercel previews
 
 const nextConfig: NextConfig = {
+  // Wins over a NEXT_PUBLIC_BASE_URL saved in the Vercel dashboard.
+  env: isLive ? { NEXT_PUBLIC_BASE_URL: SITE_URL } : {},
   images: {
     qualities: [75, 100],
     remotePatterns: [
@@ -40,12 +45,11 @@ const nextConfig: NextConfig = {
       { source: "/customer-assets/:file*", headers: noindex }, // clients' own photos
     ];
   },
-  // Once NEXT_PUBLIC_BASE_URL is our own domain, the free vercel.app address forwards to it: links already
-  // shared keep working and Google sees one website.
+  // The free vercel.app address forwards to our own domain: links already shared keep working and Google
+  // sees one website.
   async redirects() {
-    const base = process.env.NEXT_PUBLIC_BASE_URL;
-    if (!base || !base.startsWith("https://") || new URL(base).host === VERCEL_HOST) return [];
-    return [{ source: "/:path((?!api/|_next/).*)", has: [{ type: "host", value: VERCEL_HOST }], destination: `${new URL(base).origin}/:path`, permanent: true }];
+    if (!isLive) return [];
+    return [{ source: "/:path((?!api/|_next/).*)", has: [{ type: "host", value: VERCEL_HOST }], destination: `${SITE_URL}/:path`, permanent: true }];
   },
   async rewrites() {
     return shortInviteLinks();
