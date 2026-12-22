@@ -65,7 +65,7 @@ export function getInviteData(slug: string): Promise<InviteData | null> {
   }
   return unstable_cache(
     () => fetchInviteData(slug),
-    ["invite", slug],
+    ["invite", slug, process.env.VERCEL_GIT_COMMIT_SHA ?? ""], // each deploy reads invite.json afresh
     { tags: [`invite:${slug}`], revalidate: 3600 }
   )();
 }
