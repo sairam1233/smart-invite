@@ -2,6 +2,7 @@
    Each photograph has a depth picture beside it (-d.webp): every point gets a real distance, so walking forward gives true parallax.
    Distances are in metres; picture positions (x, y) are in pixels of the original photograph. */
 import * as THREE from 'three';
+import { words, wordsScene, wordsCam } from './words.js';
 
 const $ = s => document.querySelector(s), root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -37,7 +38,7 @@ const depthOf = n => new Promise((ok, no) => {
 const plain = (map, extra = {}) => new THREE.ShaderMaterial({
   uniforms: { map: { value: map }, tint: { value: 1 } }, transparent: true, depthWrite: false,
   vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'uniform sampler2D map;uniform float tint;varying vec2 u;void main(){vec4 c=texture2D(map,u);if(c.a<.01)discard;gl_FragColor=vec4(c.rgb*tint,c.a);}',
+  fragmentShader: 'uniform sampler2D map;uniform float tint;varying vec2 u;void main(){vec4 c=texture2D(map,u);if(c.a<.01)discard;c.rgb=pow(c.rgb,vec3(.80,.83,.85))*vec3(1.20,1.12,1.12);gl_FragColor=vec4(c.rgb*tint,c.a);}',
   ...extra,
 });
 
@@ -71,15 +72,16 @@ const curtain = { open: 0, seen: true };
 for (const side of [-1, 1]) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 420, 40), new THREE.ShaderMaterial({
     side: THREE.DoubleSide, transparent: true,
-    uniforms: { open: { value: 0 }, side: { value: side }, time: { value: 0 }, aspect: { value: 1 }, folds: { value: 7 } },
+    uniforms: { open: { value: 0 }, side: { value: side }, time: { value: 0 }, aspect: { value: 1 }, folds: { value: 7 }, rest: { value: 1.32 } },
     vertexShader: `
-      uniform float open,side,time,aspect,folds;varying vec3 n;varying vec2 q;varying float f,o;
+      uniform float open,side,time,aspect,folds,rest;varying vec3 n;varying vec2 q;varying float f,o;
       float fold(float s,float y){float p=s*folds*6.2832;float b=sin(p+.7*sin(p*.37+1.7)+.22*sin(y*2.1+p*.2));return b*.68+.24*sin(p*2.07+1.1+y*.5)+.08*sin(p*4.3+y*1.2);}
       vec3 place(vec2 a){
         float y=a.y,late=.24*(1.-y)*(1.-y);
         o=clamp(open*1.26-late,0.,1.);o=o*o*(3.-2.*o);
-        float wide=mix(aspect*1.045,aspect*.2,o);
-        float edge=mix(-.028*aspect,aspect*1.32,o);           // inner edge, from the middle outwards
+        float wide=mix(aspect*1.045,aspect*max(.27,1.08-rest),o);
+        float edge=mix(-.028*aspect,aspect*rest,o);           // inner edge, from the middle outwards
+        edge+=step(rest,1.)*o*aspect*(.055*exp(-pow((y-.36)*7.,2.))-.035*exp(-pow((y-.72)*3.,2.)));   // gathered by a tie
         float sway=sin(time*.7+y*2.+a.x*5.)*.006*(1.-y)+sin(open*3.1416)*.10*(1.-y)*sin(y*2.4);
         float x=edge+a.x*wide+sway;
         float d=fold(a.x,y)*mix(.034,.075,o)*(1.+.25*(1.-y));
@@ -98,8 +100,8 @@ for (const side of [-1, 1]) {
         float rim=pow(1.-N.z,1.6);                              // velvet shines at the turned edge of each fold
         float deep=smoothstep(-1.,.55,f);
         float nap=ns(vec2(q.x*90.*aspect,q.y*26.))*.6+ns(vec2(q.x*420.*aspect,q.y*330.))*.4;
-        vec3 base=mix(vec3(.085,.018,.062),vec3(.30,.075,.205),lit*lit);
-        vec3 c=base*(.22+.95*deep)*(.8+.4*nap)+vec3(.42,.20,.34)*rim*deep*.34*(.7+.6*nap);
+        vec3 base=mix(vec3(.12,.018,.07),vec3(.46,.085,.255),lit*lit);
+        vec3 c=base*(.22+.95*deep)*(.8+.4*nap)+vec3(.62,.26,.42)*rim*deep*.34*(.7+.6*nap);
         c*=mix(.42,1.08,smoothstep(1.02,.62,q.y))*mix(.5,1.,smoothstep(-.02,.3,q.y));
         float px=q.x*aspect*mix(1.045,.2,o)/mix(1.,.3,o);
         float band=smoothstep(.052,.049,px)*smoothstep(.012,.015,px),cord=.5+.5*sin((q.y*150.+px*170.)*1.6);
@@ -110,12 +112,40 @@ for (const side of [-1, 1]) {
   m.frustumCulled = false; velvet.add(m); cloth.push(m);
 }
 
+/* above the curtains: draped velvet with a gold fringe, and a border of real flowers */
+const top = new THREE.Mesh(new THREE.PlaneGeometry(2, 1), new THREE.ShaderMaterial({
+  transparent: true, depthTest: false,
+  uniforms: { map: { value: null }, aspect: { value: 1 }, swags: { value: 5 }, up: { value: 0 }, time: { value: 0 }, big: { value: 1 } },
+  vertexShader: 'uniform float aspect,up;varying vec2 p;void main(){p=vec2(position.x*aspect,.5-position.y);gl_Position=vec4(position.x,1.-p.y+up,0.,1.);}',
+  fragmentShader: `
+    uniform sampler2D map;uniform float aspect,swags,time,big;varying vec2 p;
+    float h(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
+    void main(){
+      float d=p.y/big,x=(p.x/aspect*.5+.5)*swags,s=fract(x)*2.-1.,a=abs(s);
+      float drop=.265+.125*(1.-s*s)+.004*sin(time*.8+floor(x)*2.),t=d/drop;
+      float w=t*20.+1.8*a*a+.9*sin(a*2.4+floor(x)),f=sin(w)*.72+.28*sin(w*2.3+a*4.);
+      float lit=smoothstep(-1.,1.,sin(w+1.1));
+      vec3 c=mix(vec3(.13,.02,.075),vec3(.52,.095,.285),lit*lit)*(.35+.75*smoothstep(-1.,.4,f))+vec3(.62,.28,.42)*pow(max(sin(w+1.7),0.),6.)*.22;
+      c*=mix(1.,.34,smoothstep(.80,1.,a))*mix(.62,1.12,smoothstep(.2,.95,t));c*=.93+.14*h(floor(p*620.));
+      float alpha=1.;
+      float fr=(d-drop)/.052,strand=h(vec2(floor(p.x/big*230.),3.));
+      if(t>.965){float cord=.5+.5*sin(p.x/big*260.);c=mix(vec3(.45,.27,.08),vec3(1.,.82,.48),cord);}
+      if(fr>.0){float line=.35+.65*abs(sin(p.x/big*361.));c=mix(vec3(1.,.80,.42),vec3(.52,.31,.10),clamp(fr,0.,1.))*line;alpha=step(fr,.72+.28*strand);
+        if(alpha<.5){c=vec3(.05,.01,.04);alpha=.5*smoothstep(2.6,.9,fr);}}
+      float k=.215,u=p.x/big/(k*4.94)+.5,m=mod(u,2.);m=m>1.?2.-m:m;
+      vec4 g=texture2D(map,vec2(m,1.-clamp((d+.012)/k,0.,1.)));if(d>k-.013)g.a=0.;
+      float sh=smoothstep(k+.05,k-.01,d);c*=1.-.6*sh;
+      g.rgb=pow(g.rgb,vec3(.78));float gy=dot(g.rgb,vec3(.33));g.rgb=max(mix(vec3(gy),g.rgb,1.55),0.)*vec3(1.42,1.08,1.18);c=mix(c,g.rgb,g.a);alpha=max(alpha,g.a);
+      gl_FragColor=vec4(c,alpha);}`,
+}));
+top.frustumCulled = false; top.renderOrder = 9; velvet.add(top);
+
 /* ---- the two places ---- */
 const palace = new Photo(1536, 1024, 1100), stage = new Photo(1700, 1133, 1300);
 const far = d => 14.87 / Math.max(d, .37), hall = (d, v) => 18.7 / (Math.min(d, 1.25 + 5 * ease(clamp((v - .78) / .2))) + .9);
 const small = Math.min(screen.width, screen.height) < 700;
 const tall = { value: 0 };
-let flowers = {}, pillars = [], glow, bulbs, stageReady = false;
+let flowers = {}, pillars = [], glow, fairy, bulbs, stageReady = false;
 
 /* small lights that flicker: candles in the garden, bulbs in the chandeliers */
 function lights(photo, list, dist, colour, slow, fade) {
@@ -142,15 +172,15 @@ async function loadPetals() {
   petal.u = { map: { value: map }, time: { value: 0 }, fall: { value: 0 }, aspect: { value: 1 }, show: { value: 0 }, light: { value: new THREE.Color(.8, .84, 1) } };
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
     uniforms: petal.u, side: THREE.DoubleSide, transparent: true, depthWrite: false,
-    vertexShader: `attribute vec4 seed;uniform float time,fall,aspect;varying vec2 u;varying float l,a;
+    vertexShader: `attribute vec4 seed;uniform float time,fall,aspect;varying vec2 u;varying float l,a,pink;
       mat3 turn(vec3 k,float t){float c=cos(t),s=sin(t),i=1.-c;return mat3(c+k.x*k.x*i,k.y*k.x*i+k.z*s,k.z*k.x*i-k.y*s,k.x*k.y*i-k.z*s,c+k.y*k.y*i,k.z*k.y*i+k.x*s,k.x*k.z*i+k.y*s,k.y*k.z*i-k.x*s,c+k.z*k.z*i);}
-      void main(){u=uv;float z=1.5+seed.z*4.5,high=z*1.15,t=time*(.075+seed.w*.06)+fall*(.5+.7*seed.w)+seed.y;
+      void main(){u=uv;pink=step(.5,fract(seed.w*7.3));float z=1.5+seed.z*4.5,high=z*1.15,t=time*(.075+seed.w*.06)+fall*(.5+.7*seed.w)+seed.y;
         float y=(.5-fract(t))*high,x=(seed.x-.5)*high*max(aspect,.6)+sin(time*.55+seed.w*20.)*.16+sin(t*9.+seed.x*9.)*.12;
         vec3 p=position;p.z+=(p.x*p.x*9.+p.y*p.y*3.);
         vec3 k=normalize(vec3(seed.x-.5,seed.y-.4,seed.w-.5));mat3 r=turn(k,time*(.5+seed.w)+seed.x*20.+fall*6.);
         p=r*p;vec3 n=r*normalize(vec3(-position.x*18.,-position.y*6.,1.));l=.42+.58*abs(dot(n,normalize(vec3(-.3,.7,.6))));
         a=smoothstep(.5,.4,abs(.5-fract(t)))*smoothstep(1.4,2.,z);gl_Position=projectionMatrix*vec4(vec3(x,y,-z)+p,1.);}`,
-    fragmentShader: 'uniform sampler2D map;uniform vec3 light;uniform float show;varying vec2 u;varying float l,a;void main(){vec4 c=texture2D(map,u);if(c.a<.02)discard;gl_FragColor=vec4(c.rgb*light*l,c.a*a*show);}',
+    fragmentShader: 'uniform sampler2D map;uniform vec3 light;uniform float show;varying vec2 u;varying float l,a,pink;void main(){vec4 c=texture2D(map,u);if(c.a<.02)discard;gl_FragColor=vec4(c.rgb*light*l*mix(vec3(1.),vec3(.98,.50,.60),pink),c.a*a*show);}',
   }));
   m.frustumCulled = false; air.add(m);
 }
@@ -170,7 +200,14 @@ async function loadPalace() {
     rightTall: palace.card(leftb, [1240, 822, 920, 1014], 2.4, 5),
     branchTall: palace.card(branch, [440, -212, 960, 47], 3.2, 4),
   };
-  glow = lights(palace, CANDLES, far, [1, .62, .27], 1, '.55');
+  // strings of fairy lights over the path
+  const bulb = [], wire = new THREE.LineBasicMaterial({ color: 0x1a1420, transparent: true, opacity: .75 });
+  [[-4.6, 3.05, 3.4, 3.2, 6.5, .75], [-6.4, 3.5, 4.4, 3.9, 9.5, 1.05], [-8.4, 4.6, 5.4, 4.8, 14, 1.3], [-9.5, 5.9, 6.6, 6.2, 20, 1.5]].forEach(([x0, y0, x1, y1, z, sag]) => {
+    const pts = []; for (let i = 0; i <= 44; i++) { const t = i / 44, x = mix(x0, x1, t), y = mix(y0, y1, t) - sag * 4 * t * (1 - t); pts.push(new THREE.Vector3(x, y, -z)); if (i % 2) bulb.push([x * 1100 / z + 768, 512 - y * 1100 / z, 14.87 / z]); }
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), wire); l.frustumCulled = false; palace.scene.add(l);
+  });
+  fairy = lights(palace, bulb, k => 14.87 / k, [1, .76, .42], .35, '1.1');
+  glow = lights(palace, CANDLES, far, [1, .64, .3], 1, '.8');
 }
 async function loadStage() {
   const [back, d, fr] = await Promise.all([picture('stage'), depthOf('stage-d'), picture('frame')]);
@@ -184,6 +221,22 @@ async function loadStage() {
   stageReady = true; gl.compile(stage.scene, stage.cam); size();
 }
 
+/* ---- the solid gold words ---- */
+const say = window.inviteCard, gold = {};
+async function loadWords() {
+  const fonts = ['600 20px "Bodoni Moda"', '600 20px "Cormorant Garamond"', 'italic 500 20px "Cormorant Garamond"'];
+  await Promise.race([Promise.all(fonts.map(f => document.fonts.load(f, 'Dr. Sushma 2027'))).catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
+  const add = (name, lines, wide, upright) => { gold[name] = words(lines, wide, upright, small, 8); };
+  const halves = t => { const a = (t || '').split(' '), n = Math.ceil(a.length / 2); return a.length < 2 ? [{ t }] : [{ t: a.slice(0, n).join(' ') }, { t: a.slice(n).join(' ') }]; };
+  add('names', () => [{ t: say.bride }, { t: say.with, size: .46, face: 'soft' }, { t: say.groom }], [.66, .52, .40], [.70, .80, .34]);
+  add('request', () => halves(say.request), [.52, .56, .38], [.64, .82, .3]);
+  add('day', () => [{ t: say.dayHead, size: .6, face: 'soft' }, { t: say.day }, { t: say.year }, { t: say.time, size: .46, face: 'plain' }], [.60, .46, .58], [.48, .82, .44]);
+  add('venue', up => up ? halves(say.venue) : [{ t: say.venue }], [.42, .56, .3], [.34, .82, .26]);
+}
+
+/* on wide screens the curtains stay at both sides, like a stage */
+const framed = () => aspect > 1.2;
+
 /* ---- sizes ---- */
 let W = 0, H = 0, aspect = 1, scale = 0;
 function size() {
@@ -192,14 +245,17 @@ function size() {
   aspect = W / H;
   const up = aspect < 1; 
   look = '';
-  if (glow) glow.material.uniforms.size.value = H * scale / 1024 * 1100 * .42;
-  if (bulbs) bulbs.material.uniforms.size.value = H * scale / 1110 * 1300 * .2;
+  if (glow) glow.material.uniforms.size.value = H * scale / 1024 * 1100 * .46;
+  if (fairy) fairy.material.uniforms.size.value = H * scale / 1024 * 1100 * .30;
+  if (bulbs) bulbs.material.uniforms.size.value = H * scale / 1110 * 1300 * .26;
   airCam.aspect = aspect; airCam.updateProjectionMatrix(); if (petal.u) petal.u.aspect.value = aspect;
-  let sh = 1110, sw = sh * aspect; if (sw > 1640) { sw = 1640; sh = sw / aspect; }
+  let sh = 1110, sw = sh * aspect, most = aspect > 1.2 ? 2060 : 1640; if (sw > most) { sw = most; sh = sw / aspect; }
   stage.frame(884, up ? 1122 : Math.min(1122, 590 + sh * .5), sw, sh);
   if (stageReady) { pillars.wide.visible = !up; pillars.tall.forEach(m => m.visible = up); }
+  wordsCam.aspect = aspect; wordsCam.updateProjectionMatrix(); Object.values(gold).forEach(g => g.size(W, H, up));
   flat.left = -aspect; flat.right = aspect; flat.updateProjectionMatrix();
-  cloth.forEach(m => { m.material.uniforms.aspect.value = aspect; m.material.uniforms.folds.value = Math.max(4.5, aspect * 5.6); });
+  cloth.forEach(m => { m.material.uniforms.aspect.value = aspect; m.material.uniforms.folds.value = Math.max(4.5, aspect * 5.6); m.material.uniforms.rest.value = framed() ? .80 : 1.34; });
+  Object.assign(top.material.uniforms.aspect, { value: aspect }); top.material.uniforms.swags.value = aspect > 1.2 ? 5 : aspect > .7 ? 3 : 2; top.material.uniforms.big.value = aspect > 1.2 ? 1 : .82;
 }
 
 /* the palace is seen from two places: the garden path, and (for the venue) the lake side */
@@ -207,30 +263,46 @@ let look = '';
 function view(evening, e) {
   const up = aspect < 1, t = clamp((1.35 - aspect) / .6), name = evening + '' + up;
   if (evening) {
-    let vh = up ? 985 : 760, vw = vh * aspect; if (vw > 1240) { vw = 1240; vh = vw / aspect; }
-    palace.frame(up ? mix(262, 640, e) : mix(640, 800, e), up ? 1016 : mix(985, 940, e), vw, vh);
+    let vh = up ? 985 : 870, vw = vh * aspect; if (vw > 1580) { vw = 1580; vh = vw / aspect; }
+    palace.frame(up ? mix(262, 640, e) : mix(690, 800, e), up ? 1016 : mix(1000, 965, e), vw, vh);
   } else if (look !== name) {
-    let vh = mix(1024, 1226, t), vw = vh * aspect; if (vw > 1470) { vw = 1470; vh = vw / aspect; }
-    palace.frame(mix(vw > 1400 ? 775 : 830, 874, t), aspect > 1.45 ? Math.min(1016, 560 + vh * .5) : 1018, vw, vh);
+    let vh = mix(1062, 1226, t), vw = vh * aspect; if (vw > 1890) { vw = 1890; vh = vw / aspect; }
+    palace.frame(mix(772, 874, t), framed() ? Math.min(1004, 540 + vh * .47) : 1018, vw, vh);
   }
   if (look !== name) { look = name; const T = up && !evening; tall.value = +T; for (const [k, m] of Object.entries(flowers)) m.visible = k === 'urn' || /Tall/.test(k) === T; }
 }
 
 /* ---- movement ---- */
-const parts = { hero: $('#hero'), walk: $('#walk'), letter: $('#letter'), stage: $('#stage'), evening: $('#evening'), end: $('#end') };
+const parts = { hero: $('#hero'), walk: $('#walk'), letter: $('#letter'), stage: $('#stage'), evening: $('#evening'), rsvp: $('#rsvp'), end: $('#end') };
 const through = (e, a = 1, b = 0) => { const r = e.getBoundingClientRect(); return clamp((a * H - r.top) / Math.max(1, r.height + (a - b) * H)); };
 let px = 0, py = 0, sx = 0, sy = 0, walk = 0, pass = 0, shut = 0, late = 0, drift = 0, wasY = 0, glide = 0, last = 0, openedAt = 0, hidden = false;
-const veil = $('#veil');
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.clientX / W * 2 - 1; py = e.clientY / H * 2 - 1; } }, { passive: true });
+// phones that allow it: the scene follows the tilt of the hand
+if (window.DeviceOrientationEvent && !DeviceOrientationEvent.requestPermission) { let b0 = null; addEventListener('deviceorientation', e => { if (e.beta == null) return; b0 = b0 == null ? e.beta : b0 + (e.beta - b0) * .01; px = clamp(e.gamma / 22, -1, 1); py = clamp((e.beta - b0) / 22, -1, 1); }); }
+
+/* how far a section's words have come (0..1) and gone (0..1) */
+const stay = e => { const r = e.getBoundingClientRect(); return [clamp((H * .7 - r.top) / (H * .8)), clamp(1 - (r.bottom - H * .5) / (H * .6))]; };
+let first = 0;
+function gilded(t) {
+  const y = scrollY, on = onStageNow, X = still ? 0 : sx, Y = still ? 0 : sy, T = still ? 0 : t; let any = false;
+  first += ((root.classList.contains('shown') ? 1 : 0) - first) * .035;
+  const show = (g, a, b, yes) => { if (!g) return; if (g.pose(yes ? (still ? +(a > .4) : a) : 0, still ? +(b > .5) : b, T, X, Y)) any = true; };
+  const walk = parts.walk.getBoundingClientRect();
+  show(gold.names, first, clamp((y / H - .12) / .85), !on);
+  show(gold.request, clamp((H * .55 - walk.top) / (H * .9)), clamp(1 - (walk.bottom - H * .9) / (H * .6)), !on);
+  show(gold.day, ...stay(parts.stage.firstElementChild), on && !eveningNow); show(gold.venue, ...stay(parts.evening.firstElementChild), eveningNow);
+  if (any) { gl.clearDepth(); gl.render(wordsScene, wordsCam); }
+}
+let onStageNow = false, eveningNow = false;
 
 function draw(now) {
   requestAnimationFrame(draw);
   const dt = Math.min(.05, (now - last) / 1000 || .016), t = now / 1000; last = now;
-  const paper = parts.letter.getBoundingClientRect(), covered = paper.top <= 0 && paper.bottom >= H;
+  const paper = parts.letter.getBoundingClientRect(), reply = parts.rsvp && parts.rsvp.getBoundingClientRect(), covered = paper.top <= 0 && paper.bottom >= H || !!reply && reply.top <= 0 && reply.bottom >= H;
   const onStage = paper.top + paper.height / 2 < H / 2;
   if (document.hidden || covered && hidden) return;
   hidden = covered;
-  const cut = parts.evening.getBoundingClientRect(), evening = cut.top < H * .5; veil.style.opacity = clamp(1.25 - Math.abs(cut.top - H * .5) / (H * .42));
+  const cut = parts.evening.getBoundingClientRect(), evening = cut.top < H * .5;
   const k = 1 - Math.exp(-dt * (still ? 60 : 6));
   const y = scrollY, w1 = clamp(y / Math.max(1, parts.letter.offsetTop)), s1 = clamp((-parts.stage.getBoundingClientRect().top + H * .25) / Math.max(1, parts.stage.offsetHeight - H * .6));
   walk += (w1 - walk) * k; pass += (s1 - pass) * k; shut += (through(parts.end, 1, 1) - shut) * k;
@@ -243,28 +315,31 @@ function draw(now) {
     if (a > .42) root.classList.add('shown');
   }
   const sway = still ? 0 : 1, c = onStage && stageReady && !evening ? stage : palace;
-  gl.clear();
+  gl.clear(); onStageNow = onStage; eveningNow = evening;
   if (curtain.open > 0) {
     if (c === palace) {
       view(evening, late);
-      const z = evening ? late * 1.1 : mix(0, .75, glide) + ease(walk) * 5.4, side = (sx * .10 + Math.sin(t * .33) * .035 * sway) * (1 + z * .25);
+      const z = evening ? late * 1.1 : mix(0, framed() ? .35 : .75, glide) + ease(walk) * (framed() ? 2.1 : 5.4), side = (sx * .10 + Math.sin(t * .33) * .035 * sway) * (1 + z * .25);
       palace.cam.position.set(z * (890 - 768) / 1100 + side, -z * 8 / 1100 - sy * .04 + Math.sin(t * .41) * .012 * sway, -z);
       if (glow) glow.material.uniforms.time.value = still ? 0 : t;
     } else {
-      const z = ease(clamp(pass * 1.5)) * 3.7 + pass * .5;
+      const z = ease(clamp(pass * 1.5)) * (framed() ? 1.7 : 3.7) + pass * .5;
       stage.cam.position.set(z * (884 - 850) / 1300 + sx * .09 + Math.sin(t * .3) * .04 * sway, sy * -.03, -z);
       pillars.forEach(m => { m.material.uniforms.tint.value = clamp((m.userData.z - z - .15) / .8); m.material.opacity = 1; });
     }
     if (bulbs) bulbs.material.uniforms.time.value = still ? 0 : t;
-    gl.render(c.scene, c.cam);
+    gl.render(c.scene, c.cam); gilded(t);
     if (petal.u && !still) {
       petal.u.time.value = t; petal.u.fall.value = drift; petal.u.show.value = mix(0, onStage && !evening ? .8 : .95, ease(clamp(curtain.open * 2 - 1)));
-      petal.u.light.value.setRGB(...(c === stage ? [.95, .86, .84] : [.80, .85, 1]));
+      petal.u.light.value.setRGB(...(c === stage ? [1.05, .95, .93] : [.98, .98, 1.08]));
       airCam.position.set(sx * .12, sy * -.08, 0); gl.clearDepth(); gl.render(air, airCam);
     }
   }
-  const o = onStage ? 1 - ease(clamp(shut * 1.15)) : curtain.open;
-  if (o < 1) {
+  // the curtain closes for a moment while the flower stage changes to the lake side, and closes again at the end
+  const o = onStage ? Math.min(1 - ease(clamp(shut * 1.15)), ease(clamp((Math.abs(cut.top - H * .5) / H - .06) / .5))) : curtain.open;
+  if (framed()) { const rest = c === stage ? mix(.80, .60, ease(clamp(pass * 1.5))) : evening ? .80 : mix(.80, .72, ease(walk)); cloth.forEach(m => { m.material.uniforms.rest.value = rest; }); }
+  if (o < 1 || framed()) {
+    top.material.uniforms.up.value = framed() ? 0 : .62 * ease(clamp(o * 1.4)); top.material.uniforms.time.value = still ? 0 : t;
     gl.clearDepth();
     cloth.forEach(m => { m.material.uniforms.open.value = o; m.material.uniforms.time.value = still ? 0 : t; });
     gl.render(velvet, flat);
@@ -272,11 +347,12 @@ function draw(now) {
 }
 
 addEventListener('resize', size); size();
+picture('pelmet').then(m => { top.material.uniforms.map.value = m; }).catch(() => {}).then(() => {
 requestAnimationFrame(draw); requestAnimationFrame(() => root.classList.add('cloth'));
-dispatchEvent(new Event('curtain'));
-await loadPalace(); size(); gl.compile(palace.scene, palace.cam);
+});
+await Promise.all([loadPalace(), loadWords()]); size(); gl.compile(palace.scene, palace.cam);
 Object.values(flowers).forEach(m => gl.initTexture(m.material.uniforms.map.value));
-palace.scene.children.forEach(m => m.material.uniforms.map && gl.initTexture(m.material.uniforms.map.value));
+palace.scene.children.forEach(m => m.material.uniforms && m.material.uniforms.map && gl.initTexture(m.material.uniforms.map.value));
 root.classList.add('ready'); loadPetals().then(size).catch(e => console.warn(e));
 addEventListener('open-curtain', () => { openedAt = performance.now(); });
 if (root.classList.contains('asked')) openedAt = performance.now();

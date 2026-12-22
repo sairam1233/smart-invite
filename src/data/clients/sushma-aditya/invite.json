@@ -22,30 +22,31 @@
 
   "venue": {
     "name": "Sree Conventions",
-    "address": "Opp. Cricket Stadium, P.M. Palem, Madhurawada, Visakhapatnam"
+    "address": "Opp. Cricket Stadium, P.M. Palem, Madhurawada, Visakhapatnam",
+    "mapUrl": "https://maps.google.com/maps/search/Sree%20Conventions/@17.797212600708008,83.35380554199219,17z?hl=en"
   },
 
   "card": {
     "words": ["Srirasthu", "Subhamasthu", "Avighnamasthu"],
     "title": "Wedding Invitation",
-    "blessings": "With the blessings of Sri Gadi Srinivasa Rao (Late) & Smt. Kamala",
-    "hosts": "Sri Gadi Satish & Smt. Mangamma",
-    "request": ["Solicit your gracious presence with family & friends", "on the auspicious occasion of the marriage", "of our only daughter"],
-    "bridePrefix": "Chy. La. Sow.",
     "bride": "Dr. Sai Sushma",
     "with": "With",
-    "groomPrefix": "Chy.",
     "groom": "Dr. Aditya",
-    "groomNote": "(Only son of Sri Mungamuri Dhruva & Smt. Sandhya Rukmini of Bengaluru)",
-    "blocks": [
-      { "head": "Sumuhurtham", "day": "On Saturday", "big": "20th February 2027", "text": ["Night at 10:23 hrs.", "Makha Nakshatram, Tula Lagnam."] },
-      { "head": "Venue", "big": "Sree Conventions", "text": ["Opp. Cricket Stadium, P.M. Palem,", "Madhurawada, Visakhapatnam."] },
-      { "head": "Dinner", "day": "On Saturday 20th February 2027", "big": "from 07:00\u00a0p.m. onwards", "text": ["at the marriage venue."] }
-    ],
-    "invitedLabel": "Invited by",
-    "invitedBy": "Sri Gadi Satish & Smt. Mangamma",
-    "complimentsLabel": "With best compliments from :",
-    "compliments": "Near & Dear"
+    "request": "Solicit your gracious presence",
+    "brideNote": "Only daughter of",
+    "brideParents": "Sri Gadi Satish & Smt. Mangamma",
+    "groomNote": "Only son of",
+    "groomParents": "Sri Mungamuri Dhruva & Smt. Sandhya Rukmini",
+    "dayHead": "Sumuhurtham",
+    "day": "20th February",
+    "year": "2027",
+    "time": "Saturday, night at 10:23",
+    "venue": "Sree Conventions",
+    "place": "Madhurawada, Visakhapatnam",
+    "dinner": "Dinner from 07:00\u00a0p.m. onwards",
+    "map": "https://maps.google.com/maps/search/Sree%20Conventions/@17.797212600708008,83.35380554199219,17z?hl=en",
+    "blessings": "With the blessings of",
+    "elders": "Sri Gadi Srinivasa Rao (Late) & Smt. Kamala"
   },
 
   "events": [],
@@ -57,7 +58,7 @@
     "music": "/template-assets/wedding-aanya-arjun/wedding-harp.mp3"
   },
 
-  "features": { "rsvp": false, "countdown": false, "music": true },
+  "features": { "rsvp": true, "countdown": false, "music": true },
 
   "meta": {
     "title": "Dr. Sai Sushma & Dr. Aditya | Wedding Invitation",
@@ -66,5 +67,5 @@
     "expiresAt": "2027-03-10"
   },
 
-  "_cardAudit": "Every word shown comes from the family's printed card, checked line by line on 2026-12-22. Only addition: the harp music. No map button: no online listing for the venue was found, so add \"map\" to the Venue block when the family sends the exact pin. The three symbols are taken from the card itself."
+  "_cardAudit": "The words come from the family's printed card, checked on 2026-12-22 and shortened the same day because Smart Invites asked for less text (left out: Makha Nakshatram / Tula Lagnam, 'Opp. Cricket Stadium, P.M. Palem', 'of Bengaluru', the longer request, 'Invited by', 'Near & Dear'). Additions asked for by Smart Invites: RSVP form, harp music, and the Google Maps button. The map link was given by Smart Invites on 2026-12-22 and matches the Google Maps place Sree Conventions, Opp Cricket Stadium, PM Palem. The three symbols are taken from the card itself."
 }

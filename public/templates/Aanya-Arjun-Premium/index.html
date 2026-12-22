@@ -10,44 +10,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&display=swap">
 <script type="importmap">{"imports":{"three":"../temple-3d/vendor/three.min.js"}}</script>
-<link rel="modulepreload" href="../temple-3d/vendor/three.min.js"><link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="../temple-3d/vendor/three.min.js"><link rel="modulepreload" href="scene.js"><link rel="modulepreload" href="words.js">
 <link rel="preload" as="image" href="palace/back.webp" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="view" aria-hidden="true"></canvas>
-<i id="veil" aria-hidden="true"></i><i id="ruler" aria-hidden="true"></i>
+<i id="ruler" aria-hidden="true"></i>
 <main id="page">
-  <section id="hero">
-    <ul class="words" data-list="words"></ul>
-    <div class="title rise">
-      <p data-t="title"></p>
-      <h1 class="spell"><span data-t="bride"></span><small data-t="with"></small><span data-t="groom"></span></h1>
-    </div>
-  </section>
-  <section id="walk"><div class="night near-far">
-    <p class="rise" data-t="blessings"></p>
-    <h2 class="rise" data-t="hosts"></h2>
-    <p class="rise wide" data-lines="request"></p>
-  </div></section>
+  <section id="hero"><h1 class="solid"><span data-t="bride"></span> <span data-t="with"></span> <span data-t="groom"></span></h1></section>
+  <section id="walk"><p class="solid" data-t="request"></p></section>
   <section id="letter">
-    <img class="bunch" src="palace/bunch.webp" alt="" data-move=".10"><img class="bunch two" src="palace/bunch.webp" alt="" data-move="-.10"><img class="rose" src="palace/rose.webp" alt="" data-move="-.22">
+    <img class="bunch" src="palace/bunch.webp" alt="" data-move=".10"><img class="bunch two" src="palace/bunch.webp" alt="" data-move="-.10">
     <div class="names">
-      <p class="rise" data-t="bridePrefix"></p><h2 class="spell rise" data-t="bride"></h2>
+      <div><h2 class="spell rise" data-t="bride"></h2><p class="rise" data-t="brideNote"></p><p class="rise parents" data-t="brideParents"></p></div>
       <p class="with rise" data-t="with"></p>
-      <p class="rise" data-t="groomPrefix"></p><h2 class="spell rise" data-t="groom"></h2>
-      <p class="family rise" data-t="groomNote"></p>
+      <div><h2 class="spell rise" data-t="groom"></h2><p class="rise" data-t="groomNote"></p><p class="rise parents" data-t="groomParents"></p></div>
     </div>
   </section>
-  <section id="stage"></section>
-  <section id="evening"></section>
+  <section id="stage"><article><h2 class="solid"><span data-t="dayHead"></span>, <span data-t="day"></span> <span data-t="year"></span>, <span data-t="time"></span></h2></article></section>
+  <section id="evening"><article><div class="near-far"><h2 class="solid" data-t="venue"></h2><p class="rise" data-t="place"></p><p class="rise dinner" data-t="dinner"></p><a class="map rise" target="_blank" rel="noopener">Open in Google Maps</a></div></article></section>
+  <section id="rsvp">
+    <img class="bunch" src="palace/bunch.webp" alt="" loading="lazy" data-move=".08"><img class="bunch two" src="palace/bunch.webp" alt="" loading="lazy" data-move="-.08">
+    <form novalidate>
+      <h2>RSVP</h2>
+      <label for="guest">Your name</label><input id="guest" name="guestName" type="text" maxlength="60" autocomplete="name" required>
+      <fieldset><legend>Will you attend?</legend>
+        <label><input type="radio" name="attending" value="yes"><span>Yes, I will attend</span></label>
+        <label><input type="radio" name="attending" value="no"><span>Sorry, I cannot</span></label>
+      </fieldset>
+      <div class="many" hidden><span id="many-label">How many people?</span><div role="group" aria-labelledby="many-label"><button type="button" data-step="-1" aria-label="One less">−</button><output id="many">1</output><button type="button" data-step="1" aria-label="One more">+</button></div></div>
+      <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="say" role="status"></p>
+      <button class="send" type="submit">Send RSVP</button>
+    </form>
+  </section>
   <section id="end"><div>
-    <p class="rise" data-t="invitedLabel"></p>
-    <h2 class="rise" data-t="invitedBy"></h2>
-    <p class="rise near"><span data-t="complimentsLabel"></span> <b data-t="compliments"></b></p>
+    <p class="rise" data-t="blessings"></p>
+    <h2 class="rise" data-t="elders"></h2>
   </div></section>
 </main>
-<button id="open" type="button" aria-label="Open the invitation"><span>Tap to open</span></button>
+<button id="open" type="button" aria-label="Open the invitation">
+  <span class="card">
+    <img class="spray" src="palace/bunch.webp" alt=""><img class="spray two" src="palace/bunch.webp" alt="">
+    <span class="face">
+      <span class="gods"></span>
+      <span class="kind" data-t="title"></span>
+      <span class="who" data-t="bride"></span><span class="and" data-t="with"></span><span class="who" data-t="groom"></span>
+      <span class="tap">Tap to open</span>
+    </span>
+  </span>
+</button>
 <button id="sound" type="button" aria-label="Music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button>
 <audio id="music" loop preload="none"></audio>
 <script src="content.js"></script>
