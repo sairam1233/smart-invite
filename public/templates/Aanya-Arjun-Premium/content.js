@@ -57,17 +57,14 @@
 
   /* words appear as they come into view */
   const see = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); see.unobserve(e.target); } }), { rootMargin: '0px 0px -3% 0px' });
-  $$('#page .rise').forEach(e => { if (!e.closest('#hero')) see.observe(e); });
+  $$('#page .rise').forEach(e => { if (!e.closest('#hero,.near-far')) see.observe(e); });
 
   const papers = $$('#letter,#rsvp'), deep = $$('.near-far');
-  /* text comes forward from the distance, rests while it is read, then passes by */
-  const fly = () => { const H = innerHeight; deep.forEach(e => {
-    const r = e.parentElement.getBoundingClientRect(); if (r.bottom < -50 || r.top > H + 50) return;
-    const a = Math.min(1, Math.max(0, (H * .62 - r.top) / (H * .62))), b = Math.min(1, Math.max(0, 1 - (r.bottom - H * .55) / (H * .5))), s = a * a * (3 - 2 * a), q = b * b;
-    e.style.transform = `translateZ(${(-620 * (1 - s) + 330 * q).toFixed(1)}px) rotateX(${(16 * (1 - s) - 7 * q).toFixed(2)}deg)`; e.style.opacity = (s * (1 - q)).toFixed(3); e.style.visibility = s * (1 - q) < .01 ? 'hidden' : '';
-  }); };
+  /* the venue's text appears together with its gold name and is carried up together with it (same numbers as in scene.js) */
+  const near = () => { const H = innerHeight; deep.forEach(e => { const r = e.getBoundingClientRect(), up = Math.max(0, -r.top) / H; e.classList.toggle('here', r.top < H * .22 && r.bottom > H * .1); e.style.opacity = Math.min(1, Math.max(0, 1 - (up - .34) / .22)).toFixed(3); }); };
+  addEventListener('scroll', near, { passive: true }); addEventListener('resize', near); near();
   /* flowers on the letter move at different speeds and turn a little */
-  const move = () => { fly(); papers.forEach(l => { const r = l.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const m = r.top + r.height / 2 - innerHeight / 2; l.querySelectorAll('[data-move]').forEach(e => e.style.setProperty('--y', (m * e.dataset.move).toFixed(1) + 'px') || e.style.setProperty('--t', (m * e.dataset.move * .09).toFixed(2) + 'deg')); }); };
+  const move = () => { papers.forEach(l => { const r = l.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const m = r.top + r.height / 2 - innerHeight / 2; l.querySelectorAll('[data-move]').forEach(e => e.style.setProperty('--y', (m * e.dataset.move).toFixed(1) + 'px') || e.style.setProperty('--t', (m * e.dataset.move * .09).toFixed(2) + 'deg')); }); };
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { addEventListener('scroll', move, { passive: true }); move(); }
 
   /* the true height of the screen: on phones it changes when the address bar hides, and svh/lvh do not follow inside a frame */

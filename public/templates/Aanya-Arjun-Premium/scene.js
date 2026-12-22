@@ -252,8 +252,6 @@ function size() {
   if (fairy) fairy.material.uniforms.size.value = H * scale / 1024 * 1100 * .30;
   if (bulbs) bulbs.material.uniforms.size.value = H * scale / 1110 * 1300 * .26;
   airCam.aspect = aspect; airCam.updateProjectionMatrix(); if (petal.u) petal.u.aspect.value = aspect;
-  let sh = 1110, sw = sh * aspect, most = aspect > 1.2 ? 2060 : 1640; if (sw > most) { sw = most; sh = sw / aspect; }
-  stage.frame(884, up ? 1122 : Math.min(1122, 590 + sh * .5), sw, sh);
   if (stageReady) { pillars.wide.visible = !up; pillars.tall.forEach(m => m.visible = up); }
   wordsCam.aspect = aspect; wordsCam.updateProjectionMatrix(); Object.values(gold).forEach(g => g.size(W, H, up));
   flat.left = -aspect; flat.right = aspect; flat.updateProjectionMatrix();
@@ -268,9 +266,10 @@ function view(evening, e) {
   if (evening) {
     let vh = up ? 985 : 860, vw = vh * aspect; if (vw > 1480) { vw = 1480; vh = vw / aspect; }
     palace.frame(up ? mix(262, 640, e) : mix(680, 740, e), up ? 1016 : Math.min(1000, 104 + vh), vw, vh);
-  } else if (look !== name) {
+  } else {      // a short walk, and the lens zooms softly towards the door: walking far into a photograph would stretch it
     let vh = mix(1062, 1226, t), vw = vh * aspect; if (framed() && vw > 1680) { vw = 1680; vh = vw / aspect; }
-    palace.frame(mix(776, 874, t), framed() ? Math.min(1004, 78 + vh) : 1018, vw, vh);
+    const q = ease(walk), f = 1 - q * (framed() ? .13 : .24); vw *= f; vh *= f;
+    palace.frame(mix(776, 874, t) + q * (framed() ? 34 : 12), framed() ? Math.min(1004, 78 + q * 14 + vh) : 1018 - q * 90, vw, vh);
   }
   if (look !== name) { look = name; const T = up && !evening; tall.value = +T; for (const [k, m] of Object.entries(flowers)) m.visible = k === 'urn' || /Tall/.test(k) === T; }
 }
@@ -283,20 +282,26 @@ addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.c
 // phones that allow it: the scene follows the tilt of the hand
 if (window.DeviceOrientationEvent && !DeviceOrientationEvent.requestPermission) { let b0 = null; addEventListener('deviceorientation', e => { if (e.beta == null) return; b0 = b0 == null ? e.beta : b0 + (e.beta - b0) * .01; px = clamp(e.gamma / 22, -1, 1); py = clamp((e.beta - b0) / 22, -1, 1); }); }
 
-/* how far a section's words have come (0..1) and gone (0..1) */
-const stay = e => { const r = e.getBoundingClientRect(); return [clamp((H * .7 - r.top) / (H * .8)), clamp(1 - (r.bottom - H * .5) / (H * .6))]; };
-let first = 0;
-function gilded(t) {
-  const y = scrollY, on = onStageNow, X = still ? 0 : sx, Y = still ? 0 : sy, T = still ? 0 : t; let any = false;
-  first += ((root.classList.contains('shown') ? 1 : 0) - first) * .035;
-  const show = (g, a, b, yes) => { if (!g) return; if (g.pose(yes ? (still ? +(a > .4) : a) : 0, still ? +(b > .5) : b, T, X, Y)) any = true; };
-  const walk = parts.walk.getBoundingClientRect();
-  show(gold.names, first, clamp((y / H - .12) / .85), !on);
-  show(gold.request, clamp((H * .55 - walk.top) / (H * .9)), clamp(1 - (walk.bottom - H * .9) / (H * .6)), !on);
-  show(gold.day, dated ? clamp((performance.now() - dated) / 1700) : 0, stay(parts.stage.firstElementChild)[1], on && !eveningNow); show(gold.venue, ...stay(parts.evening.firstElementChild), eveningNow);
+/* Words play their whole arrival once their place is reached and then rest, so stopping anywhere never shows half a motion.
+   Afterwards the page carries them up like any other text. */
+const acts = {};
+function gilded(t, dt) {
+  const X = still ? 0 : sx, Y = still ? 0 : sy, T = still ? 0 : t, box = e => e.getBoundingClientRect(); let any = false;
+  const show = (name, scene, here, lift = 0) => {
+    const g = gold[name]; if (!g) return; const a = acts[name] = acts[name] || { come: 0, see: 0 };
+    if (!scene) a.come = a.see = 0;
+    else if (!here) { a.see = still ? 0 : Math.max(0, a.see - dt / .35); if (!a.see) a.come = 0; }
+    else if (a.see > 0 || !Object.values(acts).some(b => b !== a && b.see > .12)) { a.see = still ? 1 : Math.min(1, a.see + dt / .3); a.come = still ? 1 : Math.min(1, a.come + dt / 1.7); }
+    if (g.pose(a.come, a.see * clamp(1 - (lift / H - .34) / .22), T, X, Y, lift)) any = true;
+  };
+  const walk = box(parts.walk), near = parts.evening.querySelector('.near-far');
+  show('names', !onStageNow, root.classList.contains('shown') && scrollY < H * .46, scrollY * .7);
+  show('request', !onStageNow, walk.top < H * .5 && walk.bottom > H * .4, Math.max(0, H - walk.bottom));
+  show('day', onStageNow && !eveningNow, dated > 0);
+  show('venue', eveningNow, near.classList.contains('here'), Math.max(0, -box(near).top));
   if (any) { gl.clearDepth(); gl.render(wordsScene, wordsCam); }
 }
-let dated = 0; addEventListener('date-open', () => { dated = performance.now(); });
+let dated = 0; addEventListener('date-open', () => { dated = 1; });
 let onStageNow = false, eveningNow = false;
 
 function draw(now) {
@@ -323,16 +328,18 @@ function draw(now) {
   if (curtain.open > 0) {
     if (c === palace) {
       view(evening, late);
-      const z = evening ? late * (framed() ? .5 : 1.1) : mix(0, framed() ? .35 : .75, glide) + ease(walk) * (framed() ? 1 : 5.4), side = (sx * .10 + Math.sin(t * .33) * .035 * sway) * (1 + z * .25);
+      const z = evening ? late * (framed() ? .22 : .3) : mix(0, framed() ? .12 : .75, glide) + ease(walk) * (framed() ? .28 : 2.6), side = (sx * .10 + Math.sin(t * .33) * .035 * sway) * (1 + z * .25);
       palace.cam.position.set(z * (890 - 768) / 1100 + side, -z * 8 / 1100 - sy * .04 + Math.sin(t * .41) * .012 * sway, -z);
       if (glow) glow.material.uniforms.time.value = still ? 0 : t;
     } else {
-      const z = ease(clamp(pass * 1.5)) * (framed() ? 1.7 : 3.7) + pass * .5;
+      const near = ease(clamp(pass * 1.5)), z = near * 1.5 + pass * .3, f = 1 - near * (framed() ? .06 : .16), up = aspect < 1;
+      let sh = 1110, sw = sh * aspect; const most = framed() ? 2060 : 1640; if (sw > most) { sw = most; sh = sw / aspect; }
+      stage.frame(884, (up ? 1122 : Math.min(1122, 590 + sh * .5)) - sh * (1 - f) * .45, sw * f, sh * f);
       stage.cam.position.set(z * (884 - 850) / 1300 + sx * .09 + Math.sin(t * .3) * .04 * sway, sy * -.03, -z);
       pillars.forEach(m => { m.material.uniforms.tint.value = clamp((m.userData.z - z - .15) / .8); m.material.opacity = 1; });
     }
     if (bulbs) bulbs.material.uniforms.time.value = still ? 0 : t;
-    gl.render(c.scene, c.cam); gilded(t);
+    gl.render(c.scene, c.cam); gilded(t, dt);
     if (petal.u && !still) {
       petal.u.time.value = t; petal.u.fall.value = drift; petal.u.show.value = mix(0, onStage && !evening ? .8 : .95, ease(clamp(curtain.open * 2 - 1)));
       petal.u.light.value.setRGB(...(c === stage ? [1.05, .95, .93] : [.98, .98, 1.08]));
