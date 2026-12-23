@@ -48,6 +48,7 @@ const nextConfig: NextConfig = {
       { source: "/thar-desert", headers: noindex },
       { source: "/ganga-ghat", headers: noindex },
       { source: "/golden-mandir", headers: noindex },
+      { source: "/lotus-lake-3d", headers: noindex },
       { source: "/customer-assets/:file*", headers: noindex }, // clients' own photos
     ];
   },
@@ -66,6 +67,7 @@ const nextConfig: NextConfig = {
       { source: "/thar-desert", destination: "/templates/thar-desert/index.html" },
       { source: "/ganga-ghat", destination: "/templates/ganga-ghat/index.html" },
       { source: "/golden-mandir", destination: "/templates/golden-mandir/index.html" },
+      { source: "/lotus-lake-3d", destination: "/templates/lotus-lake-3d/index.html" },
       ...shortInviteLinks(),
     ];
   },

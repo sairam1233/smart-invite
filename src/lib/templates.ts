@@ -22,6 +22,7 @@ export const TEMPLATE_SLUGS = [
   "wedding-thar-desert",
   "wedding-ganga-ghat",
   "wedding-golden-mandir",
+  "wedding-lotus-lake-3d",
   // NOTE: wedding-amethyst-pearl, wedding-azure-gold, wedding-marigold-sage,
   // engagement-classic are in TEMPLATE_CATALOGUE (display only) but have no
   // component file yet — loadTemplate returns null for these → page 404s safely.
@@ -60,6 +61,8 @@ export async function loadTemplate(
       return (await import("@/components/templates/ScrollStory")).scrollStory("palace-of-lights", "#060b1c");
     case "wedding-himalaya":
       return (await import("@/components/templates/ScrollStory")).scrollStory("himalaya", "#dfe7f5");
+    case "wedding-lotus-lake-3d":
+      return (await import("@/components/templates/WeddingLotusLake3D")).default;
     default:
       return null;
   }
@@ -129,6 +132,15 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
     category: "wedding",
     previewImage: "/templates/himalaya/preview.webp",
     tags: ["Mountains", "3D", "Premium"],
+  },
+  {
+    slug: "wedding-lotus-lake-3d",
+    name: "Lotus Lake Temple",
+    description:
+      "Your guests cross a lotus lake by boat at sunrise and ring the temple bell to see the date. Then the evening begins: the couple, countdown, functions, venue with map, photos, blessings as floating lamps, and RSVP under the moon.",
+    category: "wedding",
+    previewImage: "/templates/lotus-lake-3d/preview.webp",
+    tags: ["3D Experience", "Premium", "Telugu"],
   },
   {
     slug: "wedding-aanya-arjun",

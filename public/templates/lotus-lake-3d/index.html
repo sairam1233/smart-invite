@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/templates/lotus-lake-3d/">
+<title>Lotus Lake Temple | Wedding invitation</title>
+<meta property="og:title" content="Lotus Lake Temple | Wedding invitation"><meta property="og:image" content="https://smartinvite.photomitra.com/templates/lotus-lake-3d/share.jpg">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap">
+<script type="importmap">{"imports":{"three":"../temple-3d/vendor/three.min.js"}}</script>
+<!-- everything the first moving picture needs starts to load at once -->
+<link rel="modulepreload" href="../temple-3d/vendor/three.min.js">
+<link rel="modulepreload" href="main.js">
+<link rel="preload" as="fetch" crossorigin href="assets/sky.webp"><link rel="preload" as="fetch" crossorigin href="assets/range-far.webp"><link rel="preload" as="fetch" crossorigin href="assets/range.webp"><link rel="preload" as="fetch" crossorigin href="assets/hills.webp"><link rel="preload" as="fetch" crossorigin href="assets/planks.webp"><link rel="preload" as="fetch" crossorigin href="assets/velvet.webp"><link rel="preload" as="fetch" crossorigin href="assets/metal.webp">
+<link rel="stylesheet" href="style.css">
+<script src="content.js"></script>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" srcset="assets/first-phone.webp"><img src="assets/first.webp" alt="" fetchpriority="high"></picture></div>
+<canvas id="before" aria-hidden="true"></canvas><div id="wash" aria-hidden="true"></div>
+<button id="music" type="button" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><g class="note" fill="currentColor"><path d="M12.4 7.3 25 4.6v15.9h-2.2V10.6l-8.2 1.8v11.3h-2.2z"/><ellipse cx="10.9" cy="23.7" rx="3.9" ry="3" transform="rotate(-18 10.9 23.7)"/><ellipse cx="21.3" cy="20.6" rx="3.9" ry="3" transform="rotate(-18 21.3 20.6)"/></g><g class="bars" fill="currentColor"><rect x="5" y="7" width="3.4" height="18" rx="1.7"/><rect x="11.2" y="7" width="3.4" height="18" rx="1.7"/><rect x="17.4" y="7" width="3.4" height="18" rx="1.7"/><rect x="23.6" y="7" width="3.4" height="18" rx="1.7"/></g></svg></button>
+<main id="journey">
+  <div class="say on" id="a"><p data-t="together"></p><h1></h1></div>
+  <p class="say low on" id="hint"><span class="gilt whole" data-t="scroll"></span><span class="gilt whole" data-t="wait"></span></p>
+  <div class="say low" id="b"><img class="wave" src="assets/lotus-gold.webp" alt="" width="1280" height="224"><p class="gilt" data-t="come"></p></div>
+  <div class="say low" id="c"><img class="wave" src="assets/lotus-gold.webp" alt="" width="1280" height="224"><p class="gilt" data-t="welcome"></p></div>
+  <div class="say low" id="ask"><button class="plate" id="ring" type="button"><span data-t="ring"></span><small data-t="toSee"></small></button></div>
+  <div class="say" id="date" role="status"><p data-t="ourDay"></p><b class="gilt"></b><p id="when"></p></div>
+</main>
+
+<dialog id="answer" aria-labelledby="r-title"><div class="card"><div class="sheet">
+  <button class="x shut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <div class="fill"><h2 id="r-title"><span class="gilt whole" data-t="rsvpTitle"></span></h2><p data-t="rsvpText"></p>
+    <form id="rsvp" novalidate>
+      <div><label for="r-name" data-t="name"></label><input id="r-name" name="guestName" type="text" maxlength="60" autocomplete="name"></div>
+      <fieldset aria-labelledby="r-title"><div class="choices"><label class="choice"><input type="radio" name="attending" value="yes"><span data-t="yes"></span></label><label class="choice"><input type="radio" name="attending" value="no"><span data-t="no"></span></label></div></fieldset>
+      <div id="guests" hidden><span id="g-label" data-t="guests"></span><div class="step" role="group" aria-labelledby="g-label"><button type="button" data-step="-1" aria-label="-1">&minus;</button><output id="howmany" aria-live="polite">1</output><button type="button" data-step="1" aria-label="+1">+</button></div></div>
+      <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" role="alert"></p><button class="plate"><span data-t="send"></span></button>
+    </form></div>
+  <div class="thanks" role="status" tabindex="-1"><p class="gilt whole" data-t="thankYou"></p><p class="msg"></p><p class="note" data-t="sampleSent"></p><button class="plate shut" type="button"><span data-t="close"></span></button></div>
+</div></div></dialog>
+<dialog id="blessings" aria-labelledby="b-title"><div class="card"><div class="sheet">
+  <button class="x shut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <div class="fill"><h2 id="b-title"><span class="gilt whole" data-t="wishesTitle"></span></h2><p data-t="wishesText"></p>
+    <form id="bless" novalidate>
+      <div><label for="b-name" data-t="name"></label><input id="b-name" name="guestName" type="text" maxlength="60" autocomplete="name"></div>
+      <div><label for="b-wish" data-t="wish"></label><textarea id="b-wish" name="message" maxlength="500"></textarea></div>
+      <p class="err" role="alert"></p><button class="plate"><span data-t="sendWish"></span></button>
+    </form></div>
+  <div class="thanks" role="status" tabindex="-1"><p class="gilt whole" data-t="thankYou"></p><p class="msg"></p><p class="note" data-t="sampleSent"></p></div>
+</div></div></dialog>
+<script src="details.js"></script>
+<script type="module">
+import('./main.js').catch(e=>{console.error('3D did not start:',e);window.plain()}); // plain(): the page without 3D, in details.js
+</script>
+</body>
+</html>

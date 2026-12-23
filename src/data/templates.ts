@@ -14,6 +14,7 @@ export const templateLink = (t: Template) => t.link ?? `/templates/${t.folder}/i
 export const TEMPLATES: Template[] = [
   // 3D Experience
   { cat: "3D Experience", name: "3D Temple Wedding", label: "3D",        folder: "temple-3d",      color: "#1b3c80", theme: "dark", cover: "/templates/temple-3d/preview.webp" },
+  { cat: "3D Experience", name: "Lotus Lake Temple", label: "3D",        folder: "lotus-lake-3d",  color: "#5a2430", theme: "dark", cover: "/templates/lotus-lake-3d/preview.webp", link: "/lotus-lake-3d" },
   { cat: "3D Experience", name: "Golden Mandir", label: "3D", folder: "golden-mandir", color: "#94420f", theme: "light", cover: "/templates/golden-mandir/preview.webp", link: "/golden-mandir" },
   { cat: "3D Experience", name: "Ganga Ghat", label: "3D", folder: "ganga-ghat", color: "#7a2c10", theme: "light", cover: "/templates/ganga-ghat/preview.webp", link: "/ganga-ghat" },
   { cat: "3D Experience", name: "Thar Desert", label: "3D", folder: "thar-desert", color: "#f0b48c", theme: "light", cover: "/templates/thar-desert/preview.webp", link: "/thar-desert" },
