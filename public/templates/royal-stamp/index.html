@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wedding Invitation | Smart Invites</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a060f">
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../temple-3d/vendor/three.min.js"}}</script>
+<link rel="modulepreload" href="../temple-3d/vendor/three.min.js"><link rel="modulepreload" href="scene.js"><link rel="modulepreload" href="first.js"><link rel="modulepreload" href="hall.js"><link rel="modulepreload" href="gold.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+
+<main id="page">
+  <section id="hero"><h1 class="solid"><span data-t="groom"></span> &amp; <span data-t="bride"></span></h1>
+    <p class="ask"><span data-t="request"></span> <span data-t="requestNote"></span></p>
+  </section>
+  <section id="family"><div class="hold">
+    <div class="sheet left"><h2 data-t="groom"></h2><p class="kin" data-t="groomNote"></p><p class="parents" data-t="groomParents"></p></div>
+    <p class="with" data-t="with"></p>
+    <div class="sheet right"><h2 data-t="bride"></h2><p class="kin" data-t="brideNote"></p><p class="parents" data-t="brideParents"></p></div>
+  </div></section>
+  <section id="date"><div class="hold"><div class="turn">
+    <div class="scratch">
+      <div class="under"><p data-t="dayHead"></p><p class="day"><span data-t="day"></span> <span data-t="year"></span></p><p data-t="time"></p></div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <button class="show" type="button">Show the date</button>
+    <div class="count" role="timer" aria-label="Time left"><div><b data-c="d">0</b><span>Days</span></div><div><b data-c="h">0</b><span>Hours</span></div><div><b data-c="m">0</b><span>Minutes</span></div><div><b data-c="s">0</b><span>Seconds</span></div></div>
+  </div></div></section>
+  <section id="venue"><div class="hold"><div class="where"><h2 class="solid" data-t="venue"></h2>
+    <p class="facts"><span data-t="place"></span><span class="dinner" data-t="dinner"></span></p>
+    <a class="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 30" aria-hidden="true"><ellipse cx="12" cy="28" rx="5" ry="1.6"/><path d="M12 1a9 9 0 0 0-9 9c0 6.6 9 16.5 9 16.5S21 16.6 21 10a9 9 0 0 0-9-9zm0 12.4A3.4 3.4 0 1 1 12 6.6a3.4 3.4 0 0 1 0 6.8z"/></svg>Open in Google Maps</a>
+  </div></div></section>
+  <section id="rsvp"><div class="book">
+    <div class="lid"><div class="inner"><h2>Will you join us?</h2><p><span data-t="day"></span> <span data-t="year"></span></p></div><div class="outer" aria-hidden="true"><i></i></div></div>
+    <form novalidate>
+      <label for="guest">Your name</label><input id="guest" name="guestName" type="text" maxlength="60" autocomplete="name" required>
+      <fieldset><legend>Your answer</legend>
+        <label><input type="radio" name="attending" value="yes"><span>Yes, I will come</span></label>
+        <label><input type="radio" name="attending" value="no"><span>Sorry, I can’t come</span></label>
+      </fieldset>
+      <div class="many" hidden><span id="many-label">How many people?</span><div role="group" aria-labelledby="many-label"><button type="button" data-step="-1" aria-label="One less">−</button><output id="many">1</output><button type="button" data-step="1" aria-label="One more">+</button></div></div>
+      <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="say" role="status"></p>
+      <button class="send" type="submit">Send RSVP</button>
+  </form></div></section>
+  <section id="end"><div>
+    <p class="rise" data-t="blessings"></p>
+    <h2 class="rise" data-t="elders"></h2>
+  </div></section>
+</main>
+
+<button id="open" type="button" aria-label="Open the invitation">
+  <span class="top">
+    <span class="gods"></span>
+    <span class="kind" data-t="title"></span>
+    <span class="who"><span data-t="groom"></span> <em data-t="with"></em> <span data-t="bride"></span></span>
+  </span>
+  <span class="space"></span>
+  <span class="tap">Tap the stamp to open</span>
+</button>
+<div id="veil" aria-hidden="true"></div>
+<button id="sound" type="button" aria-label="Music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button>
+<audio id="music" loop preload="none"></audio>
+<script src="content.js"></script>
+<script type="module">
+  import('./scene.js').catch(e => { console.warn('3D is not available:', e.message); document.documentElement.classList.add('flat', 'ready'); });
+</script>
+</body>
+</html>

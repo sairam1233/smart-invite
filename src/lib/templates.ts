@@ -25,6 +25,7 @@ export const TEMPLATE_SLUGS = [
   "wedding-golden-mandir",
   "wedding-lotus-lake-3d",
   "floral-ceremony",
+  "wedding-royal-stamp",
   // NOTE: wedding-amethyst-pearl, wedding-azure-gold, wedding-marigold-sage,
   // engagement-classic are in TEMPLATE_CATALOGUE (display only) but have no
   // component file yet — loadTemplate returns null for these → page 404s safely.
@@ -69,6 +70,8 @@ export async function loadTemplate(
       return (await import("@/components/templates/WeddingLotusLake3D")).default;
     case "floral-ceremony":
       return (await import("@/components/templates/FloralCeremony")).default;
+    case "wedding-royal-stamp":
+      return (await import("@/components/templates/WeddingRoyalStamp")).default;
     default:
       return null;
   }
@@ -83,6 +86,15 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
       "Carved green doors open on ivory paper and painted roses, for a pushpalankarana or half-saree function: family blessings, countdown, scratch card, venue, family lists and RSVP.",
     category: "engagement",
     previewImage: "/templates/floral-ceremony/art/wreath.webp",
+    tags: ["Private"],
+  },
+  {
+    slug: "wedding-royal-stamp", // made for one family: only in the admin forms, not in the public gallery
+    name: "Royal Stamp",
+    description:
+      "A red envelope sealed with a gold stamp opens to a walk through golden arches and a lit palace: families, scratch card for the date, countdown, venue and RSVP.",
+    category: "wedding",
+    previewImage: "/templates/royal-stamp/art/palace.webp",
     tags: ["Private"],
   },
   {

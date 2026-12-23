@@ -50,7 +50,7 @@ async function main() {
     const owner = (await db.collection("users").doc(known.uid).get()).data();
     if (owner && (owner.role !== "client" || owner.slug !== slug)) throw new Error("This login ID already belongs to someone else.");
   }
-  if (existing.exists && existing.data().clientEmail !== email) throw new Error(`This invitation already has the login ID ${existing.data().clientEmail}.`);
+  if (existing.exists && existing.data().clientEmail && existing.data().clientEmail !== email) throw new Error(`This invitation already has the login ID ${existing.data().clientEmail}.`);
 
   const name = [invite.couple.bride, invite.couple.groom].filter(Boolean).join(" & "); // one name when it is not a wedding
   console.log(`\n  Client   : ${name}\n  Login ID : ${email}\n`);
@@ -65,7 +65,7 @@ async function main() {
   await db.collection("users").doc(user.uid).set({ role: "client", slug, email });
 
   const now = new Date().toISOString();
-  if (existing.exists) await docRef.update({ status: "active", clientUid: user.uid, activatedAt: now, updatedAt: now });
+  if (existing.exists) await docRef.update({ status: "active", clientEmail: email, clientUid: user.uid, activatedAt: now, updatedAt: now });
   else
     await docRef.set({
       slug, template: invite.template, lang: invite.lang || "en", status: "active",

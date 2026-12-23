@@ -1,0 +1,74 @@
+{
+  "slug": "aditya-sushma",
+  "template": "wedding-royal-stamp",
+  "lang": "en",
+  "couple": {
+    "groom": "Dr. Aditya",
+    "groomFull": "Chy. Dr. Aditya",
+    "groomParents": "Only son of Sri Mungamuri Dhruva & Smt. Sandhya Rukmini of Bengaluru",
+    "bride": "Dr. Sai Sushma",
+    "brideFull": "Chy. La. Sow. Dr. Sai Sushma",
+    "brideParents": "Only daughter of Sri Gadi Satish & Smt. Mangamma"
+  },
+  "ceremony": {
+    "date": "20th February 2027",
+    "day": "Saturday",
+    "time": "Night at 10:23 hrs.",
+    "muhurtham": "Makha Nakshatram, Tula Lagnam",
+    "timestamp": "2027-02-20T22:23:00+05:30"
+  },
+  "venue": {
+    "name": "Sree Conventions",
+    "address": "Opp. Cricket Stadium, P.M. Palem, Madhurawada, Visakhapatnam",
+    "mapUrl": "https://maps.google.com/maps/search/Sree%20Conventions/@17.797212600708008,83.35380554199219,17z?hl=en"
+  },
+  "card": {
+    "words": [
+      "Srirasthu",
+      "Subhamasthu",
+      "Avighnamasthu"
+    ],
+    "title": "Wedding Invitation",
+    "groom": "Dr. Aditya",
+    "with": "With",
+    "bride": "Dr. Sai Sushma",
+    "groomShort": "Aditya",
+    "brideShort": "Sushma",
+    "request": "You are invited",
+    "requestNote": "to our wedding",
+    "groomNote": "Only son of",
+    "groomParents": "Sri Mungamuri Dhruva & Smt. Sandhya Rukmini",
+    "brideNote": "Only daughter of",
+    "brideParents": "Sri Gadi Satish & Smt. Mangamma",
+    "dayHead": "Wedding day",
+    "day": "20th February",
+    "year": "2027",
+    "time": "Saturday, night at 10:23",
+    "venue": "Sree Conventions",
+    "place": "Madhurawada, Visakhapatnam",
+    "dinner": "Dinner from 7:00 p.m.",
+    "pin": "17.7971854,83.3538101",
+    "map": "https://maps.google.com/maps/search/Sree%20Conventions/@17.797212600708008,83.35380554199219,17z?hl=en",
+    "blessings": "With the blessings of",
+    "elders": "Sri Gadi Srinivasa Rao (Late) & Smt. Kamala"
+  },
+  "events": [],
+  "contacts": [],
+  "assets": {
+    "coverImage": "/customer-assets/aditya-sushma/share.jpg",
+    "shareImage": "/customer-assets/aditya-sushma/share.jpg",
+    "music": "/template-assets/wedding-aanya-arjun/wedding-harp.mp3"
+  },
+  "features": {
+    "rsvp": true,
+    "countdown": true,
+    "music": true
+  },
+  "meta": {
+    "title": "Dr. Aditya & Dr. Sai Sushma | Wedding Invitation",
+    "description": "Sri Mungamuri Dhruva & Smt. Sandhya Rukmini solicit your gracious presence with family & friends. Saturday, 20th February 2027, Sree Conventions, Visakhapatnam.",
+    "publishedAt": "2026-12-23",
+    "expiresAt": "2027-03-10"
+  },
+  "_cardAudit": "Groom's side of the same wedding as sushma-aditya: same details, groom's name and parents first, as Smart Invites asked on 2026-12-23. The words come from the bride's family card. To confirm with the groom's family: the blessings line (it names the bride's grandparents) and the dinner time. Song: the same harp as sushma-aditya (the red Ram & Priya sample has no song file)."
+}
