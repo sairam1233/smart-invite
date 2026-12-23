@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     description:
       "One link. Share your animated wedding invitation on WhatsApp. No app, no download. Works on every phone. From ₹999.",
     url: "/whatsapp-wedding-card",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/smart-invites-share.jpg", width: 1200, height: 630 }],
   },
 };
 

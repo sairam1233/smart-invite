@@ -1,335 +1,118 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
-import { trackWhatsAppClick, trackTemplatePreview } from "@/lib/analytics";
+import { trackWhatsAppClick } from "@/lib/analytics";
+import { waUrl } from "@/lib/site";
+import { CATEGORIES, TEMPLATES, Template, templateCover } from "@/data/templates";
+import TemplatePreview, { Arrow } from "./TemplatePreview";
 
-const CATEGORIES = ["All", "3D Experience", "Modern", "Traditional", "Baby Shower"];
+const PLACES = [-2, -1, 0, 1, 2]; // the outer two wait unseen, so a card always slides in instead of popping up
 
-import { TEMPLATES, Template, templateLink } from "@/data/templates";
-
-function CardContent({ t }: { t: Template }) {
-  const isLight = t.theme === "light";
-  const textColor = isLight ? "#1a1a1a" : "#ffffff";
-  const pillBg = isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.12)";
-  
+function Card({ t, place, onClick }: { t: Template; place: number; onClick: () => void }) {
   return (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element -- already a small webp */}
-      {t.cover && <img className="ts-card__cover" src={t.cover} alt={`${t.name} digital invitation`} draggable={false} />}
-      <div className="ts-card__content" style={{ color: textColor }}>
-        <div className="ts-card__pill" style={{ background: pillBg }}>
-          {t.label} <strong>TEMPLATE</strong>
-        </div>
-        <div className="ts-card__asterisk">*</div>
-        <h3 className="ts-card__title">{t.name}</h3>
-        <p className="ts-card__desc">
-          Click to open interactive preview.
-        </p>
-      </div>
-      {!t.cover && <div className="ts-card__img-wrap" style={{ position: 'relative', overflow: 'hidden', background: t.color }}>
-        <iframe 
-          src={`/templates/${t.folder}/preview.html`}
-          style={{ 
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%', 
-            height: '100%', 
-            border: 'none',
-            display: 'block',
-            pointerEvents: 'none'
-          }}
-          title={`${t.name} Thumbnail`}
-          tabIndex={-1}
-          loading="eager"
-        />
-        {/* Invisible overlay to catch all clicks so the card can still be swiped/clicked */}
-        <div style={{ position: 'absolute', inset: 0, zIndex: 10 }} />
-      </div>}
-
-    </>
+    <button
+      type="button"
+      className={`ts-card ts-card--${t.theme}`}
+      data-place={place}
+      style={{ backgroundColor: t.color }}
+      onClick={onClick}
+      tabIndex={place ? -1 : 0}
+      aria-hidden={Math.abs(place) > 1}
+      aria-label={place ? `Show ${t.name}` : `Preview ${t.name}`}
+    >
+      {t.cover && <Image className="ts-card__cover" src={t.cover} alt="" fill sizes="340px" draggable={false} />}
+      <span className="ts-card__content">
+        <span className="ts-card__pill">{t.label}</span>
+        <span className="ts-card__title">{t.name}</span>
+      </span>
+      {!t.cover && (
+        <span className="ts-card__img-wrap">
+          <Image className="ts-card__img" src={templateCover(t)} alt="" fill sizes="310px" draggable={false} />
+        </span>
+      )}
+      <span className="ts-card__open">Preview</span>
+    </button>
   );
 }
 
 export default function TemplateShowcase() {
-  const [activeCat, setActiveCat] = useState("All");
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [previewTemplate, setPreviewTemplate] = useState<Template | null>(null);
+  const [cat, setCat] = useState("All");
+  const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
+  const strip = useRef<HTMLDivElement>(null);
+  const dragged = useRef(false);
 
-  const filtered = activeCat === "All" ? TEMPLATES : TEMPLATES.filter(t => t.cat === activeCat);
-  const len = filtered.length;
-  
-  // Safe indexing in case filtered is empty
-  const current = len > 0 ? filtered[activeIdx % len] : null;
-  const prev = len > 0 ? filtered[(activeIdx - 1 + len) % len] : null;
-  const next = len > 0 ? filtered[(activeIdx + 1) % len] : null;
+  const list = cat === "All" ? TEMPLATES : TEMPLATES.filter((t) => t.cat === cat);
+  const at = (i: number) => (i + list.length) % list.length;
+  const go = (step: number) => setActive(at(active + step));
 
-  const handleCat = (cat: string) => {
-    setActiveCat(cat);
-    setActiveIdx(0);
-  };
-
-  const go = (delta: number) => {
-    setDirection(delta);
-    setActiveIdx((activeIdx + delta + len) % len);
-  };
+  // keep the chosen small picture in view (only the strip moves, never the page)
+  useEffect(() => {
+    const row = strip.current, chosen = row?.children[active] as HTMLElement | undefined;
+    if (row && chosen) row.scrollTo({ left: chosen.offsetLeft - (row.clientWidth - chosen.clientWidth) / 2, behavior: "smooth" });
+  }, [active, cat]);
 
   return (
     <section className="ts-section os-section" id="templates">
-      <div className="wrap" style={{ maxWidth: 1200 }}>
-        {/* Header */}
+      <div className="wrap">
         <div className="ts-header os-reveal">
-          <h2 className="ts-header__title">Choose your<br/>perfect style</h2>
-          <p className="ts-header__sub">
-            Preview it live, then order on WhatsApp:
-          </p>
+          <h2 className="ts-header__title">Choose your<br />perfect style</h2>
+          <p className="ts-header__sub">Tap a design to see the real invitation.</p>
         </div>
 
-        {/* Category tabs */}
         <div className="ts-tabs os-reveal d1">
-          {CATEGORIES.map(cat => (
-            <button
-              key={cat}
-              className={`ts-tab${activeCat === cat ? " ts-tab--active" : ""}`}
-              onClick={() => handleCat(cat)}
-            >
-              {cat}
+          {CATEGORIES.map((c) => (
+            <button key={c} type="button" className={`ts-tab${cat === c ? " ts-tab--active" : ""}`} aria-pressed={cat === c} onClick={() => { setCat(c); setActive(0); }}>
+              {c}
             </button>
           ))}
         </div>
 
-        {/* Card stage */}
-        <div className="ts-stage os-reveal d2">
-          
-          {/* Dotted curve background */}
-          <div className="ts-stage__curve">
-            <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
-              <path d="M0 200 Q 500 -50 1000 200" fill="none" stroke="rgba(0,0,0,0.1)" strokeWidth="2" strokeDasharray="6 12" />
-            </svg>
-          </div>
-
-          {/* Left peek */}
-          <div 
-            className="ts-card ts-card--left" 
-            onClick={() => go(-1)}
-            style={{ backgroundColor: prev?.color }}
+        <div
+          className="ts-stage os-reveal d2"
+          onKeyDown={(e) => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); }}
+        >
+          <motion.div
+            className="ts-row"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.35}
+            onPointerDownCapture={() => { dragged.current = false; }}
+            onDragStart={() => { dragged.current = true; }}
+            onDragEnd={(_, { offset, velocity }) => {
+              const swipe = offset.x + velocity.x * 0.2;
+              if (Math.abs(swipe) > 50) go(swipe < 0 ? 1 : -1);
+            }}
           >
-            {prev && <CardContent t={prev} />}
-          </div>
-
-          {/* Center card */}
-          <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
-              key={current ? current.name + activeCat : 'empty'}
-              className="ts-card ts-card--center"
-              style={{ backgroundColor: current?.color, cursor: 'pointer' }}
-              custom={direction}
-              variants={{
-                enter: (d: number) => ({ opacity: 0, x: d > 0 ? 120 : -120, scale: 0.9, rotate: d > 0 ? 5 : -5 }),
-                center: { opacity: 1, x: 0, scale: 1, rotate: 0 },
-                exit: (d: number) => ({ opacity: 0, x: d > 0 ? -120 : 120, scale: 0.9, rotate: d > 0 ? -5 : 5 }),
-              }}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.2}
-              onDragEnd={(e, { offset, velocity }) => {
-                const swipe = offset.x + velocity.x * 0.2;
-                if (swipe < -60) go(1);
-                else if (swipe > 60) go(-1);
-              }}
-              onClick={() => setPreviewTemplate(current)}
-            >
-              {current && <CardContent t={current} />}
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Right peek */}
-          <div 
-            className="ts-card ts-card--right" 
-            onClick={() => go(1)}
-            style={{ backgroundColor: next?.color }}
-          >
-            {next && <CardContent t={next} />}
-          </div>
-
+            {PLACES.map((place) => {
+              const t = list[at(active + place)];
+              return <Card key={t.folder} t={t} place={place} onClick={() => { if (!dragged.current) { if (place) go(place); else setOpen(true); } }} />;
+            })}
+          </motion.div>
+          <button type="button" className="ts-arrow ts-arrow--back" onClick={() => go(-1)} aria-label="Previous template"><Arrow back /></button>
+          <button type="button" className="ts-arrow" onClick={() => go(1)} aria-label="Next template"><Arrow /></button>
         </div>
 
-        {/* Dot nav */}
-        <div className="ts-dots os-reveal d3">
-          {filtered.map((_, i) => (
-            <button
-              key={i}
-              className={`ts-dot${i === activeIdx % len ? " ts-dot--active" : ""}`}
-              onClick={() => { setDirection(i > activeIdx ? 1 : -1); setActiveIdx(i); }}
-              aria-label={`Template ${i + 1}`}
-            />
+        <p className="ts-now" aria-live="polite"><strong>{list[active].name}</strong> {active + 1} of {list.length}</p>
+
+        <div className="ts-strip" ref={strip}>
+          {list.map((t, i) => (
+            <button key={t.folder} type="button" className="ts-thumb" aria-current={i === active} aria-label={`Show ${t.name}`} title={t.name} onClick={() => setActive(i)}>
+              <Image src={templateCover(t)} alt="" fill sizes="64px" />
+            </button>
           ))}
+        </div>
+
+        <div className="ts-cta">
+          <Link href="/templates" className="btn-ink">See all {TEMPLATES.length} templates</Link>
+          <a href={waUrl(list[active].name)} target="_blank" rel="noopener noreferrer" className="btn-ghost" onClick={() => trackWhatsAppClick(list[active].name)}>Order this one</a>
         </div>
       </div>
 
-      {/* ── Preview Modal Overlay ── */}
-      <AnimatePresence>
-        {previewTemplate && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            style={{
-              position: "fixed",
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: "rgba(0,0,0,0.9)",
-              zIndex: 9999,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "24px",
-              padding: "24px"
-            }}
-          >
-            <style>{`
-              .ts-preview-frame {
-                width: 100%;
-                height: 100%;
-                max-width: 100%;
-                max-height: 100%;
-                border-radius: 0;
-                border: none;
-                background: transparent;
-                position: relative;
-                overflow: hidden;
-                box-shadow: 0 24px 64px rgba(0,0,0,0.5);
-                flex-shrink: 1;
-              }
-              .ts-preview-title { display: none; }
-              .ts-preview-bar { gap: 8px; padding: 8px; }
-              .ts-preview-bar a { min-height: 44px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
-              .ts-preview-full {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                border: 1px solid rgba(255,255,255,0.55);
-                border-radius: 100px;
-                color: #fff;
-                font-weight: 600;
-                text-decoration: none;
-                transition: background 0.15s ease;
-              }
-              .ts-preview-full:hover { background: rgba(255,255,255,0.16); }
-              .ts-preview-full:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-              .ts-preview-full svg { display: none; }
-              @media (min-width: 768px) {
-                .ts-preview-frame {
-                  max-width: 340px;
-                  max-height: 700px;
-                  border-radius: 40px;
-                  border: 8px solid #222;
-                }
-                .ts-preview-title { display: block; }
-                .ts-preview-bar { gap: 12px; padding: 12px 12px 12px 24px; }
-                .ts-preview-bar a { padding: 0 24px; font-size: 15px; }
-                .ts-preview-full svg { display: block; }
-              }
-            `}</style>
-            
-            {/* Close Button */}
-            <button
-              onClick={() => setPreviewTemplate(null)}
-              style={{
-                position: "absolute",
-                top: "16px",
-                right: "16px",
-                background: "rgba(0,0,0,0.5)",
-                color: "#fff",
-                border: "1px solid rgba(255,255,255,0.2)",
-                borderRadius: "50%",
-                width: "44px",
-                height: "44px",
-                fontSize: "20px",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                backdropFilter: "blur(8px)",
-                zIndex: 10000
-              }}
-            >
-              ✕
-            </button>
-
-            {/* Device Frame Mockup */}
-            <motion.div
-              className="ts-preview-frame"
-              initial={{ scale: 0.95, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            >
-              <iframe 
-                src={templateLink(previewTemplate)}
-                style={{ width: "100%", height: "100%", border: "none" }}
-                title={`Preview of ${previewTemplate.name}`}
-              />
-            </motion.div>
-
-            {/* Floating Action Pill */}
-            <motion.div 
-              className="ts-preview-bar"
-              initial={{ y: 50, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 50, opacity: 0 }}
-              transition={{ type: "spring", damping: 20, stiffness: 150, delay: 0.1 }}
-              style={{
-              display: "flex",
-              alignItems: "center",
-              background: "rgba(255,255,255,0.12)",
-              backdropFilter: "blur(20px)",
-              WebkitBackdropFilter: "blur(20px)",
-              borderRadius: "100px",
-              border: "1px solid rgba(255,255,255,0.25)",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
-              zIndex: 10,
-              width: "max-content",
-              maxWidth: "100%",
-              flexShrink: 0
-            }}>
-              <span className="ts-preview-title" style={{ color: "#fff", fontWeight: 500, fontSize: "15px", whiteSpace: "nowrap" }}>
-                {previewTemplate.name}
-              </span>
-              <a
-                href={templateLink(previewTemplate)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ts-preview-full"
-              >
-                Open full website
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M15 3h6v6M21 3l-11 11M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                </svg>
-              </a>
-              <a 
-                href={`https://wa.me/919618629730?text=${encodeURIComponent(`Hi Smart Invites! 🎉\n\nI'd like to order the *${previewTemplate.name}* template.\n\n👰 Bride's Name:\n🤵 Groom's Name:\n📅 Wedding Date:\n📍 Venue:\n🎨 Color Theme:\n📸 Photos ready? (Yes/No):\n\nPlease share pricing and next steps. Thank you!`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-volt"
-                onClick={() => trackWhatsAppClick(previewTemplate.name)}
-              >
-                Order on WhatsApp
-              </a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && <TemplatePreview list={list} index={active} onIndex={setActive} onClose={() => setOpen(false)} />}
     </section>
   );
 }

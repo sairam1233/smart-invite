@@ -3,6 +3,7 @@ import { getInviteData, getAllInviteSlugs, getClientRecord } from "@/lib/getInvi
 import { loadTemplate } from "@/lib/templates";
 import { ViewTracker } from "@/components/ViewTracker";
 import type { Metadata } from "next";
+import { BASE_URL } from "@/lib/site";
 
 interface Props {
   params: Promise<{ template: string; slug: string }>;
@@ -20,7 +21,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await getInviteData(slug);
   if (!data) return { title: "Invitation Not Found" };
 
-  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
   const { couple, ceremony, venue, child, assets, meta } = data;
 
   const title = meta?.title ? meta.title : child?.name

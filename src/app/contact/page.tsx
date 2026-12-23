@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "Contact Smart Invites",
     description: "Chat with us on WhatsApp for your digital invitation. Quick turnaround, premium design.",
     url: "/contact",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/smart-invites-share.jpg", width: 1200, height: 630 }],
   },
 };
 

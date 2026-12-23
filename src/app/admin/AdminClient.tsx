@@ -8,6 +8,7 @@ import { gsap } from "gsap";
 import { TEMPLATE_CATALOGUE } from "@/lib/templates";
 
 import type { ClientRecord } from "@/lib/types";
+import { BASE_URL } from "@/lib/site";
 
 interface Props {
   invites: ClientRecord[];
@@ -16,7 +17,6 @@ interface Props {
 export default function AdminClient({ invites }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
   const totalViews  = invites.reduce((sum, i) => sum + (i.viewCount ?? 0), 0);
   const totalRsvps  = invites.reduce((sum, i) => sum + (i.rsvpCount ?? 0), 0);
   const activeCount = invites.filter((i) => i.status === "active").length;

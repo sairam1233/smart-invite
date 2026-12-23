@@ -5,6 +5,7 @@ import type { ClientRecord } from "@/lib/types";
 import { TEMPLATE_CATALOGUE } from "@/lib/templates";
 import Link from "next/link";
 import Image from "next/image";
+import { BASE_URL } from "@/lib/site";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -144,7 +145,6 @@ export default function EditClientForm({ record }: { record: ClientRecord }) {
     });
   };
 
-  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
   const inviteUrl = `${BASE_URL}/${record.slug}`;
   const dashboardUrl = `${BASE_URL}/login`;
 

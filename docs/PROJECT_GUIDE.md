@@ -18,6 +18,11 @@ Vercel Analytics, EmailJS (optional RSVP emails).
 
 ---
 
+**The gallery.** `src/data/templates.ts` is the one list behind the home page row, the public `/templates` page and the
+sitemap pictures. A new design needs one line there plus a cover: `cover` for a full-picture card (keep the top quiet, the
+name is printed over it), or `public/templates/<folder>/card.webp` (560 × 840) for a framed one. The web address used in
+links and share pictures comes from `src/lib/site.ts`; the share picture is `public/smart-invites-share.jpg` (1200 × 630).
+
 ## 2. How one invitation is wired (the request path)
 
 ```

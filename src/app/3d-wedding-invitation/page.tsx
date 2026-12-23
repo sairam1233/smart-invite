@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import SeoPage from "@/components/seo/SeoPage";
 
 const SHARE = "/templates/temple-3d/share.jpg";
@@ -58,6 +59,19 @@ const body = (
       <li><strong>The mandapam:</strong> your venue, with a button for Google Maps, and your photos.</li>
       <li><strong>The sky again:</strong> RSVP, and blessings from your guests on lanterns.</li>
     </ul>
+    <h2>Choose your place</h2>
+    <p>The temple is one of eight 3D designs. Each one is a different place in India:</p>
+    <ul>
+      <li><strong>3D Temple Wedding:</strong> a South Indian temple under a sky of lanterns.</li>
+      <li><strong>Lotus Lake Temple:</strong> a boat ride to a lake temple, from sunrise to moonlight.</li>
+      <li><strong>Golden Mandir:</strong> a temple among yellow flowers and hills.</li>
+      <li><strong>Ganga Ghat:</strong> boats, old steps and evening aarti by the river.</li>
+      <li><strong>Thar Desert:</strong> a fort, camels and a night under the stars.</li>
+      <li><strong>Kerala Backwaters:</strong> palms, still water and a houseboat.</li>
+      <li><strong>Palace of Lights:</strong> a palace glowing at night, with fireworks.</li>
+      <li><strong>Himalaya:</strong> snow peaks above the clouds.</li>
+    </ul>
+    <p><Link href="/templates">See all the templates</Link></p>
     <h2>Who it is for</h2>
     <p>
       It suits Telugu and South Indian weddings, temple weddings, and any family that wants a traditional setting in a new form. If you prefer something simpler, our other animated wedding invitations are quicker to look through.

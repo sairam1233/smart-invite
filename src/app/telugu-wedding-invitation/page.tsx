@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description:
       "Traditional Telugu digital wedding invitations in Telugu & English. Muhurtham, multiple events, animated. Share on WhatsApp. From ₹999.",
     url: "/telugu-wedding-invitation",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/smart-invites-share.jpg", width: 1200, height: 630 }],
   },
 };
 

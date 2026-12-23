@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
+import { BASE_URL } from "@/lib/site";
 
 // ── Analytics IDs ───────────────────────────────────────────────────
 // TODO: Replace GTM_CONTAINER_ID with your real container (e.g. GTM-XXXXXXX)
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "Smart Invites",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/smart-invites-share.jpg",
         width: 1200,
         height: 630,
         alt: "Smart Invites — Premium Digital Invitations",

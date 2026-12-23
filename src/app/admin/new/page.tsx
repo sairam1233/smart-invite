@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { TEMPLATE_CATALOGUE } from "@/lib/templates";
 import Link from "next/link";
 import Image from "next/image";
+import { BASE_URL } from "@/lib/site";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -86,7 +87,6 @@ export default function NewInvitationPage() {
   const [amountPaid, setAmountPaid] = useState("");
   const [paidAt, setPaidAt]         = useState(new Date().toISOString().split("T")[0]);
 
-  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
   const autoSlug = slug || (clientName ? clientName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "new-client");
   const inviteUrl = `${BASE_URL}/${autoSlug}`;
 
@@ -146,7 +146,7 @@ export default function NewInvitationPage() {
             <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-steel)", marginBottom: 16 }}>Client Login Credentials</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {[
-                { label: "Dashboard URL", val: `${process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app"}/login` },
+                { label: "Dashboard URL", val: `${BASE_URL}/login` },
                 { label: "Email", val: success.email },
                 { label: "Password", val: success.password },
                 { label: "Invite URL", val: success.url },

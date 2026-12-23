@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { ClientRecord } from "@/lib/types";
 import { getInviteData } from "@/lib/getInviteData";
 import DashboardClient from "./DashboardClient";
+import { BASE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -81,7 +82,6 @@ export default async function DashboardPage() {
     getWishes(record.slug),
     getInviteData(record.slug),
   ]);
-  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
   const inviteUrl = `${BASE_URL}/${record.slug}`;
 
   return <DashboardClient record={record} rsvps={rsvps} wishes={wishes} inviteUrl={inviteUrl} inviteData={inviteData} />;

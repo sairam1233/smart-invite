@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description:
       "Cinematic animated wedding invitations with envelope reveals, parallax scrolling and scroll animations. WhatsApp shareable. From ₹1,499.",
     url: "/animated-wedding-invitation",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/smart-invites-share.jpg", width: 1200, height: 630 }],
   },
 };
 
@@ -167,7 +167,7 @@ export default function AnimatedWeddingInvitationPage() {
         },
       ]}
       ctaLabel="See Animated Templates →"
-      ctaHref="/#templates"
+      ctaHref="/templates"
     />
   );
 }

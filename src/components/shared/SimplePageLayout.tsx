@@ -145,7 +145,7 @@ export default function SimplePageLayout({ title, children }: SimplePageLayoutPr
         {/* Nav */}
         <nav className="sp-nav">
           <div className="sp-nav__left">
-            <Link href="/#templates" className="sp-nav__link">Templates</Link>
+            <Link href="/templates" className="sp-nav__link">Templates</Link>
           </div>
 
           <Link href="/" className="sp-nav__logo">

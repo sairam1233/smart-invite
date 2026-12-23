@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description:
       "Premium animated digital wedding invitations for India. Share on WhatsApp, track RSVPs, add music. From ₹999.",
     url: "/digital-wedding-invitation",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/smart-invites-share.jpg", width: 1200, height: 630 }],
   },
 };
 

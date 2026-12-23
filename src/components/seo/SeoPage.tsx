@@ -201,7 +201,7 @@ export default function SeoPage({
         <nav className="seo-nav">
           {/* Left — nav links */}
           <div className="seo-nav__left">
-            <Link href="/#templates" className="seo-nav__link">Templates</Link>
+            <Link href="/templates" className="seo-nav__link">Templates</Link>
             <Link href="/#how" className="seo-nav__link" style={{ display: "none" }}>How it works</Link>
           </div>
 
@@ -237,7 +237,7 @@ export default function SeoPage({
           <p className="seo-sub">{intro}</p>
           <div className="seo-ctas">
             <a href={ctaHref} target={ctaHref.startsWith("http") ? "_blank" : undefined} rel={ctaHref.startsWith("http") ? "noopener noreferrer" : undefined} className="seo-btn-primary">{ctaLabel}</a>
-            <Link href="/#templates" className="seo-btn-ghost">Browse templates</Link>
+            <Link href="/templates" className="seo-btn-ghost">Browse templates</Link>
           </div>
           <p className="seo-price-note">{priceNote ?? <>Starts at <strong>₹999</strong> (customizations charged extra) · Delivered within 24 hours · No app needed</>}</p>
         </section>
@@ -301,7 +301,7 @@ export default function SeoPage({
             <a href={WA} target="_blank" rel="noopener noreferrer" className="seo-btn-primary" style={{ background: "#FF5138" }}>
               Chat on WhatsApp →
             </a>
-            <Link href="/" className="seo-btn-ghost" style={{ color: "rgba(244,244,244,.8)", borderColor: "rgba(244,244,244,.25)" }}>
+            <Link href="/templates" className="seo-btn-ghost" style={{ color: "rgba(244,244,244,.8)", borderColor: "rgba(244,244,244,.25)" }}>
               View all templates
             </Link>
           </div>

@@ -9,6 +9,11 @@ export interface Template {
   link?: string; // short address with the template's name (needs a rewrite in next.config.ts)
 }
 
+/** Picture of the template: its own cover, or the opening screen of the older ones. */
+export const templateCover = (t: Template) => t.cover ?? `/templates/${t.folder}/card.webp`;
+
+export const CATEGORIES = ["All", "3D Experience", "Modern", "Traditional", "Baby Shower"];
+
 export const templateLink = (t: Template) => t.link ?? `/templates/${t.folder}/index.html`;
 
 export const TEMPLATES: Template[] = [

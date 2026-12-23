@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "Smart Invites Affiliate Program — Earn 20% Commission",
     description: "Earn money by referring customers to Smart Invites. Ideal for event planners and wedding professionals.",
     url: "/affiliate",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/smart-invites-share.jpg", width: 1200, height: 630 }],
   },
 };
 

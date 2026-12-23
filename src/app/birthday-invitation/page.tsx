@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description:
       "Animated digital birthday invitations for kids and adults. Share on WhatsApp. RSVP tracking included. From ₹999.",
     url: "/birthday-invitation",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/smart-invites-share.jpg", width: 1200, height: 630 }],
   },
 };
 

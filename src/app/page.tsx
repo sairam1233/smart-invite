@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PortfolioClient from "@/components/portfolio/PortfolioClient";
 import JsonLd from "@/components/seo/JsonLd";
 import { FAQS } from "@/data/faqs";
+import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Digital Wedding Invitation Websites in India | Smart Invites",
@@ -18,11 +19,9 @@ export const metadata: Metadata = {
     siteName: "Smart Invites",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Smart Invites digital invitations" }],
+    images: [{ url: "/smart-invites-share.jpg", width: 1200, height: 630, alt: "Smart Invites digital invitations" }],
   },
 };
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://smartinvite-app.vercel.app";
 
 const homeSchema = {
   "@context": "https://schema.org",
