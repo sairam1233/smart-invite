@@ -60,7 +60,7 @@ const body = (
       <li><strong>The sky again:</strong> RSVP, and blessings from your guests on lanterns.</li>
     </ul>
     <h2>Choose your place</h2>
-    <p>The temple is one of eight 3D designs. Each one is a different place in India:</p>
+    <p>The temple is one of nine 3D designs. Each one is a different place in India:</p>
     <ul>
       <li><strong>3D Temple Wedding:</strong> a South Indian temple under a sky of lanterns.</li>
       <li><strong>Lotus Lake Temple:</strong> a boat ride to a lake temple, from sunrise to moonlight.</li>
@@ -70,6 +70,7 @@ const body = (
       <li><strong>Kerala Backwaters:</strong> palms, still water and a houseboat.</li>
       <li><strong>Palace of Lights:</strong> a palace glowing at night, with fireworks.</li>
       <li><strong>Himalaya:</strong> snow peaks above the clouds.</li>
+      <li><strong>Royal Pink Haveli:</strong> a pink palace in the mountains, under hanging flowers.</li>
     </ul>
     <p><Link href="/templates">See all the templates</Link></p>
     <h2>Who it is for</h2>
