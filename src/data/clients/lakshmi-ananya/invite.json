@@ -62,10 +62,11 @@
 
   "assets": {
     "coverImage": "/customer-assets/lakshmi-ananya/share.jpg",
-    "shareImage": "/customer-assets/lakshmi-ananya/share.jpg"
+    "shareImage": "/customer-assets/lakshmi-ananya/share.jpg",
+    "music": "/customer-assets/lakshmi-ananya/music.mp3"
   },
 
-  "features": { "rsvp": true, "countdown": true, "music": false },
+  "features": { "rsvp": true, "countdown": true, "music": true },
 
   "meta": {
     "title": "Lakshmi Ananya | Pushpalankarana Veduka",

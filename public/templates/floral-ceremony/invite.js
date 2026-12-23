@@ -43,12 +43,12 @@
     setTimeout(() => { document.body.classList.add('in'); $$('.bit, .card').forEach(e => see.observe(e)); paint(); }, wait(1900));
   };
 
-  /* ---- music: starts softly when the doors are opened, the round button stops and starts it ---- */
+  /* ---- music: starts softly when the doors are opened, the Music on / Music off button stops and starts it ---- */
   const music = $('#music'), sound = $('#sound'), song = data.features && data.features.music && data.assets && data.assets.music;
   let fade, was = false;
   if (song) music.src = song; else { sound.remove(); music.remove(); }
   const play = () => { music.volume = 0; clearInterval(fade); music.play().then(() => { fade = setInterval(() => { music.volume = Math.min(.6, music.volume + .02); if (music.volume >= .6) clearInterval(fade); }, 70); }).catch(() => {}); };
-  music.onplay = music.onpause = () => sound.setAttribute('aria-pressed', String(!music.paused));
+  music.onplay = music.onpause = () => { sound.setAttribute('aria-pressed', String(!music.paused)); sound.querySelector('b').textContent = music.paused ? 'Music off' : 'Music on'; };
   sound.onclick = () => music.paused ? play() : music.pause();
   if (song) document.addEventListener('visibilitychange', () => { if (document.hidden) { was = !music.paused; music.pause(); } else if (was) play(); });
 
