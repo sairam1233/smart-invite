@@ -1,0 +1,96 @@
+{
+  "slug": "lakshmi-ananya",
+  "template": "floral-ceremony",
+  "lang": "en",
+
+  "couple": { "groom": "", "bride": "Lakshmi Ananya" },
+
+  "ceremony": {
+    "date": "27th December 2026",
+    "day": "Sunday",
+    "time": "11:00 AM onwards",
+    "timestamp": "2026-12-27T11:00:00+05:30"
+  },
+
+  "venue": {
+    "name": "Our Home, Ravulapalem",
+    "address": "Near Amber Charkha Durgamma Temple, Aditya Nagar, Mallidi Bullabbayi Reddy Street, Ubalanka Road, Ravulapalem - 533238",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Durgamma+Temple%2C+Aditya+Nagar%2C+Ubalanka+Road%2C+Ravulapalem%2C+Andhra+Pradesh+533238"
+  },
+
+  "card": {
+    "initials": "LA",
+    "name": "Lakshmi Ananya",
+    "family": "The Kota Family",
+    "doorLine": "The Kota family invites you",
+    "title": "Pushpalankarana Veduka",
+    "subtitle": "Floral Adornment Ceremony",
+    "shortDate": "27 · 12 · 2026",
+    "longDate": "Sunday, 27 December 2026",
+    "weekday": "Sunday",
+    "dayNumber": "27",
+    "monthYear": "December 2026",
+    "time": "From 11:00 AM",
+    "town": "Ravulapalem, Andhra Pradesh",
+    "words": ["Srirasthu", "Subhamasthu", "Avighnamasthu"],
+    "eldersHead": "With the divine blessings of",
+    "elders": "Sri Kota Satyanarayana\n& Smt. Kota Arjamma",
+    "request": "On this happy occasion, we warmly request all of you to come, bless our dear Lakshmi Ananya and accept our hospitality.",
+    "hostsHead": "Invited by",
+    "host": "Sri Kota Someswara Rao",
+    "hostNote": "Sarpanch, Ravulapalem Gram Panchayat",
+    "hostess": "Smt. Lalitha Raga Manjari",
+    "parentsHead": "Daughter of our brother",
+    "parents": "Sri Kota Anjaneyulu, M.Sc\nSmt. Naga Dhana Lakshmi",
+    "facts": [
+      { "head": "When", "title": "Sunday", "note": "27 December 2026" },
+      { "head": "Time", "title": "11:00 AM", "note": "onwards" },
+      { "head": "Feast", "title": "Join Us for the Meal", "note": "Served at our home" }
+    ],
+    "venue": "Our Home",
+    "address": [
+      "Near Amber Charkha Durgamma Temple,",
+      "Mallidi Bullabbayi Reddy Street,",
+      "Aditya Nagar, Ubalanka Road,",
+      "Ravulapalem - 533238"
+    ],
+    "map": "https://www.google.com/maps/search/?api=1&query=Durgamma+Temple%2C+Aditya+Nagar%2C+Ubalanka+Road%2C+Ravulapalem%2C+Andhra+Pradesh+533238",
+    "mapNote": "Please call us if you need directions.",
+    "listsTitle": "The Kota Family",
+    "lists": [
+      {
+        "head": "Awaiting your presence",
+        "names": ["Kota Anjaneyulu", "Smt. Naga Dhana Lakshmi", "Chi. Kota Sri Krishna", "Mattaparthi Durga Prasad", "Smt. Dhana Lakshmi", "Chi. Ramya Varshini", "Chi. Sani", "Chi. Priyanka"]
+      },
+      {
+        "head": "Yours sincerely",
+        "names": [["Kota Someswara Rao", "Sarpanch, Ravulapalem Gram Panchayat"], "Smt. Lalitha Raga Manjari", "Chi. Alekhya Sri Valli", "Chi. Niharika"]
+      }
+    ],
+    "calls": [
+      { "head": "Kota Family", "phone": "+91 94915 98888" },
+      { "head": "Kota Family", "phone": "+91 99633 28257" }
+    ],
+    "closing": "With the best wishes of family and friends"
+  },
+
+  "events": [],
+  "contacts": [],
+
+  "assets": {
+    "coverImage": "/customer-assets/lakshmi-ananya/share.jpg",
+    "shareImage": "/customer-assets/lakshmi-ananya/share.jpg"
+  },
+
+  "features": { "rsvp": true, "countdown": true, "music": false },
+
+  "meta": {
+    "title": "Lakshmi Ananya | Pushpalankarana Veduka",
+    "description": "The Kota family warmly invites you on Sunday, 27 December 2026, from 11:00 AM at Ravulapalem.",
+    "shareText": "🌸 Lakshmi Ananya | Pushpalankarana Veduka\n\nThe Kota family warmly invites you to join us and bless our daughter.\n📅 Sunday, 27 December 2026, from 11:00 AM\n📍 Our Home, near Amber Charkha Durgamma Temple, Ravulapalem",
+    "publishedAt": "2026-12-23",
+    "expiresAt": "2027-01-10"
+  },
+
+  "_cardAudit": "Translated to English from the printed Telugu card on 2026-12-23. To confirm with the family: 'Chi. Sani' (the picture was too small to be sure) and the exact map pin (the link is a Google Maps search for the temple named on the card)."
+}
