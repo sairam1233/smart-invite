@@ -131,8 +131,9 @@ All writes go through the Admin SDK on the server; `firestore.rules` blocks brow
    and `img5.jpg` 7.5 MB, which slows loading); 1200×630 JPG share image; MP3 music.
 5. **OG / WhatsApp preview:** set `assets.shareImage`; make sure `generateMetadata` text is
    generic (see §3.3).
-6. **Onboard in Firebase:** log in as admin → `/admin/new` → creates Auth user + Firestore doc
-   (status `draft`). Then activate in `/admin`.
+6. **Client login:** deploy first (step 8). `/admin` then shows a box with a **Create login** button for every invitation in
+   `src/data/clients` that has no client record: type a password and it makes the login and switches the invitation on.
+   (Same result from a computer: `node scripts/create-client-login.js <slug> <login id>`.)
 7. **Verify locally** (`npm run dev`) → open `/invite/<template>/<slug>`, submit a test RSVP
    and wish, check dashboard. Delete test data afterwards (see `scripts/clean-tara.ts`).
 8. **Deploy:** push to `main` → Vercel builds. Check the WhatsApp preview on the live URL.

@@ -4,17 +4,20 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { InviteCard } from "./InviteCard";
+import { CreateLogin } from "./CreateLogin";
 import { gsap } from "gsap";
 import { TEMPLATE_CATALOGUE } from "@/lib/templates";
 
 import type { ClientRecord } from "@/lib/types";
+import type { WaitingInvite } from "@/lib/getInviteData";
 import { BASE_URL } from "@/lib/site";
 
 interface Props {
   invites: ClientRecord[];
+  waiting: WaitingInvite[];
 }
 
-export default function AdminClient({ invites }: Props) {
+export default function AdminClient({ invites, waiting }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const totalViews  = invites.reduce((sum, i) => sum + (i.viewCount ?? 0), 0);
@@ -183,6 +186,8 @@ export default function AdminClient({ invites }: Props) {
             <div style={{ fontFamily: "var(--font-display)", fontSize: "36px", fontWeight: 600, color: "#111", lineHeight: 1 }}>{totalViews.toLocaleString()}</div>
           </div>
         </div>
+
+        {waiting.map((w) => <CreateLogin key={w.slug} invite={w} />)}
 
         {/* Invitations List */}
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "24px" }}>

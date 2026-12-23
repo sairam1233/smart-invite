@@ -8,14 +8,14 @@ import path from "node:path";
  * so every client with an invite.json gets one. These are "afterFiles" rewrites, which only
  * apply when no real page or public file matches — a slug can never hide /login, /dashboard…
  */
-function shortInviteLinks() {
+function clientInvites() {
   const dir = path.join(process.cwd(), "src", "data", "clients");
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     if (!entry.isDirectory()) return [];
     try {
       const { slug, template } = JSON.parse(fs.readFileSync(path.join(dir, entry.name, "invite.json"), "utf8"));
       if (!/^[a-z0-9-]+$/.test(slug ?? "") || !/^[a-z0-9-]+$/.test(template ?? "")) return [];
-      return [{ source: `/${slug}`, destination: `/invite/${template}/${slug}` }];
+      return [{ slug: slug as string, template: template as string }];
     } catch {
       return []; // folder without a valid invite.json
     }
@@ -29,7 +29,10 @@ const isLive = process.env.VERCEL_ENV === "production"; // not on this computer,
 
 const nextConfig: NextConfig = {
   // Wins over a NEXT_PUBLIC_BASE_URL saved in the Vercel dashboard.
-  env: isLive ? { NEXT_PUBLIC_BASE_URL: SITE_URL } : {},
+  env: {
+    ...(isLive ? { NEXT_PUBLIC_BASE_URL: SITE_URL } : {}),
+    CLIENT_SLUGS: clientInvites().map((c) => c.slug).join(","), // read by the admin dashboard (server only)
+  },
   images: {
     qualities: [75, 100],
     remotePatterns: [
@@ -70,7 +73,7 @@ const nextConfig: NextConfig = {
       { source: "/ganga-ghat", destination: "/templates/ganga-ghat/index.html" },
       { source: "/golden-mandir", destination: "/templates/golden-mandir/index.html" },
       { source: "/lotus-lake-3d", destination: "/templates/lotus-lake-3d/index.html" },
-      ...shortInviteLinks(),
+      ...clientInvites().map((c) => ({ source: `/${c.slug}`, destination: `/invite/${c.template}/${c.slug}` })),
     ];
   },
 };

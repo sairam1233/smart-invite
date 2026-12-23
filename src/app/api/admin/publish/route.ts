@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     const {
       slug, template, lang,
       clientName, clientEmail, clientPassword, clientMobile, clientCity, clientAddress,
-      amountPaid, planTier, paidAt,
+      amountPaid, planTier, paidAt, activate,
     } = body;
 
     if (!slug || !template || !clientEmail || !clientPassword) {
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
       slug,
       template,
       lang: lang || "en",
-      status: "draft",
+      status: activate === true ? "active" : "draft",
       // Client info
       clientName: clientName || "",
       clientEmail,
@@ -73,6 +73,7 @@ export async function POST(req: Request) {
       // Timestamps
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+      ...(activate === true ? { activatedAt: new Date().toISOString() } : {}),
       // Analytics (start at zero)
       viewCount: 0,
       rsvpCount: 0,

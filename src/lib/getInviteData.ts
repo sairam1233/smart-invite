@@ -108,6 +108,29 @@ export async function getAllInvites(): Promise<ClientRecord[]> {
   }
 }
 
+export interface WaitingInvite { slug: string; template: string; lang: string; name: string; title: string }
+
+/**
+ * Invitations that are in the code (src/data/clients) but have no client record yet, so no login and no RSVP.
+ * The admin dashboard shows a "Create login" button for each.
+ */
+export async function getInvitesWithoutLogin(): Promise<WaitingInvite[]> {
+  const slugs = (process.env.CLIENT_SLUGS ?? "").split(",").filter(Boolean);
+  if (!slugs.length) return [];
+  try {
+    const db = adminDb();
+    const snaps = await db.getAll(...slugs.map((s) => db.collection("invitations").doc(s)));
+    return await Promise.all(snaps.filter((s) => !s.exists).map(async ({ id }) => {
+      const invite = (await import(`../data/clients/${id}/invite.json`)).default as InviteData;
+      const name = invite.child?.name || [invite.couple?.bride, invite.couple?.groom].filter(Boolean).join(" & ") || id;
+      return { slug: id, template: invite.template, lang: invite.lang || "en", name, title: invite.meta?.title || name };
+    }));
+  } catch (err) {
+    console.error("[getInvitesWithoutLogin] Firestore error:", err);
+    return [];
+  }
+}
+
 /**
  * Get a single client record by slug (admin use — bypasses status gate).
  */
