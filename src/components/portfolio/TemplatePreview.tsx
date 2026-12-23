@@ -21,6 +21,7 @@ interface Props {
 /** The live invitation in a phone, with next and previous. Closes with ✕, Escape or the phone's back button. */
 export default function TemplatePreview({ list, index, onIndex, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const closed = useRef(onClose);
   const t = list[index];
   const go = (step: number) => onIndex((index + step + list.length) % list.length);
@@ -36,6 +37,14 @@ export default function TemplatePreview({ list, index, onIndex, onClose }: Props
     if (!history.state?.preview) history.pushState({ ...history.state, preview: true }, "");
     addEventListener("popstate", back);
     return () => { page.style.overflow = ""; removeEventListener("popstate", back); };
+  }, []);
+
+  // The invitation is always laid out as on a real phone (390 wide), then made smaller to fit the frame.
+  useEffect(() => {
+    const el = frame.current!;
+    const fit = new ResizeObserver(() => el.style.setProperty("--fit", String(Math.min(1, el.clientWidth / 390))));
+    fit.observe(el);
+    return () => fit.disconnect();
   }, []);
 
   useEffect(() => { trackTemplatePreview(t.folder, t.name); }, [t]);
@@ -56,7 +65,7 @@ export default function TemplatePreview({ list, index, onIndex, onClose }: Props
 
       <button type="button" className="tp-round tp-prev" onClick={() => go(-1)} aria-label="Previous template"><Arrow back /></button>
       {/* the cover shows until the invitation has drawn itself; the key gives each one a fresh frame, so "back" closes the preview */}
-      <div className="tp-frame" style={{ backgroundColor: t.color, backgroundImage: `url("${templateCover(t)}")` }}>
+      <div ref={frame} className="tp-frame" style={{ backgroundColor: t.color, backgroundImage: `url("${templateCover(t)}")` }}>
         <iframe
           key={t.folder}
           src={templateLink(t)}
