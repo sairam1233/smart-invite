@@ -25,7 +25,6 @@
     "doorLine": "The Kota family invites you",
     "title": "Pushpalankarana Veduka",
     "subtitle": "Floral Adornment Ceremony",
-    "shortDate": "27 · 12 · 2026",
     "longDate": "Sunday, 27 December 2026",
     "weekday": "Sunday",
     "dayNumber": "27",
@@ -55,22 +54,6 @@
       "Ravulapalem - 533238"
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=Durgamma+Temple%2C+Aditya+Nagar%2C+Ubalanka+Road%2C+Ravulapalem%2C+Andhra+Pradesh+533238",
-    "mapNote": "Please call us if you need directions.",
-    "listsTitle": "The Kota Family",
-    "lists": [
-      {
-        "head": "Awaiting your presence",
-        "names": ["Kota Anjaneyulu", "Smt. Naga Dhana Lakshmi", "Chi. Kota Sri Krishna", "Mattaparthi Durga Prasad", "Smt. Dhana Lakshmi", "Chi. Ramya Varshini", "Chi. Sani", "Chi. Priyanka"]
-      },
-      {
-        "head": "Yours sincerely",
-        "names": [["Kota Someswara Rao", "Sarpanch, Ravulapalem Gram Panchayat"], "Smt. Lalitha Raga Manjari", "Chi. Alekhya Sri Valli", "Chi. Niharika"]
-      }
-    ],
-    "calls": [
-      { "head": "Kota Family", "phone": "+91 94915 98888" },
-      { "head": "Kota Family", "phone": "+91 99633 28257" }
-    ],
     "closing": "With the best wishes of family and friends"
   },
 
@@ -92,5 +75,5 @@
     "expiresAt": "2027-01-10"
   },
 
-  "_cardAudit": "Translated to English from the printed Telugu card on 2026-12-23. To confirm with the family: 'Chi. Sani' (the picture was too small to be sure) and the exact map pin (the link is a Google Maps search for the temple named on the card)."
+  "_cardAudit": "Translated to English from the printed Telugu card on 2026-12-23. The map link is a Google Maps search for the temple named on the card; replace it when the family sends the exact pin."
 }

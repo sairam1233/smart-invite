@@ -29,10 +29,12 @@
       <p class="caps" data-t="doorLine"></p>
       <h1 class="script" data-t="name"></h1>
       <p class="occasion" data-t="title"></p>
-      <p class="numbers" data-t="shortDate"></p>
       <button class="open" id="open">Open Invitation<small>Tap to enter</small></button>
     </div>
   </section>
+
+  <audio id="music" loop preload="none"></audio>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Music"><i></i><i></i><i></i><i></i></button>
 
   <main id="site" inert>
     <div class="frame" aria-hidden="true"><span class="spray tl"></span><span class="spray tr"></span><span class="spray bl"></span><span class="spray br"></span></div>
@@ -48,15 +50,14 @@
         <p class="hero-title" data-t="title"></p>
         <p class="hero-sub" data-t="subtitle"></p>
         <h2 class="script" data-t="name"></h2>
-        <p class="hero-date" data-t="longDate"></p>
         <p class="hero-place" data-t="town"></p>
       </div>
       <a class="down" href="#welcome" aria-label="Scroll down"><span></span></a>
     </section>
 
     <section id="welcome">
-      <header class="rise"><p class="caps gold">An Invitation</p><h2>You're Invited</h2><img class="swag" src="art/swag.webp" alt="" loading="lazy" /></header>
-      <div class="panel wide rise">
+      <header><p class="caps gold">An Invitation</p><h2>You're Invited</h2><img class="swag" src="art/swag.webp" alt="" loading="lazy" /></header>
+      <div class="panel wide">
         <p class="words" id="words"></p>
         <p class="caps gold" data-t="eldersHead"></p>
         <p class="elders" data-t="elders"></p>
@@ -69,51 +70,40 @@
     </section>
 
     <div class="pair">
-      <section id="countdown">
-        <header class="rise"><p class="caps gold">Counting Down</p><h2 id="cdTitle">Until We Celebrate</h2></header>
-        <div class="count rise" id="count" role="timer">
-          <div><b id="cdD">0</b><span>Days</span></div><div><b id="cdH">00</b><span>Hours</span></div>
-          <div><b id="cdM">00</b><span>Minutes</span></div><div><b id="cdS">00</b><span>Seconds</span></div>
-        </div>
-      </section>
-
       <section id="scratch">
-        <header class="rise"><p class="caps gold">A Little Surprise</p><h2>Scratch to Reveal</h2></header>
-        <div class="scratch rise" id="card">
+        <header><p class="caps gold">A Little Surprise</p><h2>Scratch to Reveal</h2></header>
+        <div class="scratch" id="card">
           <div class="under"><i class="script">Save the Date</i><span class="caps gold" data-t="weekday"></span><b data-t="dayNumber"></b><em data-t="monthYear"></em><small data-t="time"></small></div>
           <canvas id="foil" aria-hidden="true"></canvas><span class="hint" id="hint" aria-hidden="true">Scratch here</span>
         </div>
-        <button class="soft rise" id="again" type="button">Show the date</button>
+        <button class="soft" id="again" type="button">Show the date</button>
+      </section>
+
+      <section id="countdown">
+        <header><p class="caps gold">Counting Down</p><h2 id="cdTitle">Until We Celebrate</h2></header>
+        <div class="count" id="count" role="timer">
+          <div id="cdBox"><b id="cdD">0</b><span>Days</span></div><div><b id="cdH">00</b><span>Hours</span></div>
+          <div><b id="cdM">00</b><span>Minutes</span></div><div><b id="cdS">00</b><span>Seconds</span></div>
+        </div>
       </section>
     </div>
 
     <section id="function">
-      <header class="rise"><p class="caps gold">The Celebration</p><h2 data-t="title"></h2><img class="swag" src="art/swag.webp" alt="" loading="lazy" /></header>
+      <header><p class="caps gold">The Celebration</p><h2 data-t="title"></h2><img class="swag" src="art/swag.webp" alt="" loading="lazy" /></header>
       <div class="three" id="facts"></div>
     </section>
 
     <section id="venue">
-      <header class="rise"><p class="caps gold">Where</p><h2>The Venue</h2></header>
-      <div class="panel wide venue rise">
+      <header><p class="caps gold">Where</p><h2>The Venue</h2></header>
+      <div class="panel wide venue">
         <div><h3 data-t="venue"></h3><p id="address"></p></div>
-        <div class="go"><a class="solid" id="map" target="_blank" rel="noopener">Open in Google Maps</a><p data-t="mapNote"></p></div>
+        <div class="go"><a class="solid" id="map" target="_blank" rel="noopener">Open in Google Maps</a></div>
       </div>
     </section>
 
-    <section id="families">
-      <header class="rise"><p class="caps gold">Hosted With Love By</p><h2 data-t="listsTitle"></h2><img class="swag" src="art/swag.webp" alt="" loading="lazy" /></header>
-      <div class="lists" id="lists"></div>
-    </section>
-
-    <div class="pair" id="reply">
-      <section id="contact">
-        <header class="rise"><p class="caps gold">Get in Touch</p><h2>For Enquiries</h2></header>
-        <div class="calls" id="calls"></div>
-      </section>
-
       <section id="rsvp">
-        <header class="rise"><p class="caps gold">Kindly Respond</p><h2>Will You Join Us?</h2></header>
-        <form class="rise" id="form" novalidate>
+        <header><p class="caps gold">Kindly Respond</p><h2>Will You Join Us?</h2></header>
+        <form id="form" novalidate>
           <label>Your name<input type="text" name="guestName" maxlength="60" autocomplete="name" /></label>
           <label>Will you attend?
             <select name="attending"><option value="">Please choose</option><option value="yes">Yes, we will come</option><option value="no">Sorry, we cannot come</option></select>
@@ -125,13 +115,12 @@
           <p class="say" role="status"></p>
         </form>
       </section>
-    </div>
 
     <footer>
       <img class="swag" src="art/swag.webp" alt="" loading="lazy" />
       <p class="caps" data-t="closing"></p>
       <h2 class="script" data-t="name"></h2>
-      <p class="numbers" data-t="shortDate"></p>
+      <p class="foot-date" data-t="longDate"></p>
       <p class="foot-family" data-t="family"></p>
     </footer>
   </main>
