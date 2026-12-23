@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><base href="/templates/kerala-backwaters/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<link rel="icon" href="art/s/boat.webp"><title>Kerala Backwaters | Wedding Invitation</title><meta property="og:title" content="Kerala Backwaters | Wedding Invitation"><meta property="og:image" content="https://smartinvite.photomitra.com/templates/kerala-backwaters/share.jpg"><meta name="theme-color" content="#f4eedd">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+@font-face{font-family:Bellefair;src:url(art/bellefair-latin-400-normal.woff2)}
+@font-face{font-family:AlegreyaS;font-weight:500 600;src:url(art/alegreya-sans-latin-500-normal.woff2)}
+@font-face{font-family:AlegreyaS;font-weight:700 800;src:url(art/alegreya-sans-latin-700-normal.woff2)}
+:root{--bg:#f4eedd;--ink:#1f3a2a;--head:#14432e;--gold:#8d5c10;--body:AlegreyaS;--btn:#14432e;--btnink:#fdf6e3;--line:#b9964f;--field:#fffaf0;--focus:#8d5c10;--hz:.735;--countfont:400 clamp(44px,min(12.5vw,9.4vh),92px)/1.1 Bellefair}
+h1,h2,h3{font-family:Bellefair,Georgia,serif;font-weight:400;color:var(--head);line-height:1.08}h2{font-size:clamp(40px,min(10.4vw,8.2vh),70px);text-wrap:balance}
+#music{background:#fffaf0;color:#14432e;border-color:#b9964f}
+.sky{position:absolute;left:-2vw;top:-2vh;width:104vw;height:calc(var(--h)*var(--hz) + 4vh);object-fit:cover;object-position:50% 100%}
+.far{--b:max(108vw,calc(var(--h)*1.12));width:var(--b);left:calc(50vw - var(--b)*.5);top:calc(var(--h)*(var(--hz) + .018) - var(--b)*.3035);transform-origin:50% 96%}
+.river{isolation:isolate;position:absolute;left:-3vw;width:106vw;top:calc(var(--h)*(var(--hz) - .06));height:calc(var(--h)*(1.11 - var(--hz)))}.river canvas{width:100%;height:100%;display:block}.river::before{content:'';position:absolute;left:0;right:0;top:-1px;height:60%;z-index:1;background:linear-gradient(rgba(150,154,112,.75) 14%,rgba(150,154,112,0))}
+.mist{inset:0;background:linear-gradient(rgba(250,245,231,.97) 8%,rgba(250,245,231,.82) 30%,rgba(250,245,231,.18) 54%,rgba(250,245,231,0) 62%)}
+.boat{--b:min(56vw,calc(var(--h)*.98));width:var(--b);left:calc(50vw - var(--b)/2);top:calc(var(--h)*.93 - var(--b)*.435);transform-origin:50% 66%}.tall .boat{--b:min(112vw,calc(var(--h)*.56));top:calc(var(--h)*.86 - var(--b)*.435)}
+.boat>div{animation:float 5.2s ease-in-out infinite alternate;transform-origin:50% 90%}@keyframes float{from{transform:translateY(-2px) rotate(-.25deg)}to{transform:translateY(3px) rotate(.35deg)}}
+.boat img{width:100%}
+.tree{height:calc(var(--h)*1.16);right:-8vw;top:-8vh;transform-origin:100% 50%}.tall .tree{display:none}
+.palm{--b:calc(var(--h)*.80);width:var(--b);left:calc(var(--b)*-.52);top:calc(var(--h)*.36);transform-origin:20% 80%}.tall .palm{--b:calc(var(--h)*.40);top:calc(var(--h)*.66);left:calc(var(--b)*-.5)}
+.sway{animation:sway 6.5s ease-in-out infinite alternate;transform-origin:60% 100%}@keyframes sway{from{transform:rotate(-.55deg)}to{transform:rotate(.75deg)}}
+/* 1 morning on the lake */
+#names{top:calc(var(--h)*.075)}#names h1{font-size:min(9.4vw,calc(var(--h)*.178));line-height:1.02}#names h1 span{display:inline-block}#names .w{font:500 .25em/1 AlegreyaS;margin:0 .9em;vertical-align:.55em;color:var(--gold)}
+.tall #names h1{font-size:min(23vw,calc(var(--h)*.118));line-height:1.04}.tall #names h1 span{display:block}.tall #names .w{margin:.18em 0 .22em;font-size:.22em}
+#names p{color:var(--ink);font-size:clamp(22px,min(5.8vw,3.4vh),30px);font-weight:700;margin-top:.35em}
+#names h1 span,#names p{opacity:0;transform:translateY(26px)}.go #names h1 span,.go #names p{animation:come 1.5s cubic-bezier(.16,.9,.24,1) forwards;animation-delay:calc(.5s + var(--i)*.22s)}@keyframes come{to{opacity:1;transform:none}}
+/* 2 the two of them */
+#meet .veil{inset:0;background:linear-gradient(90deg,rgba(250,245,231,.45),rgba(250,245,231,.84) 48%,rgba(250,245,231,.90))}.tall #meet .veil{background:linear-gradient(rgba(250,245,231,.96),rgba(250,245,231,.88) 36%,rgba(250,245,231,.3) 62%)}
+#meet .cp{--p:calc(var(--h)*.95);height:var(--p);left:5vw;top:calc(var(--h)*.075)}.tall #meet .cp{--p:calc(var(--h)*.68);left:calc(50vw - var(--p)*.355);top:calc(var(--h)*.345)}
+#meet .tx{left:calc(5vw + var(--h)*.70);right:5vw;top:calc(var(--h)*.26);text-align:left}.tall #meet .tx{left:6vw;right:6vw;top:calc(var(--h)*.065);text-align:center}.nopic.wide #meet .tx{left:16vw;right:16vw;text-align:center}
+#meet .words{font-size:clamp(23px,min(6.1vw,4.6vh),38px);line-height:1.36;margin-top:.6em;text-wrap:balance;font-weight:700}
+/* 3 the pile of photographs */
+#photos .river{--hz:0;height:calc(var(--h)*1.05);top:-1vh}#photos .river::before{display:none}#photos .wash{inset:0;background:rgba(244,238,221,.42)}
+.pile{position:absolute;inset:0}.pile figure{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:10px 10px 12px;background:#fffdf6;box-shadow:0 14px 38px rgba(30,40,20,.42);will-change:transform}.pile img{display:block;height:auto;width:auto;max-height:calc(var(--h)*.80);max-width:80vw}
+/* 4 the families, above the tea hills */
+#bless .bg{inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 100%;transform-origin:40% 100%}#bless .tx{top:calc(var(--h)*.09)}#bless h2{font-size:clamp(28px,min(7.6vw,6vh),50px);color:var(--ink)}
+#bless .two{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2vw;width:min(92vw,1160px);margin:clamp(12px,3.6vh,36px) auto 0}.tall #bless .two{grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.6vh,18px)}
+#bless h3{font-size:clamp(50px,min(15.5vw,12vh),108px)}#bless .two p{font-size:clamp(20px,min(5.3vw,3.7vh),30px);line-height:1.35;font-weight:700;text-wrap:balance}#bless .weds{color:var(--gold);padding-top:clamp(20px,5vh,48px)}.tall #bless .weds{padding:0}
+/* 5 the functions, beside the dancer */
+#days{background:#04100b}#days .bg{inset:-3%;width:106%;height:106%;object-fit:cover}#days .li{inset:0;background:radial-gradient(40% 60% at 24% 60%,rgba(255,176,86,.26),rgba(255,150,60,0))}.tall #days .li{background:radial-gradient(80% 32% at 50% 82%,rgba(255,176,86,.28),rgba(255,150,60,0))}
+#days .dn{height:calc(var(--h)*1.02);left:-3vw;top:calc(var(--h)*.075)}.tall #days .dn{height:min(calc(var(--h)*.50),118vw);left:calc(50vw - min(calc(var(--h)*.50),118vw)*.40);top:calc(var(--h)*.565)}
+#days .dk{inset:0;background:linear-gradient(rgba(4,16,11,0) 80%,rgba(4,16,11,.92))}
+#days .tx{left:calc(var(--h)*.80);right:3vw;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;--r:min(calc(var(--h)*.76/var(--n)),calc(var(--h)*.20))}.tall #days .tx{left:4vw;right:4vw;justify-content:flex-start;padding-top:calc(var(--h)*.05);height:auto;--r:min(calc(var(--h)*.46/var(--n)),calc(var(--h)*.125))}
+#days h2{color:#f4e6c2;font-size:clamp(28px,min(7.4vw,5.4vh),46px);margin-bottom:calc(var(--h)*.018)}#days .row{height:var(--r);display:flex;flex-direction:column;justify-content:center;transition-delay:calc(var(--n)*150ms)}
+#days h3{color:#ffd68a;font-size:min(calc(var(--r)*.50),9.6vw);line-height:1.08}.wide #days h3{font-size:min(calc(var(--r)*.52),6vw)}#days .row p{color:#fbf2dc;font-size:clamp(16px,min(calc(var(--r)*.235),5.1vw),29px);font-weight:700;line-height:1.3}#days .row span+span::before{content:' \00b7\00a0';color:#ffd68a}
+/* 6 the place, 7 the reply */
+#place{background:#f3ead4}.wide #place .low{--b:max(66vw,calc(var(--h)*1.05));inset:0;background:linear-gradient(90deg,#f3ead4 calc(102.5vw - var(--b)),rgba(243,234,212,0) calc(102.5vw - var(--b)*.66))}#place .rf{--b:max(66vw,calc(var(--h)*1.05));width:var(--b);right:-2vw;top:calc(var(--b)*-.36);transform-origin:70% 40%}.tall #place .rf{--b:calc(var(--h)*.56);right:calc(50vw - var(--b)*.5);top:calc(var(--h)*.30)}
+.tall #place .low{inset:auto 0 0 0;height:20%;background:linear-gradient(rgba(38,24,14,0),rgba(38,24,14,.5))}
+#place .tx{left:0;width:42vw;top:calc(var(--h)*.25)}.tall #place .tx{width:100%;top:calc(var(--h)*.07)}#place .tx p{font-size:clamp(23px,min(6.3vw,3.9vh),34px);font-weight:700;margin:.3em auto .9em;max-width:90%}
+#reply{padding-bottom:calc(var(--h)*.12)}.card{width:min(91vw,540px);margin:0 auto;padding:38px clamp(22px,7vw,46px) 36px;background:#fffaf0;border:2px solid #b9964f;outline:1px solid #b9964f;outline-offset:-10px;box-shadow:0 26px 60px rgba(60,40,10,.42)}.card h2{text-align:center;margin-bottom:20px;font-size:clamp(36px,9.4vw,50px)}
+/* 8 evening */
+#end{background:#1a0a04}#end .bg{inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 14%;transform-origin:22% 50%}#end .boat{--b:min(44vw,calc(var(--h)*.74));left:auto;right:7vw;top:calc(var(--h)*.88 - var(--b)*.435)}.tall #end .boat{--b:min(92vw,calc(var(--h)*.46));right:-3vw;top:calc(var(--h)*.87 - var(--b)*.435)}
+#end .shade{inset:0;background:linear-gradient(rgba(30,10,3,.18),rgba(30,10,3,.42) 34%,rgba(30,10,3,.30) 46%,rgba(30,10,3,0) 62%)}#end .tx{top:calc(var(--h)*.13)}.tall #end .tx{top:calc(var(--h)*.275)}#end h2{color:#ffe2ac;margin-bottom:.35em;font-size:clamp(42px,min(11.4vw,9.6vh),86px)}#end .count{color:#fff1d8}#end .count b{color:#ffd68a}#end .count span{font-size:clamp(18px,2.7vh,23px);font-weight:700}.tall #end .count{gap:2vw}.tall #end .count span{min-width:0;width:21.5vw;font-size:18px}
+.low h2{font-size:32px}.low #meet .words{font-size:20px;margin-top:.3em}.low #meet .tx{top:calc(var(--h)*.16)}.low #bless h2{font-size:24px}.low #bless h3{font-size:44px}.low #bless .two p{font-size:18px}.low #days h2{font-size:22px;margin:0}
+</style></head><body>
+<main id="stage">
+<section class="s" id="open" data-pin="2.3" data-out="3">
+  <img class="sky" data-a="sky" data-k="0 s1.03 | 2.3 s1.2" style="transform-origin:50% 90%"><div class="river" data-k="0 y0 | 2.3 y-1 s1.06" style="transform-origin:50% 0"><canvas data-water="river" data-wave="6"></canvas></div>
+  <img class="a far" data-a="far" data-k="0 s1 | 2.3 s1.42 y1" data-m="6"><div class="a mist" data-k="0 o1 | 1.9 o.5"></div>
+  <div class="c" id="names" data-k="0 y0 s1 | 1.3 y1 s1.04 o1 | 1.9 y-12 s1.07 o0" data-m="5"><h1 class="fit" data-room=".72" data-roomp=".90"><span data-f="bride" style="--i:0"></span><span class="w" style="--i:1">weds</span><span data-f="groom" style="--i:2"></span></h1><p data-f="when" style="--i:3"></p></div>
+  <div class="a boat" data-k="~0 x-15 y-4 s.70 | 1.3 x-1 y0 s1 | 2.3 x26 y5 s1.5" data-kp="~0 x-14 y-4 s.74 | 1.3 x4 y0 s1 | 2.3 x64 y5 s1.4" data-m="18"><div><img data-a="boat"></div></div>
+  <div class="a palm" data-k="0 x0 s1 | 1.1 x-8 y2 s1.12 | 2.3 x-34 y6 s1.5" data-kp="0 x0 s1 | 1.1 x-22 y2 s1.1 | 2.3 x-70 y6 s1.4" data-m="26"><img class="sway" data-a="palm" style="width:100%"></div>
+  <img class="a tree" data-a="tree" data-k="0 x0 s1 | 1.1 x8 s1.1 | 2.3 x44 s1.5" data-kp="0 x0 s1 | 1.1 x22 s1.1 | 2.3 x90 s1.5" data-m="32">
+</section>
+<section class="s" id="meet" data-pin="1.9" data-in=".8" data-out="2">
+  <img class="sky" data-a="sky"><img class="a far" data-a="far" data-k="~-1 s1.5 y9 | 3 s1.7 y7" data-m="6"><div class="a veil"></div>
+  <img class="a cp" data-if="couplePic" data-a="half" data-k="-.8 y9 s.97 | .25 y0 s1 | 3 y-1 s1.08" data-m="20" style="transform-origin:50% 90%">
+  <div class="a tx" data-k="0 y0 o1 | 1.1 y-2 o1 | 1.5 y-9 o0"><h2 class="up" data-at="-.2">Two families, one lake</h2><div class="up" data-at="-.1"><p class="words" data-from="0" data-to=".85">In the land of palms and still water, we begin our life together. Please come and bless us.</p></div></div>
+</section>
+<section class="s" id="photos" data-pin="2" data-in=".8" data-out="2" data-if="photos">
+  <div class="river"><canvas data-water="river" data-wave="9"></canvas></div><div class="a wash"></div><div class="pile"></div>
+</section>
+<section class="s" id="bless" data-pin="1.2" data-in=".85" data-out="2" data-if="families">
+  <img class="a bg" data-a="hills" data-k="~-1 s1.02 | 3 s1.2" data-m="6"><div class="a palm" data-k="~-1 x-6 y8 | 3 x3 y0" data-m="24"><img class="sway" data-a="palm" style="width:100%"></div>
+  <div class="c tx" data-k="~-1 y5 | .2 y0 | 2.2 y-4"><h2 class="up" data-at="-.25">With the blessings of our families</h2>
+    <div class="two"><div class="up" data-at="-.1"><h3 class="fit" data-room=".98" data-f="bride"></h3><p data-f="brideOf"></p><p data-f="brideParents"></p></div><p class="weds up" data-at="0">weds</p><div class="up" data-at=".05"><h3 class="fit" data-room=".98" data-f="groom"></h3><p data-f="groomOf"></p><p data-f="groomParents"></p></div></div></div>
+</section>
+<section class="s" id="days" data-pin="1.9" data-in=".85" data-out="2">
+  <img class="a bg" data-a="leaf" data-k="~-1 x-1 | 3 x1" data-m="6"><div class="a li"></div>
+  <img class="a dn" data-a="dance" data-k="~-1 x-7 y3 s.94 | 0 x0 y0 s1 | 3 x3 y-1 s1.08" data-kp="~-1 y8 s.94 | 0 y0 s1 | 3 y-1 s1.05" data-m="22" style="transform-origin:45% 80%"><div class="a dk"></div>
+  <div class="a tx" data-events data-k="~-1 y4 | .3 y0 | 3 y-3"><h2 class="up" data-at="-.3">Our celebrations</h2><template><article class="row up" data-at="-.1"><h3 data-e="name"></h3><p><span data-e="date" data-line></span><span data-e="time"></span></p></article></template></div>
+</section>
+<section class="s" id="place" data-pin="1.4" data-in=".85" data-out="2.4" data-if="venue">
+  <img class="a rf" data-a="roof" data-k="~-1 y12 s1 | 3 y-16 s1.08" data-kp="~-1 y5 s1 | 3 y-5 s1.08" data-m="8"><div class="a low"></div>
+  <div class="c tx" data-k="~-1 y8 | 0 y0 | .75 y-3 o1 | 1.35 y-16 o0"><h2 class="up fit" data-room=".92" data-at="-.2" data-f="venue"></h2><p class="up" data-at="-.12" data-f="address"></p><a class="btn up" data-at="-.05" data-map>Open the map</a></div>
+</section>
+<section class="s" id="reply" data-h="auto" data-if="rsvp"><div class="card"><h2>Will you come?</h2><div data-rsvp></div></div></section>
+<section class="s" id="end" data-pin=".6" data-in=".85">
+  <img class="a bg" data-a="eve" data-k="~-1 s1.12 | .6 s1.02" data-m="5"><div class="a shade"></div>
+  <div class="a boat" data-k="~-1 x20 s.9 | .6 x0 s1" data-m="16"><div><img data-a="boate"></div></div>
+  <div class="c tx" data-k="~-1 y10 | .3 y0"><div data-if="count"><h2 class="up" data-at="-.2">See you by the lake</h2><div class="up" data-at="-.1" data-count></div></div></div>
+</section>
+</main>
+<script src="content.js"></script><script src="story.js"></script><script src="../kit/kit.js"></script></body></html>

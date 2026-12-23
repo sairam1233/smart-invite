@@ -7,7 +7,7 @@ import { trackWhatsAppClick, trackTemplatePreview } from "@/lib/analytics";
 
 const CATEGORIES = ["All", "3D Experience", "Modern", "Traditional", "Baby Shower"];
 
-import { TEMPLATES, Template } from "@/data/templates";
+import { TEMPLATES, Template, templateLink } from "@/data/templates";
 
 function CardContent({ t }: { t: Template }) {
   const isLight = t.theme === "light";
@@ -276,7 +276,7 @@ export default function TemplateShowcase() {
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
             >
               <iframe 
-                src={`/templates/${previewTemplate.folder}/index.html`}
+                src={templateLink(previewTemplate)}
                 style={{ width: "100%", height: "100%", border: "none" }}
                 title={`Preview of ${previewTemplate.name}`}
               />
@@ -307,7 +307,7 @@ export default function TemplateShowcase() {
                 {previewTemplate.name}
               </span>
               <a
-                href={`/templates/${previewTemplate.folder}/index.html`}
+                href={templateLink(previewTemplate)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ts-preview-full"

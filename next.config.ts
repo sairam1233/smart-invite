@@ -42,6 +42,12 @@ const nextConfig: NextConfig = {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
     return [
       { source: "/templates/:page(.*\\.html)", headers: noindex }, // samples with made-up couples
+      { source: "/himalaya", headers: noindex },
+      { source: "/palace-of-lights", headers: noindex },
+      { source: "/kerala-backwaters", headers: noindex },
+      { source: "/thar-desert", headers: noindex },
+      { source: "/ganga-ghat", headers: noindex },
+      { source: "/golden-mandir", headers: noindex },
       { source: "/customer-assets/:file*", headers: noindex }, // clients' own photos
     ];
   },
@@ -52,7 +58,16 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path((?!api/|_next/).*)", has: [{ type: "host", value: VERCEL_HOST }], destination: `${SITE_URL}/:path`, permanent: true }];
   },
   async rewrites() {
-    return shortInviteLinks();
+    // samples that open by the template's name
+    return [
+      { source: "/himalaya", destination: "/templates/himalaya/index.html" },
+      { source: "/palace-of-lights", destination: "/templates/palace-of-lights/index.html" },
+      { source: "/kerala-backwaters", destination: "/templates/kerala-backwaters/index.html" },
+      { source: "/thar-desert", destination: "/templates/thar-desert/index.html" },
+      { source: "/ganga-ghat", destination: "/templates/ganga-ghat/index.html" },
+      { source: "/golden-mandir", destination: "/templates/golden-mandir/index.html" },
+      ...shortInviteLinks(),
+    ];
   },
 };
 

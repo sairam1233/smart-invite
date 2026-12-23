@@ -108,6 +108,9 @@ All writes go through the Admin SDK on the server; `firestore.rules` blocks brow
      `src/components/templates/<Name>/index.tsx` passing `?slug=`.
    - `wedding-temple-3d` needs no copied folder: every detail comes from `invite.json` (add a `te` block for Telugu;
      see the sample in `public/templates/temple-3d/content.js` and `docs/planning/TEMPLE_3D_PLAN.md`).
+   - Six scroll stories need no copied folder either: `golden-mandir`, `ganga-ghat`, `thar-desert`, `kerala-backwaters`, `palace-of-lights`, `himalaya` (sample: `/<folder>`).
+     Shared engine and form: `public/templates/kit/`; each folder has its own `index.html`, `content.js` (sample words), `story.js` (its own effect) and `art/` (phones use `art/s/`). Wrapper: `src/components/templates/ScrollStory.tsx`.
+     A part with no details (venue, families, photos, RSVP, countdown) disappears by itself. `kit.js` is used by all six: after changing it, look at all six again.
    - Register it in `src/lib/templates.ts` (all three places).
 3. **Content:** `src/data/clients/<slug>/invite.json` (shape: `InviteData` in `src/lib/types.ts`).
 4. **Assets:** compress photos (mobile-first, keep files small — Tara's `img1.jpg` is 11 MB

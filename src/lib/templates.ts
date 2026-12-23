@@ -16,6 +16,12 @@ export const TEMPLATE_SLUGS = [
   "wedding-aanya-arjun",
   "baby-little-safari",
   "wedding-temple-3d",
+  "wedding-himalaya",
+  "wedding-palace-of-lights",
+  "wedding-kerala-backwaters",
+  "wedding-thar-desert",
+  "wedding-ganga-ghat",
+  "wedding-golden-mandir",
   // NOTE: wedding-amethyst-pearl, wedding-azure-gold, wedding-marigold-sage,
   // engagement-classic are in TEMPLATE_CATALOGUE (display only) but have no
   // component file yet — loadTemplate returns null for these → page 404s safely.
@@ -42,6 +48,18 @@ export async function loadTemplate(
       return (await import("@/components/templates/BabyLittleSafari")).default;
     case "wedding-temple-3d":
       return (await import("@/components/templates/WeddingTemple3D")).default;
+    case "wedding-golden-mandir":
+      return (await import("@/components/templates/ScrollStory")).scrollStory("golden-mandir", "#f3d3a6");
+    case "wedding-ganga-ghat":
+      return (await import("@/components/templates/ScrollStory")).scrollStory("ganga-ghat", "#f6c387");
+    case "wedding-thar-desert":
+      return (await import("@/components/templates/ScrollStory")).scrollStory("thar-desert", "#f0b48c");
+    case "wedding-kerala-backwaters":
+      return (await import("@/components/templates/ScrollStory")).scrollStory("kerala-backwaters", "#f4eedd");
+    case "wedding-palace-of-lights":
+      return (await import("@/components/templates/ScrollStory")).scrollStory("palace-of-lights", "#060b1c");
+    case "wedding-himalaya":
+      return (await import("@/components/templates/ScrollStory")).scrollStory("himalaya", "#dfe7f5");
     default:
       return null;
   }
@@ -57,6 +75,60 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
     category: "wedding",
     previewImage: "/templates/temple-3d/preview.webp",
     tags: ["3D Experience", "Premium", "Telugu"],
+  },
+  {
+    slug: "wedding-golden-mandir",
+    name: "Golden Mandir",
+    description:
+      "Look through a carved stone arch and walk out to a golden mandir in a field of flowers. Peacocks bring the family blessings, then hanging cards, a ring of photographs, map, RSVP and countdown on the lotus water.",
+    category: "wedding",
+    previewImage: "/templates/golden-mandir/preview.webp",
+    tags: ["3D Experience", "Premium", "Temple"],
+  },
+  {
+    slug: "wedding-ganga-ghat",
+    name: "Ganga Ghat",
+    description:
+      "The sun rises over the Ganga, a boat crosses the golden water and the ghats open on both sides. Meet the couple on the old temple steps, then the evening aarti, one floating lamp for every function, map, RSVP and countdown.",
+    category: "wedding",
+    previewImage: "/templates/ganga-ghat/preview.webp",
+    tags: ["3D Experience", "Premium", "Riverside"],
+  },
+  {
+    slug: "wedding-thar-desert",
+    name: "Thar Desert",
+    description:
+      "Sunset fort, a camel caravan and a night under the stars",
+    category: "wedding",
+    previewImage: "/templates/thar-desert/preview.webp",
+    tags: ["Desert", "Rajasthan"],
+  },
+  {
+    slug: "wedding-kerala-backwaters",
+    name: "Kerala Backwaters",
+    description:
+      "A houseboat glides past the palms, photographs fall like prints on the water, a Kathakali night, and an evening by the lake.",
+    category: "wedding",
+    previewImage: "/templates/kerala-backwaters/preview.webp",
+    tags: ["Kerala", "3D", "Premium"],
+  },
+  {
+    slug: "wedding-palace-of-lights",
+    name: "Palace of Lights",
+    description:
+      "A royal palace lights up lamp by lamp, a vintage car arrives, photographs come nearer through a golden hall, and fireworks for every function.",
+    category: "wedding",
+    previewImage: "/templates/palace-of-lights/preview.webp",
+    tags: ["Royal", "3D", "Premium"],
+  },
+  {
+    slug: "wedding-himalaya",
+    name: "Himalaya",
+    description:
+      "Clouds open on a snow peak at sunrise, photographs rise out of a sea of clouds, and every function is one step of a climb to the top.",
+    category: "wedding",
+    previewImage: "/templates/himalaya/preview.webp",
+    tags: ["Mountains", "3D", "Premium"],
   },
   {
     slug: "wedding-aanya-arjun",

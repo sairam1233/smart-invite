@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><base href="/templates/ganga-ghat/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<link rel="icon" href="art/s/diya.webp"><title>Ganga Ghat | Wedding Invitation</title><meta property="og:title" content="Ganga Ghat | Wedding Invitation"><meta property="og:image" content="https://smartinvite.photomitra.com/templates/ganga-ghat/share.jpg"><meta name="theme-color" content="#f6c387">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+@font-face{font-family:Gotu;src:url(art/gotu-latin-400-normal.woff2)}
+@font-face{font-family:Laila;font-weight:500;src:url(art/laila-latin-500-normal.woff2)}
+@font-face{font-family:Laila;font-weight:600 700;src:url(art/laila-latin-700-normal.woff2)}
+:root{--bg:#f6c387;--ink:#fff0d6;--head:#ffd995;--body:Laila;--btn:#ffcf80;--btnink:#3a1509;--line:#b97a3e;--field:#2a120b;--focus:#ffd995;--warn:#ffb59a;--countfont:400 clamp(40px,7vh,68px)/1.15 Gotu;--night:#0d0605;--hz:.62}
+h1,h2,h3{font-family:Gotu,Georgia,serif;font-weight:400;color:var(--head);line-height:1.12}h2{font-size:clamp(36px,min(9.2vw,7.2vh),62px);text-wrap:balance}
+#music{background:#fff3df;color:#6b2a10;border-color:#d79a58}
+.dark{background:var(--night)}
+/* the river scene, used in the morning, at sunset and at night */
+.sky{position:absolute;left:0;top:0;width:100%;height:calc(var(--h)*var(--hz) + 2vh);object-fit:cover;object-position:50% 100%}
+.river{isolation:isolate;position:absolute;left:-3vw;width:106vw;top:calc(var(--h)*var(--hz));height:calc(var(--h)*(1.04 - var(--hz)))}
+.river canvas{width:100%;height:100%;display:block}.river::before{content:'';position:absolute;left:0;right:0;top:-1px;height:22%;z-index:1;background:linear-gradient(var(--haze,rgba(255,205,140,.85)),rgba(255,205,140,0))}
+.bank{--b:max(58vw,calc(var(--h)*.98));width:var(--b)}.tall .bank{--b:calc(var(--h)*.60)}
+.bl{left:-1vw;top:calc(var(--h)*(var(--hz) + .012) - var(--b)*.3147);transform-origin:70% 100%}.br{right:-1vw;top:calc(var(--h)*(var(--hz) + .022) - var(--b)*.373);transform-origin:30% 100%}.tall .bl{left:-22vw}.tall .br{right:-34vw}
+.boat{--b:min(92vw,calc(var(--h)*.86));width:var(--b);left:calc(50vw - var(--b)/2);top:calc(var(--h)*.875 - var(--b)*.35)}.haze{--b:calc(var(--h)*.75);width:var(--b);left:calc(50vw - var(--b)*.42);top:calc(var(--h)*(var(--hz) + .004) - var(--b)*.3147);-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 34%);mask-image:linear-gradient(90deg,transparent 4%,#000 34%)}
+.tall .haze{--b:calc(var(--h)*.40)}
+.wide .boat{--b:min(47vw,calc(var(--h)*.95))}
+.boat>div{animation:float 4.6s ease-in-out infinite alternate;transform-origin:50% 90%}@keyframes float{from{transform:translateY(-3px) rotate(-.5deg)}to{transform:translateY(4px) rotate(.7deg)}}
+.boat img{width:100%;position:relative;z-index:1}.boat img+img{position:absolute;z-index:0;left:0;top:47%;transform:scaleY(-.66) skewY(-3deg);opacity:.40;filter:blur(4px) brightness(0)}
+/* 1 sunrise */
+#open .glow{inset:0;background:radial-gradient(34% 30% at 50% calc(var(--hz)*100% - 9%),rgba(255,250,225,.95),rgba(255,224,160,.45) 45%,rgba(255,214,150,0))}
+#open .birds{width:min(46vw,calc(var(--h)*.6));left:58vw;top:calc(var(--h)*.41)}.wide #open .birds{width:min(34vw,calc(var(--h)*.5))}.tall #open .birds{width:62vw;left:34vw;top:calc(var(--h)*.40)}
+#names{top:calc(var(--h)*.075)}#names h1{color:#6d230b;font-size:min(8.8vw,calc(var(--h)*.155));line-height:1.15}#names h1 span{display:inline-block}#names .w{font:500 .30em/1 Laila;margin:0 .7em;vertical-align:.42em;color:#7d3413}
+.tall #names h1{font-size:min(21vw,calc(var(--h)*.105));line-height:1.08}.tall #names h1 span{display:block}.tall #names .w{margin:.12em 0 .05em;font-size:.27em}
+#names p{color:#5d200c;font-size:clamp(20px,min(5.2vw,3.1vh),27px);font-weight:700;margin-top:.5em}
+#names h1 span,#names p{opacity:0;transform:translateY(26px)}.go #names h1 span,.go #names p{animation:come 1.5s cubic-bezier(.16,.9,.24,1) forwards;animation-delay:calc(.5s + var(--i)*.22s)}@keyframes come{to{opacity:1;transform:none}}
+/* 2 the steps */
+.st{--sw:max(100vw,calc(var(--h)*1.5));width:var(--sw);height:calc(var(--sw)/1.5);left:0;top:calc((var(--h) - var(--sw)/1.5)*.72);transform-origin:33% 62%}.tall .st{left:calc(50vw - var(--sw)*.333)}.nopic .st{left:calc(50vw - var(--sw)/2)}
+.st img{position:absolute;width:100%;height:100%;object-fit:cover}.st .cp{left:24.34%;top:41.34%;width:17.96%;height:43.26%;object-fit:contain;object-position:50% 100%}
+#meet .dim{inset:0;background:linear-gradient(90deg,rgba(18,7,4,.30),rgba(18,7,4,0) 30%,rgba(18,7,4,.42) 55%,rgba(18,7,4,.62))}.tall #meet .dim{background:linear-gradient(rgba(18,7,4,.78),rgba(18,7,4,.30) 45%,rgba(18,7,4,0) 65%)}#meet .dim2{inset:0;background:rgba(14,6,4,.74)}
+#meet .tx{left:50vw;width:43vw;top:calc(var(--h)*.27);text-align:left}.tall #meet .tx{left:7vw;width:86vw;top:calc(var(--h)*.08);text-align:center}.nopic.wide #meet .tx{left:20vw;width:60vw;text-align:center}
+#meet .words{font-size:clamp(22px,min(5.7vw,4.2vh),35px);line-height:1.42;margin-top:.7em;text-wrap:balance;font-weight:700}
+/* 3 the photographs */
+#photos figure{position:absolute;left:0;top:0;padding:7px;background:#fdf1dd;box-shadow:0 18px 40px rgba(0,0,0,.5);will-change:transform}#photos figure img{width:100%;height:auto;max-height:calc(var(--h)*.74);object-fit:cover;object-position:50% 20%}
+/* 4 the evening lamps */
+#bless .bk{inset:-4%;width:108%;height:108%;object-fit:cover;opacity:.55}#bless .shade{inset:0;background:linear-gradient(90deg,rgba(13,6,5,.35),rgba(13,6,5,.86) 48%,rgba(13,6,5,.92))}.tall #bless .shade{background:linear-gradient(rgba(13,6,5,.93),rgba(13,6,5,.82) 48%,rgba(13,6,5,.3))}
+#bless .pr{--p:calc(var(--h)*.66);width:var(--p);left:calc(24vw - var(--p)*.45);top:calc(var(--h)*1.03 - var(--p)*1.5475)}.tall #bless .pr{--p:min(calc(var(--h)*.33),82vw);left:calc(50vw - var(--p)*.5);top:calc(var(--h)*1.02 - var(--p)*1.5475)}
+#bless .fire{--f:calc(var(--h)*.62);width:var(--f);height:var(--f);border-radius:50%;background:radial-gradient(closest-side,rgba(255,160,60,.42),rgba(255,120,30,.14) 50%,rgba(255,120,30,0));animation:fire 1.7s ease-in-out infinite alternate}@keyframes fire{0%{opacity:.75}35%{opacity:1}60%{opacity:.82}100%{opacity:.98}}
+#bless .tx{left:47vw;width:48vw;top:calc(var(--h)*.12);text-align:center}.tall #bless .tx{left:5vw;width:90vw;top:calc(var(--h)*.055)}
+#bless h2{font-size:clamp(28px,min(7.4vw,6vh),50px)}#bless h3{font-size:clamp(38px,min(11vw,8.6vh),72px);line-height:1.2}#bless .who{margin-top:clamp(12px,3.2vh,32px)}#bless .who p{font-size:clamp(18px,min(4.7vw,3.4vh),27px);text-wrap:balance;line-height:1.35}#bless .weds{font-size:clamp(18px,2.6vh,22px);color:var(--head);margin-top:clamp(6px,1.6vh,16px)}
+/* 5 the functions, one lamp each */
+.night .sky{background:linear-gradient(#0b0608,#1c0d0c 70%,#33170d);position:absolute}.night .river{--haze:rgba(24,10,7,.9)}.night .river::before{background:linear-gradient(rgba(24,10,7,.85),rgba(24,10,7,0))}
+.far,.sea{left:0;width:100%;top:calc(var(--h)*var(--hz));height:calc(var(--h)*.38)}.far i,.sea i{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*min(1vw,1.5vh));transform:translate(-50%,-52%)}.tall :is(.far,.sea) i{width:calc(var(--w)*1.55vw)}:is(.far,.sea) i img{width:100%;animation:float var(--d) ease-in-out infinite alternate}
+#days .top{top:calc(var(--h)*.07);z-index:5}#days h2{font-size:clamp(30px,min(7.8vw,5.4vh),46px);color:var(--ink)}
+.lamp{position:absolute;inset:0}.lamp .dy{position:absolute;--l:min(calc(var(--h)*.88),56vw);width:var(--l);left:calc(50vw - var(--l)*.47);top:calc(var(--h)*1.06 - var(--l)*1.0);transform-origin:47% 60%}.tall .lamp .dy{--l:min(108vw,calc(var(--h)*.56));top:calc(var(--h)*.99 - var(--l)*1.05)}.lamp .dy img{width:100%;animation:float 3.9s ease-in-out infinite alternate}
+.lamp .tx{position:absolute;left:0;width:100%;text-align:center;top:calc(var(--h)*.165)}.lamp h3{font-size:clamp(56px,min(17vw,13vh),112px);line-height:1.15;text-shadow:0 2px 24px rgba(13,6,5,.8)}.lamp p{font-size:clamp(22px,min(6vw,3.8vh),32px);font-weight:700;line-height:1.35;text-shadow:0 1px 14px rgba(13,6,5,.95)}
+/* 6 the place, 7 the reply */
+#place .dusk{inset:0;background:linear-gradient(rgba(74,20,6,.84),rgba(96,28,8,.66) 34%,rgba(140,48,14,.14) 66%,rgba(60,18,8,.30))}#place .tx{top:calc(var(--h)*.10)}#place h2{color:#fff0cf;text-shadow:0 2px 26px rgba(70,20,6,.75)}#place .tx p{font-size:clamp(22px,min(6vw,3.6vh),31px);font-weight:700;margin:.4em auto .95em;max-width:86vw;text-shadow:0 1px 14px rgba(70,20,6,.9)}
+#place .bank{--b:max(84vw,calc(var(--h)*1.25))}.tall #place .bank{--b:calc(var(--h)*.92)}.tall #place .br{right:-62vw}
+#reply{padding-bottom:calc(var(--h)*.12)}.card{width:min(91vw,540px);margin:0 auto;padding:38px clamp(22px,7vw,46px) 40px;background:#1b0b07;border:1.5px solid #b97a3e;border-radius:22px;box-shadow:0 26px 60px rgba(30,8,2,.6)}.card h2{text-align:center;margin-bottom:22px}
+/* 8 the night of lamps */
+#end .la{--l:calc(var(--h)*.70);width:var(--l);right:4vw;top:calc(var(--h)*.13)}.tall #end .la{--l:min(82vw,calc(var(--h)*.42));right:auto;left:calc(50vw - var(--l)*.5);top:calc(var(--h)*.47)}#end .tx{top:calc(var(--h)*.17)}.wide #end .tx{width:62vw}.tall #end .tx{top:calc(var(--h)*.075)}#end h2{margin-bottom:.5em;font-size:clamp(38px,min(10vw,8.6vh),76px)}:root{--countfont:400 clamp(36px,min(11.5vw,9vh),86px)/1.15 Gotu}.tall #end .count{gap:4vw}.tall #end .count span{min-width:0;width:20vw}.tall #open .river::after,.tall #place .river::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(150,66,20,0),rgba(140,58,18,.38))}#end .count span{font-size:clamp(17px,2.5vh,21px)}#end .count b{color:var(--head)}
+.low h2{font-size:30px}.low #meet .words{font-size:19px;margin-top:.4em}.low #meet .tx{top:calc(var(--h)*.14)}.low #bless .tx{top:calc(var(--h)*.05)}.low #bless h2{font-size:24px}.low #bless h3{font-size:30px}.low #bless .who p{font-size:16px}.low .lamp h3{font-size:48px}.low .lamp p{font-size:20px}.low #days h2{font-size:24px}.low #days .top{top:4vh}
+</style></head><body>
+<main id="stage">
+<section class="s" id="open" data-pin="2.5" data-out="3">
+  <img class="sky" data-a="sky" data-k="0 s1.05 y0 | 2.5 s1.3 y0" style="transform-origin:50% 80%"><div class="a glow" data-k="0 s1 o.75 | 1.6 s1.5 o1 | 2.5 s2.2"></div>
+  <img class="a birds" data-a="birds" data-k="~0 x0 y0 s.8 | 2.5 x-62 y-5 s1.05">
+  <img class="a haze" data-a="left" data-k="0 s.8 o.4 | 2.5 s1.15 o.5" style="transform-origin:42% 100%">
+  <img class="a bank bl" data-a="left" data-k="0 x0 s1 | 1.2 x-6 s1.12 | 2.5 x-46 s1.7" data-kp="0 x0 s1 | 1.2 x-14 s1.12 | 2.5 x-90 s1.8" data-m="10"><img class="a bank br" data-a="right" data-k="0 x0 s1 | 1.2 x7 s1.14 | 2.5 x50 s1.8" data-kp="0 x0 s1 | 1.2 x16 s1.14 | 2.5 x96 s1.8" data-m="14">
+  <div class="river" data-k="0 y0 | 2.5 y-2 s1.08" style="transform-origin:50% 0"><canvas data-water="river" data-wave="6"></canvas></div>
+  <div class="c" id="names" data-k="0 y0 s1 | 1.5 y1.5 s1.05 o1 | 2.2 y-12 s1.08 o0" data-m="6"><h1 class="fit" data-room=".84" data-roomp=".90"><span data-f="bride" style="--i:0"></span><span class="w" style="--i:1">weds</span><span data-f="groom" style="--i:2"></span></h1><p data-f="when" style="--i:3"></p></div>
+  <div class="a boat" data-k="~0 x-17 y-3.5 s.70 | 1.3 x2 y0 s1 | 2.5 x44 y5 s1.35" data-kp="~0 x-9 y-3 s.72 | 1.3 x6 y0 s1 | 2.5 x74 y5 s1.3" data-m="22"><div><img data-a="boat"><img data-a="boat"></div></div>
+</section>
+<section class="s dark" id="meet" data-pin="1.6" data-in=".75" data-out="4">
+  <div class="a st" data-k="-1 s1 | 1.5 s1.10 | 3.2 s1.75" data-kp="-1 s1 | 1.5 s1.08 | 3.2 s1.7" data-m="8"><img data-a="steps"><img class="cp" data-if="couplePic" data-a="couple"></div>
+  <div class="a dim" data-k="1 o1 | 2.2 o.7"></div>
+  <div class="a tx" data-k="0 y0 o1 | 1.15 y-3 o1 | 1.75 y-16 o0"><h2 class="up" data-at="-.2">Two hearts, one river</h2><div class="up" data-at="-.1"><p class="words" data-from=".05" data-to="1">On these old steps we begin a new life together. Come and bless us.</p></div></div>
+  <div class="a dim2" data-k="1.5 o0 | 2 o1"></div>
+</section>
+<section class="s" id="photos" data-pin="1.6" data-out="2" data-if="photos"><div class="a all" style="inset:0"></div></section>
+<section class="s dark" id="bless" data-pin="1.2" data-in=".7" data-if="families">
+  <img class="a bk" data-a="bokeh" data-k="~-1 x-3 s1.05 | 2.2 x3 s1.2" data-m="6"><div class="a shade"></div>
+  <div class="a pr" data-k="~-1 y5 s.96 | 2.2 y-3 s1.07" data-m="16"><div class="a fire" style="left:44%;top:-8%"></div><img data-a="priest" style="width:100%;position:relative"></div>
+  <div class="a tx" data-k="~-1 y6 | .2 y0 | 2.2 y-5"><h2 class="up" data-at="-.25">With the blessings of our families</h2>
+    <div class="who up" data-at="-.1"><h3 class="fit" data-room=".96" data-f="bride"></h3><p data-f="brideOf"></p><p data-f="brideParents"></p></div><p class="weds up" data-at="0">weds</p><div class="who up" data-at=".05" style="margin-top:4px"><h3 class="fit" data-room=".96" data-f="groom"></h3><p data-f="groomOf"></p><p data-f="groomParents"></p></div></div>
+</section>
+<section class="s night dark" id="days" data-pin="0" data-per=".85" data-in=".75" data-out="2" style="--hz:.55">
+  <div class="sky"></div><img class="a bank bl" data-a="nleft" data-k="~-1 x2 | 5 x-10 s1.2" data-m="6"><img class="a bank br" data-a="nright" data-k="~-1 x-2 | 5 x10 s1.2" data-m="9">
+  <div class="river" data-m="4"><canvas data-water="nriver" data-wave="7"></canvas></div><div class="a far" data-k="~-1 y-1 | 5 y4 s1.12" data-m="10"></div>
+  <div class="c top"><h2 class="up" data-at="-.3">Our celebrations</h2></div>
+  <div data-events><template><article class="lamp"><div class="dy"><img data-a="diya"></div><div class="tx"><h3 data-e="name"></h3><p data-e="date" data-line></p><p data-e="time"></p></div></article></template></div>
+</section>
+<section class="s dark" id="place" data-pin="1.4" data-in=".75" data-out="2.4" data-if="venue" style="--hz:.66">
+  <img class="sky" data-a="sky" data-k="~-1 s1.05 | 3 s1.25"><img class="a bank bl" data-a="left" data-k="~-1 x-40 s.7 | 3 x-44 s.8" data-m="5"><img class="a bank br" data-a="right" data-k="~-1 x4 s1 | 3 x-5 s1.12" data-m="12">
+  <div class="river"><canvas data-water="river" data-wave="6"></canvas></div><div class="a dusk"></div>
+  <div class="a boat" data-k="~-1 x34 y0 s.7 | 3 x-26 y3 s.95" data-kp="~-1 x50 y0 s.8 | 3 x-30 y3 s1" data-m="20"><div><img data-a="boat" ><img data-a="boat"></div></div>
+  <div class="c tx" data-k="~-1 y8 | 0 y0 | .75 y-3 o1 | 1.35 y-16 o0"><h2 class="up fit" data-room=".92" data-at="-.2" data-f="venue"></h2><p class="up" data-at="-.12" data-f="address"></p><a class="btn up" data-at="-.05" data-map>Open the map</a></div>
+</section>
+<section class="s" id="reply" data-h="auto" data-if="rsvp"><div class="card"><h2>Will you come?</h2><div data-rsvp></div></div></section>
+<section class="s night dark" id="end" data-pin=".6" data-in=".75" style="--hz:.56">
+  <div class="sky"></div><img class="a bank bl" data-a="nleft" data-k="~-1 x3 | .6 x0" data-m="5"><img class="a bank br" data-a="nright" data-k="~-1 x-3 | .6 x0" data-m="8">
+  <div class="river"><canvas data-water="nriver" data-wave="7"></canvas></div><div class="a sea" data-k="~-1 y7 | .6 y0" data-m="16"></div>
+  <img class="a la" data-a="aarti" data-k="~-1 y8 s.94 | .6 y0 s1" data-m="22">
+  <div class="c tx" data-k="~-1 y10 | .3 y0"><div data-if="count"><h2 class="up" data-at="-.2">See you by the river</h2><div class="up" data-at="-.1" data-count></div></div></div>
+</section>
+</main>
+<script src="content.js"></script><script src="story.js"></script><script src="../kit/kit.js"></script></body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><base href="/templates/thar-desert/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<link rel="icon" href="art/s/camel.webp"><title>Thar Desert | Wedding Invitation</title><meta property="og:title" content="Thar Desert | Wedding Invitation"><meta property="og:image" content="https://smartinvite.photomitra.com/templates/thar-desert/share.jpg"><meta name="theme-color" content="#f0b48c">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+@font-face{font-family:Yatra;src:url(art/yatra-one-latin-400-normal.woff2)}
+@font-face{font-family:Martel;font-weight:500 600;src:url(art/martel-latin-600-normal.woff2)}
+@font-face{font-family:Martel;font-weight:700 800;src:url(art/martel-latin-800-normal.woff2)}
+:root{--bg:#f0b48c;--ink:#ffeedd;--head:#ffcf8f;--body:Martel;--btn:#ffc37a;--btnink:#3a0f14;--line:#a8663f;--field:#241226;--focus:#ffd9a5;--warn:#ffb8a0;--night:#0b0a1c;--hz:.64;--countfont:400 clamp(38px,min(11.5vw,8.6vh),84px)/1.2 Yatra}
+h1,h2,h3{font-family:Yatra,Georgia,serif;font-weight:400;color:var(--head);line-height:1.18}h2{font-size:clamp(34px,min(9vw,7vh),60px);text-wrap:balance}
+#music{background:#fff0e2;color:#6a1a1f;border-color:#d08a5c}
+.dark{background:var(--night)}
+.sky{position:absolute;left:-2vw;top:-2vh;width:104vw;height:calc(var(--h)*var(--hz) + 6vh);object-fit:cover}
+/* the fort stands at the right edge of the screen; the sand begins at the horizon */
+.fort{--b:max(50vw,calc(var(--h)*.84));width:var(--b);right:-2.5vw;top:calc(var(--h)*(var(--hz) + .035) - var(--b)*.3616);transform-origin:80% 92%}.tall .fort{--b:calc(var(--h)*.66)}
+.dune{--b:max(108vw,calc(var(--h)*1.25));width:var(--b);left:-3vw;top:calc(var(--h)*var(--hz) - var(--b)*.018);transform-origin:50% 0}.tall .dune{left:-44vw}
+.near{--b:max(114vw,calc(var(--h)*1.1));width:var(--b);left:calc(50vw - var(--b)/2);top:calc(var(--h)*var(--ny,.88));transform-origin:50% 0}
+.walk{--b:min(60vw,calc(var(--h)*1.1));width:var(--b);left:calc(50vw - var(--b)/2);top:calc(var(--h)*.845 - var(--b)*.253)}.tall .walk{--b:calc(var(--h)*.66)}
+.walk>div{animation:walk 1.9s ease-in-out infinite alternate}@keyframes walk{from{transform:translateY(-1.5px) rotate(-.16deg)}to{transform:translateY(1.5px) rotate(.16deg)}}
+.walk img{width:100%;position:relative}.walk .sh{position:absolute;left:0;top:90%;transform-origin:50% 0;transform:scaleY(-.42) translateY(-100%) skewX(34deg);opacity:.34;filter:brightness(0) blur(3px)}
+/* 1 the fort at sunset */
+#open .sun{inset:0;background:radial-gradient(42% 44% at 50% 22%,rgba(255,240,218,.82),rgba(255,226,196,.4) 55%,rgba(255,220,186,0)),radial-gradient(30% 24% at 8% 62%,rgba(255,226,160,.9),rgba(255,206,140,0))}.tall #open .sun{background:radial-gradient(90% 30% at 50% 20%,rgba(255,240,218,.85),rgba(255,226,196,.45) 55%,rgba(255,220,186,0)),radial-gradient(60% 18% at 4% 62%,rgba(255,226,160,.9),rgba(255,206,140,0))}
+#names{top:calc(var(--h)*.075)}#names h1{color:#6b1320;font-size:min(8.6vw,calc(var(--h)*.158));line-height:1.12}#names h1 span{display:inline-block}#names .w{font:600 .27em/1 Martel;margin:0 .8em;vertical-align:.5em;color:#7c2a22}
+.tall #names h1{font-size:min(20vw,calc(var(--h)*.10));line-height:1.1}.tall #names h1 span{display:block}.tall #names .w{margin:.3em 0 .1em;font-size:.25em}
+#names p{color:#5b1a1c;font-size:clamp(20px,min(5.2vw,3.1vh),27px);font-weight:800;margin-top:.4em}
+#names h1 span,#names p{opacity:0;transform:translateY(26px)}.go #names h1 span,.go #names p{animation:come 1.5s cubic-bezier(.16,.9,.24,1) forwards;animation-delay:calc(.5s + var(--i)*.22s)}@keyframes come{to{opacity:1;transform:none}}
+/* 2 the couple and the camel */
+#meet .veil{inset:0;background:linear-gradient(rgba(74,18,28,.50),rgba(110,34,30,.30) 60%,rgba(90,28,24,.12))}
+#meet .cp{--p:calc(var(--h)*.94);height:var(--p);left:3vw;top:calc(var(--h)*.12)}.tall #meet .cp{--p:calc(var(--h)*.60);left:-5vw;top:calc(var(--h)*.43)}
+#meet .cm{--p:calc(var(--h)*.95);height:var(--p);right:-3vw;top:calc(var(--h)*.13);transform-origin:60% 100%}.tall #meet .cm{--p:calc(var(--h)*.56);right:-24vw;top:calc(var(--h)*.45)}.nopic.tall #meet .cm{right:-4vw}
+#meet .tx{left:calc(3vw + var(--h)*.64);right:calc(var(--h)*.69 - 2vw);top:calc(var(--h)*.20);text-align:center}.tall #meet .tx{left:6vw;right:6vw;top:calc(var(--h)*.07)}.nopic.wide #meet .tx{left:8vw}
+#meet .words{font-size:clamp(21px,min(5.6vw,4vh),33px);line-height:1.5;margin-top:.7em;text-wrap:balance;font-weight:800;text-shadow:0 1px 16px rgba(70,18,24,.75)}#meet h2{text-shadow:0 2px 24px rgba(70,18,24,.7)}
+/* 3 the photographs walk past while the evening falls */
+#photos .eve{inset:0;background:linear-gradient(rgba(52,20,58,.62),rgba(120,40,48,.42) 60%,rgba(40,16,34,.7))}
+#photos .track{position:absolute;left:0;top:calc(var(--h)*.10);display:flex;align-items:center;gap:calc(var(--h)*.055);width:max-content;height:calc(var(--h)*.76);will-change:transform}
+#photos figure{flex:none;padding:8px;background:#fff1e0;box-shadow:0 22px 44px rgba(24,6,16,.5)}#photos figure img{display:block;height:calc(var(--h)*.68);width:auto;max-width:86vw;object-fit:cover}#photos figure:nth-child(even) img{height:calc(var(--h)*.54)}.tall #photos figure img{height:calc(var(--h)*.54);max-width:80vw}.tall #photos figure:nth-child(even) img{height:calc(var(--h)*.46)}
+/* 4 the families, under the first stars */
+.stars{position:absolute;left:-3vw;top:-3vh;width:106vw;height:calc(var(--h)*var(--hz) + 9vh);object-fit:cover}
+#bless{--hz:.80}#bless .tx{top:calc(var(--h)*.085)}#bless .two{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:2vw;width:min(92vw,1160px);margin:clamp(14px,4vh,40px) auto 0}.tall #bless .two{grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.6vh,18px)}
+#bless h2{color:var(--ink);font-size:clamp(26px,min(6.9vw,5.4vh),46px)}#bless h3{font-size:clamp(42px,min(13vw,10.5vh),92px)}#bless .two p{font-size:clamp(19px,min(5vw,3.4vh),28px);line-height:1.45;font-weight:600;text-wrap:balance;text-shadow:0 1px 14px rgba(11,10,28,.9)}#bless .weds{color:var(--head);padding-top:clamp(20px,5vh,44px)}.tall #bless .weds{padding:0}
+#bless .fort{--b:max(64vw,calc(var(--h)*.95))}.tall #bless .fort{--b:calc(var(--h)*.74)}.tall #bless{--hz:.88}
+/* 5 the walk through the night */
+#days{--hz:.70}#days .top{top:calc(var(--h)*.065)}#days h2{color:var(--ink);font-size:clamp(24px,min(6.4vw,4.6vh),38px)}
+#days article{position:absolute;left:0;width:100%;text-align:center;top:calc(var(--h)*.135)}#days h3{font-size:clamp(56px,min(18vw,14.5vh),124px);text-shadow:0 2px 26px rgba(11,10,28,.8)}#days article p{font-size:clamp(21px,min(5.7vw,3.7vh),31px);font-weight:800;line-height:1.45;text-shadow:0 1px 14px rgba(11,10,28,.95)}
+.stops,.stop{position:absolute;inset:0}.tw{position:absolute;--b:max(calc(var(--h)*.78),40vw);width:var(--b);left:-2vw;top:calc(var(--h)*.80 - var(--b)*.585)}.tall .tw{--b:calc(var(--h)*.60);left:-26vw}
+.ft{position:absolute;--b:max(56vw,calc(var(--h)*.80));width:var(--b);right:4vw;top:calc(var(--h)*.765 - var(--b)*.3616);-webkit-mask-image:linear-gradient(270deg,transparent,#000 14%);mask-image:linear-gradient(270deg,transparent,#000 14%)}.tall .ft{--b:calc(var(--h)*.62);right:-22vw}
+.fi{position:absolute;--b:calc(var(--h)*.44);width:var(--b);right:12vw;top:calc(var(--h)*.86 - var(--b)*1.0)}.tall .fi{--b:calc(var(--h)*.36);right:calc(50vw - var(--b)*.5)}.fi img{width:100%;position:relative;animation:burn .9s ease-in-out infinite alternate;transform-origin:50% 78%}.fi i{position:absolute;left:-90%;top:-50%;width:280%;height:210%;background:radial-gradient(closest-side,rgba(255,140,50,.44),rgba(255,100,40,.15) 45%,rgba(255,90,40,0));animation:glow 1.3s ease-in-out infinite alternate}
+@keyframes burn{0%{transform:scale(1,.985) skewX(-.5deg)}50%{transform:scale(1.008,1.012)}100%{transform:scale(.995,1.0) skewX(.6deg)}}@keyframes glow{0%{opacity:.78}40%{opacity:1}70%{opacity:.84}100%{opacity:.96}}
+.ground{position:absolute;left:0;top:calc(var(--h)*.76);width:300vw;display:flex}.ground img{width:135vw;height:calc(max(135vw,var(--h)*1.1)*.428);object-fit:cover;object-position:50% 0;flex:none}.ground img+img{transform:scaleX(-1);margin-left:-1px}.tall .ground img{width:135vw}.ground::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(11,10,28,.0),rgba(11,10,28,.55) 60%)}
+.nt img{filter:brightness(.5) saturate(.85)}.nt .sh{filter:brightness(0) blur(3px)}
+#days .walk{position:absolute;top:calc(var(--h)*.93 - var(--b)*.253);--b:min(52vw,calc(var(--h)*.95))}.tall #days .walk{--b:calc(var(--h)*.56);top:calc(var(--h)*.90 - var(--b)*.253)}
+/* 6 the place, 7 the reply */
+#place{--hz:.78}#place .dt{--b:max(66vw,calc(var(--h)*1.25));width:var(--b);left:-4vw;top:calc(var(--h)*.925 - var(--b)*.59);transform-origin:20% 90%}.tall #place .dt{--b:calc(var(--h)*.88);left:-34vw;top:calc(var(--h)*.93 - var(--b)*.59)}
+#place .warm{inset:0;background:linear-gradient(255deg,rgba(80,18,36,.62),rgba(110,36,34,.30) 45%,rgba(110,36,34,0) 70%)}.tall #place .warm{background:linear-gradient(rgba(80,18,36,.66),rgba(110,36,34,.42) 32%,rgba(110,36,34,0) 52%)}
+#place .tx{left:52vw;width:44vw;top:calc(var(--h)*.12)}.tall #place .tx{left:0;width:100%;top:calc(var(--h)*.085)}#place h2{text-shadow:0 2px 24px rgba(70,14,26,.8)}#place .tx p{font-size:clamp(21px,min(5.8vw,3.5vh),30px);font-weight:800;margin:.35em auto .95em;max-width:88%;text-shadow:0 1px 14px rgba(70,14,26,.95)}
+#place .walk{--b:min(46vw,calc(var(--h)*.8));top:calc(var(--h)*.965 - var(--b)*.253)}.tall #place .walk{--b:calc(var(--h)*.46);top:calc(var(--h)*.955 - var(--b)*.253)}
+#reply{padding-bottom:calc(var(--h)*.12)}.card{width:min(91vw,540px);margin:0 auto;padding:36px clamp(22px,7vw,46px) 40px;background:#170b1c;border:1.5px solid #a8663f;border-radius:20px;box-shadow:0 26px 60px rgba(40,8,18,.6)}.card h2{text-align:center;margin-bottom:20px}
+/* 8 by the fire */
+#end{--hz:.72}#end .mu{--b:calc(var(--h)*.60);width:var(--b);right:0;top:calc(var(--h)*.98 - var(--b)*.955);filter:brightness(.80) sepia(.32) saturate(1.15)}.tall #end .mu{--b:min(calc(var(--h)*.33),74vw);right:-3vw;top:calc(var(--h)*.945 - var(--b)*.955)}
+#end .fi{--b:calc(var(--h)*.50);right:auto;left:calc(100vw - var(--h)*1.06);top:calc(var(--h)*.99 - var(--b)*1.0)}.tall #end .fi{--b:calc(var(--h)*.30);left:-17vw;top:calc(var(--h)*.93 - var(--b)*1.0)}
+#end .tx{top:calc(var(--h)*.12)}.wide #end .tx{width:calc(100vw - var(--h)*.62)}.tall #end .tx{top:calc(var(--h)*.085)}#end h2{margin-bottom:.45em;font-size:clamp(36px,min(9.6vw,8vh),72px)}#end .count b{color:var(--head)}#end .count span{font-size:clamp(17px,2.5vh,21px)}.tall #end .count{gap:2vw}.tall #end .count span{min-width:0;width:21.5vw;font-size:17px}
+.low h2{font-size:28px}.low #meet .words{font-size:18px;margin-top:.3em}.low #meet .tx{top:calc(var(--h)*.12)}.low #bless h2{font-size:22px}.low #bless h3{font-size:38px}.low #bless .two p{font-size:17px}.low #days h3{font-size:50px}.low #days article p{font-size:19px}.low #days h2{font-size:21px}.low #days .top{top:3vh}
+</style></head><body>
+<main id="stage">
+<section class="s" id="open" data-pin="2.2" data-out="3">
+  <img class="sky" data-a="sky" data-k="0 s1.04 | 2.2 s1.24 y-2" style="transform-origin:60% 90%"><div class="a sun" data-k="0 o1 | 1.6 o.55"></div>
+  <img class="a fort" data-a="fort" data-k="0 s1 y0 | 2.2 s1.75 y3" data-kp="0 s1 | 2.2 s1.7 y3" data-m="6">
+  <img class="a dune" data-a="dunes" data-k="0 y0 s1 | 2.2 y4 s1.22" data-m="12">
+  <div class="c" id="names" data-k="0 y0 s1 | 1.2 y1 s1.04 o1 | 1.8 y-12 s1.07 o0" data-m="5"><h1 class="fit" data-room=".86" data-roomp=".90"><span data-f="bride" style="--i:0"></span><span class="w" style="--i:1">weds</span><span data-f="groom" style="--i:2"></span></h1><p data-f="when" style="--i:3"></p></div>
+  <div class="a walk" data-k="~0 x14 y-3 s.86 | 2.2 x-46 y3 s1.35" data-kp="~0 x30 y-6 s.8 | 2.2 x-120 y2 s1.3" data-m="18"><div><img class="sh" data-a="caravan"><img data-a="caravan"></div></div>
+  <img class="a near" data-a="near" data-k="0 y0 s1 | 2.2 y-14 s1.25" data-m="26">
+</section>
+<section class="s" id="meet" data-pin="1.9" data-in=".8" data-out="2">
+  <img class="sky" data-a="sky" data-k="~-1 s1.25 | 3 s1.4" style="transform-origin:50% 80%"><img class="a fort" data-a="fort" data-k="~-1 s1.5 y4 | 3 s1.8 y5" data-m="6"><img class="a dune" data-a="dunes" data-k="~-1 y3 s1.15 | 3 y0 s1.3" data-m="10"><div class="a veil"></div>
+  <img class="a cm" data-a="camel" data-k="-.9 x16 y10 r4 | .3 x0 y0 r0 | 3 x-3 y-2 r-2 s1.08" data-m="20">
+  <img class="a cp" data-if="couplePic" data-a="couple" data-k="-.8 x-9 y7 | .25 x0 y0 | 3 x2 y-1 s1.09" data-m="26">
+  <div class="a tx" data-k="0 y0 o1 | 1.05 y-2 o1 | 1.5 y-9 o0"><h2 class="up" data-at="-.2">Come to the desert</h2><div class="up" data-at="-.1"><p class="words" data-from=".0" data-to=".8">Where the sand turns to gold, we begin our life together. Be with us.</p></div></div>
+</section>
+<section class="s" id="photos" data-pin="2" data-in=".8" data-out="2" data-if="photos">
+  <img class="sky" data-a="sky" data-k="~-1 s1.3 | 5 s1.45 x-3"><img class="a dune" data-a="dunes" data-k="~-1 y0 s1.1 | 5 y0 s1.25 x-3"><div class="a eve"></div>
+  <div class="track"></div>
+</section>
+<section class="s dark" id="bless" data-pin="1.2" data-in=".85" data-out="2" data-if="families">
+  <img class="stars" data-a="stars" data-k="~-1 s1 | 3 s1.12" data-m="4"><img class="a fort" data-a="nfort" data-k="~-1 s1 y3 | 3 s1.15 y0" data-m="9"><img class="a dune" data-a="ndunes" data-k="~-1 y3 | 3 y-1 s1.1" data-m="15">
+  <div class="c tx" data-k="~-1 y5 | .2 y0 | 2.2 y-4"><h2 class="up" data-at="-.25">With the blessings of our families</h2>
+    <div class="two"><div class="up" data-at="-.1"><h3 class="fit" data-room=".98" data-f="bride"></h3><p data-f="brideOf"></p><p data-f="brideParents"></p></div><p class="weds up" data-at="0">weds</p><div class="up" data-at=".05"><h3 class="fit" data-room=".98" data-f="groom"></h3><p data-f="groomOf"></p><p data-f="groomParents"></p></div></div></div>
+</section>
+<section class="s dark" id="days" data-pin="0" data-per=".95" data-in=".8" data-out="2">
+  <img class="stars" data-a="stars" data-k="~-1 x0 s1.06 | 6 x-5 s1.12" data-m="4"><img class="a dune" data-a="ndunes" data-k="~-1 x0 s1.1 | 6 x-8 s1.1" data-m="9">
+  <div class="stops"></div><div class="ground"><img data-a="nnear"><img data-a="nnear"></div>
+  <div class="walk nt"><div><img class="sh" data-a="caravan"><img data-a="caravan"></div></div>
+  <div class="c top"><h2 class="up" data-at="-.3">Our celebrations</h2></div>
+  <div data-events><template><article><h3 class="fit" data-room=".92" data-e="name"></h3><p data-e="date" data-line></p><p data-e="time"></p></article></template></div>
+</section>
+<section class="s" id="place" data-pin="1.4" data-in=".85" data-out="2.4" data-if="venue">
+  <img class="sky" data-a="sky" data-k="~-1 s1.05 | 3 s1.25" style="transform-origin:80% 80%"><img class="a dune" data-a="dunes"><img class="a dt" data-a="dtower" data-k="~-1 s1 | 3 s1.16" data-m="9"><div class="a warm"></div>
+  <img class="a near" data-a="near" style="--ny:.835" data-k="~-1 y2 | 3 y-2 s1.1" data-m="16">
+  <div class="a walk" data-k="~-1 x62 s.94 | 3 x4 s1.06" data-kp="~-1 x110 s.94 | 3 x-10 s1.06" data-m="22"><div><img class="sh" data-a="caravan"><img data-a="caravan"></div></div>
+  <div class="c tx" data-k="~-1 y8 | 0 y0 | .75 y-3 o1 | 1.35 y-16 o0"><h2 class="up fit" data-room=".96" data-roomp=".92" data-at="-.2" data-f="venue"></h2><p class="up" data-at="-.12" data-f="address"></p><a class="btn up" data-at="-.05" data-map>Open the map</a></div>
+</section>
+<section class="s" id="reply" data-h="auto" data-if="rsvp"><div class="card"><h2>Will you come?</h2><div data-rsvp></div></div></section>
+<section class="s dark" id="end" data-pin=".6" data-in=".8">
+  <img class="stars" data-a="stars" data-k="~-1 s1.15 | .6 s1.05" data-m="4"><img class="a fort" data-a="nfort" data-k="~-1 y2 s1.05 | .6 y0 s1" data-m="8"><img class="a dune" data-a="ndunes" data-m="13">
+  <div class="fi a" data-k="~-1 y5 | .6 y0" data-m="20"><i></i><img data-a="fire"></div><img class="a mu" data-a="music" data-k="~-1 x3 y4 | .6 x0 y0" data-m="0">
+  <div class="c tx" data-k="~-1 y10 | .3 y0"><div data-if="count"><h2 class="up" data-at="-.2">See you under the stars</h2><div class="up" data-at="-.1" data-count></div></div></div>
+</section>
+</main>
+<script src="content.js"></script><script src="story.js"></script><script src="../kit/kit.js"></script></body></html>

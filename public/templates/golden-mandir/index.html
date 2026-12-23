@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><base href="/templates/golden-mandir/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<link rel="icon" href="art/s/lotus.webp"><title>Golden Mandir | Wedding Invitation</title><meta property="og:title" content="Golden Mandir | Wedding Invitation"><meta property="og:image" content="https://smartinvite.photomitra.com/templates/golden-mandir/share.jpg"><meta name="theme-color" content="#f3d3a6">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+@font-face{font-family:Rozha;src:url(art/rozha-one-latin-400-normal.woff2)}
+@font-face{font-family:Aleg;font-weight:500;src:url(art/alegreya-latin-500-normal.woff2)}
+@font-face{font-family:Aleg;font-weight:600 700;src:url(art/alegreya-latin-700-normal.woff2)}
+:root{--bg:#f3d3a6;--ink:#5b2f17;--head:#94420f;--body:Aleg;--btn:#94420f;--btnink:#fff4e0;--line:#c79a5c;--field:#fffaf0;--focus:#5b2f17;--countfont:400 clamp(38px,6.6vh,62px)/1.1 Rozha;--crown:polygon(0 101%,0% 100%,0.3819% 92.21%,1.389% 86.07%,2.813% 80.98%,4.444% 76.39%,6.076% 71.82%,7.5% 66.67%,8.113% 62.28%,8.574% 58.04%,9.063% 53.96%,9.759% 50.18%,10.84% 46.77%,12.5% 43.86%,14.38% 42.07%,16.06% 40.91%,17.56% 39.89%,18.94% 38.63%,20.24% 36.6%,21.5% 33.33%,22.65% 29.48%,23.7% 26.04%,24.81% 23.07%,26.13% 20.62%,27.81% 18.76%,30% 17.54%,32.34% 17.16%,34.43% 17.18%,36.31% 17.24%,38.07% 16.97%,39.78% 16.02%,41.5% 14.04%,43.17% 11.51%,44.7% 9.147%,46.12% 6.888%,47.46% 4.653%,48.75% 2.38%,50% 0%,51.25% 2.38%,52.54% 4.653%,53.88% 6.888%,55.3% 9.147%,56.83% 11.51%,58.5% 14.04%,60.22% 16.02%,61.93% 16.97%,63.69% 17.24%,65.57% 17.18%,67.66% 17.16%,70% 17.54%,72.19% 18.76%,73.87% 20.62%,75.19% 23.07%,76.3% 26.04%,77.35% 29.48%,78.5% 33.33%,79.76% 36.6%,81.06% 38.63%,82.44% 39.89%,83.94% 40.91%,85.62% 42.07%,87.5% 43.86%,89.16% 46.77%,90.24% 50.18%,90.94% 53.96%,91.43% 58.04%,91.89% 62.28%,92.5% 66.67%,93.92% 71.82%,95.56% 76.39%,97.19% 80.95%,98.61% 86.07%,99.62% 92.21%,100% 100%,100% 101%)}
+h1,h2,h3{font-family:Rozha,Georgia,serif;font-weight:400;color:var(--head);line-height:1.06}h2{font-size:clamp(38px,min(9.6vw,7.4vh),66px);text-wrap:balance}h3{font-size:34px}
+.wide-w{width:max(112vw,calc(var(--h)*1.5));left:50%;margin-left:calc(max(112vw,var(--h)*1.5)/-2)}
+/* scenery used in several scenes */
+.hill1{top:calc(var(--h)*var(--hz,.60) - var(--hw)*.15)}.hill2{top:calc(var(--h)*var(--hz,.60) - var(--hw)*.125)}.hill3{top:calc(var(--h)*var(--hz,.60) - var(--hw)*.10)}.s{--hw:max(112vw,calc(var(--h)*1.5))}
+.sun{inset:0;background:radial-gradient(50% 42% at 50% var(--sy,46%),rgba(255,246,214,.95),rgba(255,232,180,.5) 45%,rgba(255,226,170,0) 78%)}
+.mandir{--mw:min(156vw,calc(var(--h)*.79));width:var(--mw);left:calc(50vw - var(--mw)/2);top:calc(var(--h)*.905 - var(--mw)*.7657);transform-origin:50% 96%}
+.tall .mandir{--mw:min(138vw,calc(var(--h)*.605));top:calc(var(--h)*.81 - var(--mw)*.7657)}
+.bed{--bw:max(104vw,calc(var(--h)*.95));width:var(--bw);left:calc(50vw - var(--bw)/2)}
+.mist{width:max(150vw,calc(var(--h)*1.4));left:-20vw;opacity:.8;animation:drift 34s ease-in-out infinite alternate}@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+/* 1 the stone arch */
+.gate{inset:0;transform-origin:50% var(--go)}.gate::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,14,6,.78),rgba(38,14,6,0) 27%,rgba(38,14,6,0) 73%,rgba(38,14,6,.78))}.tall .gate::after{display:none}.gate i{z-index:1}.gate img.ar{position:absolute;top:var(--at);width:var(--aw);height:var(--ah);left:calc(50vw - var(--aw)/2)}.gate img.l{left:calc(50vw - var(--aw)*1.499);transform:scaleX(-1)}.gate img.r{left:calc(50vw + var(--aw)*.499);transform:scaleX(-1)}
+.wide{--aw:calc(var(--h)*1.55);--ah:calc(var(--h)*2.07);--at:calc(var(--h)*-.205);--go:46%}.tall{--aw:max(146vw,calc(var(--h)*.66));--ah:calc(var(--h)*1.02);--at:calc(var(--h)*-.01);--go:44%}
+.gate i{position:absolute;top:var(--t);left:calc(50vw + var(--aw)*var(--x));width:calc(var(--aw)*.052);margin-left:calc(var(--aw)*-.026);transform-origin:50% 0;animation:sway var(--d) ease-in-out infinite alternate}.gate i img{width:100%}@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.7deg)}}
+#names{top:var(--nt);transform-origin:50% 0}.wide{--nt:calc(var(--h)*.075)}.tall{--nt:calc(var(--h)*.085)}
+#names h1{font-size:min(9.4vw,calc(var(--h)*.158));letter-spacing:-.005em}#names h1 span{display:inline-block}#names h1 .w{font:500 .36em/1 Aleg;letter-spacing:.01em;margin:0 .5em;vertical-align:.18em}
+.tall #names h1{font-size:min(21vw,calc(var(--h)*.098));line-height:.98}.tall #names h1 span{display:block}.tall #names h1 .w{margin:.1em 0 .2em;font-size:.32em}
+#names p{font-size:clamp(20px,min(5.4vw,3.1vh),27px);font-weight:700;margin-top:.5em}
+#names h1 span,#names p{opacity:0;transform:translateY(26px)}.go #names h1 span,.go #names p{animation:come 1.5s cubic-bezier(.16,.9,.24,1) forwards;animation-delay:calc(.5s + var(--i)*.22s)}@keyframes come{to{opacity:1;transform:none}}
+/* 2 the blessing sheet */
+.sheet{position:relative;width:min(91vw,700px);margin:0 auto;text-align:center;filter:drop-shadow(0 14px 34px rgba(92,46,14,.32))}.sheet .crown{height:calc(min(91vw,700px)*.30);background:#fcf0db url(art/paper.webp);clip-path:var(--crown);margin-bottom:-1px}.sheet .in{background:#fcf0db url(art/paper.webp);padding:0 7% 56px;position:relative}
+.sheet .in::before{content:'';position:absolute;inset:0 14px 14px;border:solid #c99a55;border-width:0 1.5px 1.5px}
+.sheet .gan{width:84px;margin:-70px auto 14px;filter:sepia(1) saturate(2.4) hue-rotate(-14deg) brightness(.72);position:relative}
+.sheet p{font-size:clamp(20px,5.4vw,23px)}.sheet h2+.who{margin-top:34px}.who h3{font-size:clamp(50px,14vw,72px)}.who p{margin-top:4px;text-wrap:balance}.weds{font-size:26px!important;color:var(--head);margin:20px 0 14px;font-weight:700}
+#bless{padding:0 0 calc(var(--h)*.12)}#bless .pk{position:absolute;bottom:calc(var(--h)*.03);width:min(52vw,calc(var(--h)*.56));z-index:2}.wide #bless .pk{bottom:calc(var(--h)*.10)}
+.wide #bless .p1{right:calc(50vw + 262px)}.wide #bless .p2{left:calc(50vw + 262px)}.tall #bless .p1{left:-5vw}.tall #bless .p2{right:-5vw}.tall #bless .in{padding-bottom:calc(52vw*.5)}
+/* 3 the celebrations */
+#days .shade{inset:0;background:linear-gradient(rgba(56,26,8,.86),rgba(56,26,8,.55) 26%,rgba(56,26,8,.10) 60%,rgba(56,26,8,.35))}#days h2{color:#ffe9c4}#days .top{top:calc(var(--h)*.075);z-index:3}
+.row{position:absolute;left:0;width:100%;top:calc(var(--h)*.35);display:flex;justify-content:center;gap:min(2.2vw,30px)}.wide .row{padding:0 4vw}
+.plaque{position:relative;width:min(290px,calc((92vw - (var(--n) - 1)*min(2.2vw,30px))/var(--n)));will-change:transform;text-align:center}
+.plaque .cd{position:relative;background:#fcf0db url(art/paper.webp);clip-path:polygon(0 12%,3.5% 11%,7% 8.6%,8% 5.4%,12% 4.8%,17% 5%,21% 3.4%,24% 0,76% 0,79% 3.4%,83% 5%,88% 4.8%,92% 5.4%,93% 8.6%,96.5% 11%,100% 12%,100% 88%,96.5% 89%,93% 91.4%,92% 94.6%,88% 95.2%,83% 95%,79% 96.6%,76% 100%,24% 100%,21% 96.6%,17% 95%,12% 95.2%,8% 94.6%,7% 91.4%,3.5% 89%,0 88%)}
+.plaque .cd::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#a8691f,#f1d492 30%,#b27a2c 52%,#f6dfa6 74%,#9b5f1b);clip-path:inherit}.plaque .cd>div{position:relative;margin:5px;background:#fcf0db url(art/paper.webp);clip-path:inherit;clip-path:polygon(0 12%,3.5% 11%,7% 8.6%,8% 5.4%,12% 4.8%,17% 5%,21% 3.4%,24% 0,76% 0,79% 3.4%,83% 5%,88% 4.8%,92% 5.4%,93% 8.6%,96.5% 11%,100% 12%,100% 88%,96.5% 89%,93% 91.4%,92% 94.6%,88% 95.2%,83% 95%,79% 96.6%,76% 100%,24% 100%,21% 96.6%,17% 95%,12% 95.2%,8% 94.6%,7% 91.4%,3.5% 89%,0 88%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(var(--h)*.44);padding:46px 12px}
+.plaque{filter:drop-shadow(0 12px 18px rgba(40,18,4,.45))}.plaque .mp{position:absolute;width:11%;bottom:88%;transform-origin:50% 0}.plaque .mp:nth-of-type(1){left:16%}.plaque .mp:nth-of-type(2){right:16%}
+.plaque img.lt{width:74px;margin-bottom:16px}.plaque h3{font-size:clamp(28px,2.6vw,38px);margin-bottom:12px}.plaque p{font-size:20px;line-height:1.34;font-weight:700}
+.tall .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 4vw;top:calc(var(--h)*.235)}.tall .plaque{width:auto}.tall .plaque .cd>div{min-height:calc(var(--h)*.30);padding:32px 8px}.tall .plaque img.lt{width:52px;margin-bottom:10px}.tall .plaque h3{font-size:min(8vw,32px);margin-bottom:8px}.tall .plaque p{font-size:min(4.7vw,19px);line-height:1.28}.tall .plaque .mp{display:none}
+.tall .few{grid-template-columns:min(76vw,320px);justify-content:center}.tall .few .cd>div{min-height:calc(var(--h)*.20)}.tall .few img.lt{display:none}.tall .many4 .cd>div{min-height:calc(var(--h)*.215);padding:24px 6px}.tall .many4 img.lt{display:none}
+/* 4 bride and groom */
+#meet .cp{--ch:calc(var(--h)*.80);width:calc(var(--ch)*.7703);left:calc(66vw - var(--ch)*.385);top:calc(var(--h)*.24)}.tall #meet .cp{--ch:min(calc(var(--h)*.555),118vw);left:calc(50vw - var(--ch)*.385);top:calc(var(--h)*.93 - var(--ch))}
+#meet .tx{left:7vw;width:39vw;top:calc(var(--h)*.20);text-align:left}.tall #meet .tx{left:7vw;width:86vw;top:calc(var(--h)*.075);text-align:center}#meet .words{font-size:clamp(22px,min(5.9vw,4.3vh),36px);line-height:1.32;font-weight:700;margin-top:.7em;text-wrap:balance}
+.nopic.wide #meet .tx{left:20vw;width:60vw;text-align:center}.nopic.wide #meet .mandir{margin-left:24vw}#meet .tx::before{content:'';position:absolute;z-index:-1;inset:-22% -18%;background:radial-gradient(closest-side,rgba(255,244,220,.9),rgba(255,240,210,.55) 55%,rgba(255,238,205,0))}
+/* 5 the ring of photographs */
+#ring{background:#fbecd2 url(art/paper.webp)}#ring .ph{position:absolute;left:0;top:0;width:var(--pd);height:var(--pd);border-radius:50%;overflow:hidden;border:5px solid #fff8ea;outline:2px solid #c99a55;box-shadow:0 14px 26px rgba(92,46,14,.28);will-change:transform;background:#e9cfa2}#ring .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}#ring{--pd:min(38vw,calc(var(--h)*.33))}.tall #ring{--pd:min(41vw,calc(var(--h)*.21))}
+#ring .mid{top:50%;transform:translateY(-50%);z-index:50}#ring h2{width:min(62vw,560px);margin:0 auto}
+/* 6 the big photograph behind the arches */
+#big{background:#3b1c0c}#big .pic{position:absolute;overflow:hidden;top:0;height:100%;width:calc(var(--aw)*.66);left:calc(50vw - var(--aw)*.33)}#big .pic img{width:100%;height:110%;object-fit:cover;object-position:50% 20%}
+/* 7 the place, 8 the reply */
+#place .tx{top:calc(var(--h)*.10)}#place .tx p{font-size:clamp(23px,min(6vw,3.6vh),31px);font-weight:700;margin:.35em auto .9em;max-width:86vw}
+#reply{padding-bottom:calc(var(--h)*.10)}#reply .sheet{width:min(91vw,560px)}#reply .crown{height:calc(min(91vw,560px)*.30)}#reply .in{padding:0 9% 46px}#reply h2{margin:-46px 0 22px}#reply .rsvp{position:relative}
+/* 9 the lotus water */
+#end .dusk{inset:0;background:linear-gradient(rgba(170,70,24,.06),rgba(232,130,50,.18) 45%,rgba(140,60,16,.18))}#end .wt{top:calc(var(--h)*.60);left:-6vw;width:112vw;height:calc(var(--h)*.5);object-fit:cover}
+#end .el{--ew:min(74vw,calc(var(--h)*.66));width:var(--ew);right:4vw;top:calc(var(--h)*.74 - var(--ew)*.60)}.tall #end .el{--ew:min(86vw,calc(var(--h)*.66));right:-5vw;top:calc(var(--h)*.81 - var(--ew)*.60)}
+#end .tx{top:calc(var(--h)*.09)}#end h2{margin-bottom:.45em}#end .count{color:var(--ink)}#end .count b{color:var(--head)}
+.lts i{position:absolute;left:var(--x);top:var(--y);width:var(--w);animation:bob var(--d) ease-in-out infinite alternate}.lts i img{width:100%}@keyframes bob{from{transform:translateY(-3px) rotate(-1.2deg)}to{transform:translateY(5px) rotate(1.4deg)}}
+.lts i::after{content:'';position:absolute;left:8%;right:8%;bottom:-4%;height:16%;border-radius:50%;background:rgba(74,34,10,.45);filter:blur(5px);z-index:-1}
+.wide #names p{font-size:clamp(24px,4.6vh,36px)}.low #open .mandir{--mw:calc(var(--h)*.68)}.low :is(#place,#meet) .mandir{display:none}.low h2{font-size:32px}.low .plaque .cd>div{padding:22px 8px;min-height:0}.low .plaque img.lt{display:none}.low .plaque h3{font-size:24px;margin-bottom:4px}.low .plaque p{font-size:16px}.low #meet .words{font-size:20px}.low .sheet .in{padding-bottom:34px}
+</style></head><body>
+<main id="stage">
+<section class="s" id="open" data-pin="2.75" data-out="3">
+  <img class="fill" data-a="sky" data-k="0 s1.12 y-4 | 2.7 s1.3 y3"><div class="a sun" data-k="0 o1 | 2.7 o.8"></div>
+  <img class="a wide-w hill1" data-a="hill1" data-k="0 y7 s.9 | 1.6 y0 s1 | 4 y-3 s1.06" data-m="4"><img class="a wide-w hill2" data-a="hill2" data-k="0 y11 s.92 | 1.6 y0 s1.05 | 4 y-3 s1.14" data-m="7"><img class="a wide-w hill3" data-a="hill3" data-k="0 y16 s.95 | 1.6 y1 s1.12 | 4 y-3 s1.26" data-m="10">
+  <img class="a mandir" data-a="mandir" data-k="0 y0 s.66 | 1.5 y0 s1 | 4 y4 s1.14" data-kp="0 y-3 s.60 | 1.5 y0 s1 | 4 y4 s1.14" data-m="12">
+  <div class="c" id="names" data-k="0 y17 s.62 | 1.45 y0 s1 | 2 y-1 s1.02 o1 | 2.6 y-14 s1.05 o0" data-kp="0 y14.5 s.66 | 1.45 y0 s1 | 2 y-1 o1 | 2.6 y-14 o0" data-m="8"><h1 class="fit" data-room=".52" data-roomp=".60"><span data-f="bride" style="--i:0"></span><span class="w" style="--i:1">weds</span><span data-f="groom" style="--i:2"></span></h1><p data-f="when" style="--i:3"></p></div>
+  <img class="a mist" data-a="mist" style="top:calc(var(--h)*.66)">
+  <img class="a bed" data-a="flowers" style="top:calc(var(--h)*.70)" data-k="0 y-3 s1 | 1.5 y0 s1.06 | 4 y-6 s1.3" data-kp="0 y6 s1 | 1.5 y-1 s1.05 | 4 y-5 s1.2" data-m="24">
+  <div class="a gate" data-k="~0 s1.34 | .7 s1.8 | 1.1 s2.5 o1 | 1.5 s3.8 o0" data-kp="~0 s1 | .7 s1.5 | 1.1 s2.3 o1 | 1.5 s3.6 o0" data-m="34"><img class="ar" data-a="arch"><img class="ar l" data-a="arch"><img class="ar r" data-a="arch">
+    <i style="--x:-.40;--t:-9vh;--d:3.4s"><img data-a="mala1"></i><i style="--x:-.335;--t:-19vh;--d:2.9s"><img data-a="mala2"></i><i style="--x:.40;--t:-9vh;--d:3.7s"><img data-a="mala1"></i><i style="--x:.335;--t:-19vh;--d:3.1s"><img data-a="mala2"></i></div>
+</section>
+<section class="s" id="bless" data-h="auto" data-if="families">
+  <div class="sheet"><div class="crown"></div><div class="in"><img class="gan" data-a="ganesha"><h2 class="up">With the blessings of our families</h2>
+    <div class="who up"><h3 class="fit" data-room="1" data-f="bride"></h3><p data-f="brideOf"></p><p data-f="brideParents"></p></div><p class="weds up">weds</p><div class="who up"><h3 class="fit" data-room="1" data-f="groom"></h3><p data-f="groomOf"></p><p data-f="groomParents"></p></div></div></div>
+  <img class="pk p1" data-a="peacock" data-k="~-1 x-9 y12 | .2 x0 y0 | 1.2 y-7"><div class="pk p2" data-k="~-1 x9 y12 | .2 x0 y0 | 1.2 y-7"><img data-a="peacock" style="width:100%;transform:scaleX(-1)"></div>
+</section>
+<section class="s" id="days" data-pin="2.1" data-out=".01">
+  <div class="a" style="inset:-10% 0"><img class="fill" data-a="wall" data-k="~-1 y-9 s1.02 | 2.5 y9 s1.2" data-m="10"></div><div class="a shade"></div>
+  <div class="c top" data-k="1.3 y0 o1 | 1.65 y-9 o0"><h2 class="up" data-at="-.35">Our celebrations</h2></div>
+  <div class="row" data-events data-k="1.3 y0 o1 | 1.65 y-9 o0"><template><article class="plaque"><img class="mp" data-a="mala2"><img class="mp" data-a="mala2"><div class="cd"><div><img class="lt" data-a="lotus"><h3 data-e="name"></h3><p data-e="date"></p><p data-e="time"></p></div></div></article></template></div>
+</section>
+<section class="s" id="meet" data-pin="1.5" data-in=".7" style="--hz:.66;--sy:52%;background:var(--bg)">
+  <img class="fill" data-a="sky" data-k="~-1 y-8 s1.2 | 2.5 y8 s1.2"><div class="a sun"></div>
+  <img class="a wide-w hill2" data-a="hill1" data-k="~-1 y-12 | 2.5 y9" data-m="4"><img class="a wide-w hill3" data-a="hill3" data-k="~-1 y-8 | 2.5 y5" data-m="7">
+  <img class="a mandir" data-a="mandir" data-k="~-1 x-24 y-9 s.56 | 2.5 x-24 y0 s.64" data-kp="~-1 x0 y-10 s.7 | 2.5 x0 y2 s.86" data-m="9">
+  <img class="a cp" data-if="couplePic" data-a="couple" data-k="-1 y30 s.96 | .5 y0 s1 | 2.5 y-5 s1.06" data-m="18">
+  <img class="a bed" data-a="flowers" style="top:calc(var(--h)*.76)" data-k="~-1 y22 | .4 y0 | 2.5 y-10 s1.1" data-m="30">
+  <div class="a tx" data-k="~-1 y8 | 0 y0 | 2.5 y-6"><h2 class="up" data-at="-.18">Meet the bride and groom</h2><div class="up" data-at="-.1"><p class="words" data-from="0" data-to="1.15">Two families, two hearts and one promise. Come and be with us as our new life begins.</p></div></div>
+</section>
+<section class="s" id="ring" data-pin="1.9" data-if="photos"><div class="c mid"><h2 class="up" data-at="-.3">A little glimpse of our forever</h2></div></section>
+<section class="s" id="big" data-pin="1.8" data-out=".01" data-if="photos">
+  <div class="pic mn"><img data-k="~-1 y-10 | 2.1 y0"></div>
+  <div class="a gate" data-k="~-1 s1 | 1.8 s1.13" data-m="16"><img class="ar" data-a="arch"><img class="ar l" data-a="arch"><img class="ar r" data-a="arch"></div>
+</section>
+<section class="s" id="place" data-pin="1.5" data-in=".7" data-out="2" data-if="venue" style="--hz:.58;--sy:30%;background:var(--bg)">
+  <img class="fill" data-a="sky" data-k="~-1 y-8 s1.2 | 3 y8 s1.2"><div class="a sun"></div>
+  <img class="a wide-w hill1" data-a="hill2" data-k="~-1 y-10 | 3 y8" data-m="4"><img class="a wide-w hill2" data-a="hill1" data-k="~-1 y-6 | 3 y6" data-m="6"><img class="a wide-w hill3" data-a="hill3" data-k="~-1 y-3 | 3 y3" data-m="9">
+  <img class="a mandir" data-a="mandir" data-k="~-1 y-29 s.44 | 3 y-15 s.56" data-kp="~-1 y-20 s.5 | 3 y-9 s.62" data-m="12">
+  <div class="c tx" data-k="~-1 y10 | 0 y0 | .75 y-3 o1 | 1.4 y-16 o0"><h2 class="up" data-at="-.2" data-f="venue"></h2><p class="up" data-at="-.15" data-f="address"></p><a class="btn up" data-at="-.1" data-map>Open the map</a></div>
+  <img class="a mist" data-a="mist" style="top:calc(var(--h)*.50)">
+  <img class="a bed" data-a="field" style="top:calc(var(--h)*.56)" data-k="~-1 y16 | 0 y0 | 3 y-22 s1.16" data-m="22">
+</section>
+<section class="s" id="reply" data-h="auto" data-if="rsvp"><div class="sheet"><div class="crown"></div><div class="in"><h2>Will you come?</h2><div data-rsvp></div></div></div></section>
+<section class="s" id="end" data-pin=".6" data-in=".75" style="--hz:.61;--sy:44%;background:var(--bg)">
+  <img class="fill" data-a="sky" data-k="~-1 y-8 s1.2 | .5 y0 s1.2"><div class="a sun"></div>
+  <img class="a wide-w hill1" data-a="hill1" data-k="~-1 y-9 | .5 y0" data-m="4"><img class="a wide-w hill3" data-a="hill2" data-k="~-1 y-6 | .5 y0" data-m="6">
+  <img class="a wt" data-a="water" data-k="~-1 y6 | .5 y0"><div class="a dusk"></div>
+  <div class="c tx" data-k="~-1 y16 | .3 y0"><div data-if="count"><h2 class="up" data-at="-.2">The countdown to forever</h2><div class="up" data-at="-.12" data-count></div></div></div>
+  <img class="a el" data-a="elephant" data-k="~-1 x14 y4 | .5 x0 y0" data-m="12">
+  <div class="a lts" style="inset:0" data-k="~-1 y16 | .5 y0" data-m="24"></div>
+</section>
+</main>
+<script src="content.js"></script><script src="story.js"></script><script src="../kit/kit.js"></script></body></html>

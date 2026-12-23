@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><base href="/templates/himalaya/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<link rel="icon" href="art/s/bloss.webp"><title>Himalaya | Wedding Invitation</title><meta property="og:title" content="Himalaya | Wedding Invitation"><meta property="og:image" content="https://smartinvite.photomitra.com/templates/himalaya/share.jpg"><meta name="theme-color" content="#b9c4e2">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+@font-face{font-family:Forum;src:url(art/forum-latin-400-normal.woff2)}
+@font-face{font-family:Cabin;font-weight:500 700;src:url(art/cabin-latin-600-normal.woff2)}
+:root{--bg:#dfe7f5;--ink:#1c2d54;--head:#1c2d54;--body:Cabin;--btn:#5f3474;--btnink:#fff;--line:#a9b6d4;--field:#fff;--focus:#5f3474;--countfont:400 clamp(44px,min(13vw,10vh),92px)/1.05 Forum}
+body{font-weight:600}h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;color:var(--head);line-height:1.04}h2{font-size:clamp(38px,min(10vw,9vh),76px);text-wrap:balance}
+#snow{position:absolute;inset:0;z-index:40;pointer-events:none}#music{background:#fff;color:#5f3474;border-color:#c5cde3}
+.flip{transform:scaleX(-1)}.w100{width:100%}
+/* 1 the clouds open */
+#open{background:linear-gradient(#a9b8de,#c9cfe9 34%,#efd9dc 62%,#fbe9df)}
+.peak{--p:max(104vw,calc(var(--h)*1.9));width:var(--p);left:calc(50vw - var(--p)*.497);top:calc(var(--h)*.395 - var(--p)*.022);transform-origin:50% 40%}.tall .peak{--p:calc(var(--h)*1.12);top:calc(var(--h)*.41 - var(--p)*.022)}
+.sea{--q:max(116vw,calc(var(--h)*1.5));width:var(--q);left:calc(50vw - var(--q)/2)}
+.below{background:#eef2fb}
+#open .sea1{top:calc(var(--h)*.765)}.tall #open .sea1{top:calc(var(--h)*.745)}
+#open .pl,#open .pr{height:calc(var(--h)*1.12);top:calc(var(--h)*-.03)}#open .pl{left:-11vw;transform-origin:0 100%}#open .pr{right:-14vw;transform-origin:100% 100%}.tall #open .pl,.tall #open .pr{height:calc(var(--h)*.56);top:calc(var(--h)*.50)}.tall #open .pl{left:-50vw}.tall #open .pr{right:-53vw}
+#open .nm{top:calc(var(--h)*.075)}#open .row{display:inline-flex;align-items:baseline;gap:.28em}#open h1{font-size:min(10.4vw,calc(var(--h)*.215))}#open h1 i{font:600 .21em/1 Cabin;transform:translateY(-.9em)}
+.tall #open .nm{top:calc(var(--h)*.065)}.tall #open .row{flex-direction:column;align-items:center;gap:.02em}.tall #open h1{font-size:min(25vw,calc(var(--h)*.128));line-height:1}.tall #open h1 i{transform:none;font-size:24px;margin:.35em 0 .05em}
+#open .d{top:calc(var(--h)*.875);font-size:clamp(24px,min(6.4vw,4.6vh),40px)}.tall #open .d{top:calc(var(--h)*.85)}
+#open .row>*,#open .d span{opacity:0}.go #open .row>*,.go #open .d span{animation:rise 1.6s cubic-bezier(.16,.9,.24,1) forwards;animation-delay:calc(1.25s + var(--i)*.28s)}@keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+.part{position:absolute;inset:0;pointer-events:none}.part img{position:absolute;width:max(92vw,calc(var(--h)*1.3));will-change:transform,opacity}.go .part img{animation:part 4.2s cubic-bezier(.45,.02,.2,1) .15s both}@keyframes part{0%{opacity:1;transform:translateX(0) scale(var(--sx,1.25),1.25)}70%{opacity:1}100%{opacity:0;transform:translateX(var(--to)) scale(var(--sx,1.25),1.25)}}
+/* 2 above the clouds */
+#meet,#photos{background:linear-gradient(#9fb6de,#c6d5ee 48%,#edf2fb)}.range{--r:max(108vw,calc(var(--h)*1.75));width:var(--r);left:calc(50vw - var(--r)/2);top:calc(var(--h)*.14)}.tall .range{--r:calc(var(--h)*1.15);top:calc(var(--h)*.30);left:calc(40vw - var(--r)/2)}
+#meet .cp{height:calc(var(--h)*.86);right:7vw;top:calc(var(--h)*.12);transform-origin:50% 100%}.tall #meet .cp{height:auto;width:min(98vw,calc(var(--h)*.54));right:auto;left:calc(50vw - min(98vw,var(--h)*.54)/2);top:calc(var(--h)*.40)}
+#meet .fr{top:calc(var(--h)*.80)}#meet .bank{width:max(70vw,calc(var(--h)*.95));top:calc(var(--h)*.46);right:-16vw}.tall #meet .bank{width:150vw;top:calc(var(--h)*.66);right:-62vw}.tall #meet .fr{top:calc(var(--h)*.86)}
+#meet .hz{inset:0;background:linear-gradient(90deg,rgba(228,236,249,.92) 18%,rgba(228,236,249,.70) 40%,rgba(228,236,249,0) 62%)}.tall #meet .hz{background:linear-gradient(rgba(224,233,248,.94) 24%,rgba(224,233,248,.55) 40%,rgba(224,233,248,0) 54%)}.nopic.wide #meet .hz{background:linear-gradient(rgba(226,234,249,.80) 30%,rgba(226,234,249,.30) 62%)}.nopic.tall #meet .hz{background:linear-gradient(rgba(224,233,248,.90) 22%,rgba(224,233,248,0) 46%)}
+#meet .tx{left:7vw;width:min(46vw,760px);top:calc(var(--h)*.22)}.tall #meet .tx{left:6vw;width:88vw;top:calc(var(--h)*.075);text-align:center}.nopic.wide #meet .tx{left:16vw;width:68vw;text-align:center}#meet .words{font-size:clamp(23px,min(6vw,4.6vh),38px);line-height:1.36;margin-top:.6em;text-wrap:balance}
+/* 3 out of the clouds */
+#photos .sea2{top:calc(var(--h)*.50)}.tall #photos .sea2{top:calc(var(--h)*.56)}.rise{position:absolute;inset:0}.rise figure{position:absolute;inset:calc(var(--h)*-.10) 0 0;margin:auto;width:max-content;height:max-content;will-change:transform;opacity:0;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(32,48,96,.38)}.rise img{display:block;width:auto;height:auto;max-height:calc(var(--h)*.76);max-width:86vw}
+#photos .f1{width:max(76vw,calc(var(--h)*1));left:-20vw;top:calc(var(--h)*.36)}#photos .f2{width:max(76vw,calc(var(--h)*1));right:-22vw;top:calc(var(--h)*.40)}.tall #photos .f1{top:calc(var(--h)*.50);left:-70vw}.tall #photos .f2{top:calc(var(--h)*.52);right:-72vw}#photos .fr{top:calc(var(--h)*.84)}
+/* 4 blossoms on the snow */
+#bless{background:#e9eefa}#bless .bg{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform-origin:50% 40%}#bless .wh{inset:0;background:rgba(240,244,253,.42)}
+#bless .bl{--b:max(50vw,calc(var(--h)*.86));width:var(--b);right:-3vw;top:calc(var(--h)*.10);transform-origin:100% 0}.tall #bless .bl{--b:104vw;right:-13vw;top:calc(var(--h)*-.035)}.sway{width:100%;transform-origin:100% 0;animation:sway 6s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1.2deg)}}
+#bless .tx{left:7vw;width:44vw;top:calc(var(--h)*.10)}#bless h2{font-size:clamp(28px,min(7.2vw,5.8vh),48px);margin-bottom:.75em}#bless h3{font-size:clamp(50px,min(15.5vw,14vh),116px)}#bless .p{font-size:clamp(20px,min(5.2vw,3.7vh),30px);line-height:1.34;text-wrap:balance}#bless .weds{font-size:26px;margin:.55em 0 .3em}
+.tall #bless .tx{left:4vw;width:92vw;top:calc(var(--h)*.385);text-align:center}.tall #bless h2{margin-bottom:.45em}
+/* 5 the climb */
+#days{background:linear-gradient(#1b2547,#33406f)}#days .dawn{inset:0;background:linear-gradient(#4c5f9b,#8b93c4 44%,#e4b9b6 82%);opacity:0}
+.climb{--c:max(106vw,calc(var(--h)*1.8));width:var(--c);height:calc(var(--c)*1.3009);left:calc(50vw - var(--c)*.5);top:0;will-change:transform}.tall .climb{--c:calc(var(--h)*1.62)}.climb img{position:absolute;left:0;top:0;width:100%;height:100%}
+#days .tr{will-change:transform}#days .t1{height:calc(var(--h)*.98);left:-10vw;top:calc(var(--h)*.12)}#days .t2{height:calc(var(--h)*.86);right:-9vw;top:calc(var(--h)*.24)}.tall #days .t1,.tall #days .t2{height:calc(var(--h)*.62);top:calc(var(--h)*.42)}.tall #days .t1{left:-46vw}.tall #days .t2{right:-50vw;top:calc(var(--h)*.52)}
+#days .sh{inset:0;background:radial-gradient(70% 46% at 50% 30%,rgba(20,28,60,.58),rgba(20,28,60,0))}
+#days .ev{position:absolute;left:3vw;right:3vw;top:calc(var(--h)*.085);text-align:center;opacity:0;will-change:transform;color:#fff}.tall #days .ev{top:calc(var(--h)*.13)}#days h3{color:#fff;font-size:min(15vw,calc(var(--h)*.26));text-shadow:0 4px 34px rgba(18,26,60,.75)}.tall #days h3{font-size:min(23vw,calc(var(--h)*.145))}#days .ev p{font-size:clamp(24px,min(6.6vw,5vh),42px);line-height:1.32;text-shadow:0 1px 12px rgba(18,26,60,.9)}
+/* 6 the mountains come apart, 7 the reply */
+#place{background:linear-gradient(#b4c3e6,#dfe3f3 40%,#f7e6e2)}#place .rg{--g:max(112vw,calc(var(--h)*2));width:var(--g);left:calc(50vw - var(--g)/2)}#place .g1{top:calc(var(--h)*.42)}#place .g2{top:calc(var(--h)*.60)}#place .g3{top:calc(var(--h)*.76)}#place .g0{--g:max(108vw,calc(var(--h)*1.7));top:calc(var(--h)*.27)}
+#place .fg{inset:0;background:linear-gradient(rgba(222,230,246,0) 36%,rgba(222,230,246,.96) 58%)}#place .tx{top:calc(var(--h)*.085)}.tall #place .fg{inset:0;background:linear-gradient(rgba(222,230,246,0) 36%,rgba(222,230,246,.96) 58%)}#place .tx{top:calc(var(--h)*.10)}#place .tx p{font-size:clamp(24px,min(6.2vw,4.2vh),36px);margin:.25em auto .8em;max-width:90%}
+#reply{padding-bottom:calc(var(--h)*.12)}.card{position:relative;width:min(91vw,540px);margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 26px 60px rgba(24,36,80,.42);padding:30px clamp(22px,7vw,46px) 34px}.card>img{position:absolute;width:250px;right:-26px;top:-92px;transform:rotate(-6deg)}.card h2{margin:34px 0 18px;font-size:clamp(38px,9.6vw,50px)}.card h3{font-size:36px}
+/* 8 a clear night */
+#end{background:#04204a;color:#fff}#end .nt{left:-2vw;top:-2vh;width:104vw;height:104%;object-fit:cover;object-position:50% 48%;transform-origin:50% 70%}#end .tx{top:calc(var(--h)*.085)}.tall #end .tx{top:calc(var(--h)*.11)}#end h2{color:#fff;margin-bottom:.35em}#end .count span{font-size:clamp(18px,2.7vh,23px)}.tall #end .count{gap:2vw}.tall #end .count span{min-width:0;width:21.5vw;font-size:18px}
+.low h2{font-size:30px}.low #meet .tx{top:calc(var(--h)*.12)}.low #meet .words{font-size:20px;margin-top:.3em}.low #bless h2{font-size:22px;margin-bottom:.3em}.low #bless h3{font-size:44px}.low #bless .p{font-size:18px}.low #bless .weds{font-size:19px;margin:.15em 0}.low #bless .tx{top:calc(var(--h)*.05)}
+</style></head><body>
+<main id="stage"><canvas id="snow" aria-hidden="true"></canvas>
+<section class="s" id="open" data-pin="2.2" data-out="3">
+  <img class="a" data-a="cloud1" style="width:44vw;left:4vw;top:2vh" data-k="0 x0 y0 o.55 | 2.2 x-14 y-16 o.3" data-m="5"><img class="a flip" data-a="cloud1" style="width:38vw;right:-6vw;top:14vh;opacity:.5">
+  <img class="a peak" data-a="peak" data-k="0 y0 s1 | 2.2 y-6 s1.34" data-m="8">
+  <div class="c nm" data-k="0 y0 o1 | .45 y-1 o1 | 1.15 y-16 o0" data-m="4"><h1 class="fit" data-room=".65" data-roomp=".86"><span class="row"><span data-f="bride" style="--i:0"></span><i style="--i:1">weds</i><span data-f="groom" style="--i:2"></span></span></h1></div>
+  <div class="a sea sea1" data-k="0 y0 s1 | 1.2 y-14 s1.12 | 2.2 y-78 s1.5" data-m="12"><img class="w100" data-a="sea"><div class="below" style="height:120vh;margin-top:-2px"></div></div>
+  <img class="a pl" data-a="pinel" data-k="0 x0 s1 | 1.7 x-42 y14 s1.9" data-kp="0 x0 s1 | 1.7 x-90 y14 s1.9" data-m="22"><img class="a pr" data-a="piner" data-k="0 x0 s1 | 1.7 x46 y14 s1.9" data-kp="0 x0 s1 | 1.7 x96 y14 s1.9" data-m="22">
+  <p class="c d" data-k="0 o1 | .15 o1 | .55 y6 o0"><span class="fit" data-room=".6" data-roomp=".68" data-f="when" style="--i:4;display:inline-block"></span></p>
+  <div class="part"><img data-a="cloud2" style="left:-34vw;top:-24vh;--to:-90vw"><img data-a="cloud2" style="right:-34vw;top:-20vh;--sx:-1.25;--to:90vw"><img data-a="cloud1" style="left:-20vw;top:22vh;--to:-105vw"><img data-a="cloud1" style="right:-24vw;top:14vh;--sx:-1.25;--to:105vw"><img data-a="cloud2" style="left:4vw;top:34vh;--to:70vw"></div>
+</section>
+<section class="s" id="meet" data-pin="1.6" data-in=".8" data-out="2">
+  <img class="a range" data-a="range" data-k="~-1 y8 s1 | 3 y-7 s1.12" data-m="7"><div class="a sea fr" style="top:62vh" data-k="~-1 y8 | 3 y-4" data-m="10"><img class="w100" data-a="sea"><div class="below" style="height:100vh"></div></div>
+  <img class="a cp" data-if="couplePic" data-a="two" data-k="-.8 y16 s.96 | .25 y0 s1 | 3 y-3 s1.07" data-m="18"><div class="a hz"></div>
+  <img class="a bank" data-if="couplePic" data-a="cloud2" data-k="~-1 x14 y10 | 3 x-12 y-3" data-m="26"><div class="a sea fr" data-k="~-1 y14 | 0 y0 | 3 y-12" data-m="30"><img class="w100" data-a="sea"><div class="below" style="height:100vh"></div></div>
+  <div class="a tx" data-k="0 y0 o1 | .95 y-2 o1 | 1.4 y-9 o0"><h2 class="up" data-at="-.2">Our families say yes!</h2><div class="up" data-at="-.1"><p class="words" data-from="0" data-to=".8">We are getting married in the mountains. Bring a warm shawl and your blessings.</p></div></div>
+</section>
+<section class="s" id="photos" data-pin="3" data-in=".7" data-out="2" data-if="photos">
+  <img class="a range" data-a="range" data-k="~-.7 y4 s1.12 | 5 y-3 s1.3" data-m="6"><div class="a sea sea2" data-k="~-.7 y4 | 5 y-8" data-m="10"><img class="w100" data-a="sea"><div class="below" style="height:100vh"></div></div>
+  <div class="rise"></div>
+  <img class="a f1" data-a="cloud2" data-k="~-.7 x-30 | 5 x34" data-m="24"><img class="a f2" data-a="cloud1" data-k="~-.7 x24 | 5 x-40" data-m="28"><div class="a sea fr" data-k="~-.7 y4 | 5 y-3" data-m="34"><img class="w100" data-a="sea"><div class="below" style="height:100vh"></div></div>
+</section>
+<section class="s" id="bless" data-pin="1.5" data-in=".8" data-out="2" data-if="families">
+  <img class="a bg" data-a="white" data-k="~-1 s1.05 | 3 s1.24" data-m="8"><div class="a wh"></div>
+  <div class="a bl" data-k="-.8 x34 y-14 | .3 x0 y0 | 3 x4 y-10 s1.12" data-m="26"><img class="sway" data-a="bloss"></div>
+  <div class="a tx" data-k="~-1 y4 | .2 y0 | 2.2 y-3"><h2 class="up" data-at="-.2">With the blessings of our families</h2>
+    <div class="up" data-at="-.15"><h3 class="fit" data-room=".98" data-f="bride"></h3><p class="p" data-f="brideOf"></p><p class="p" data-f="brideParents"></p></div><p class="weds up" data-at="-.08">weds</p><div class="up" data-at="0"><h3 class="fit" data-room=".98" data-f="groom"></h3><p class="p" data-f="groomOf"></p><p class="p" data-f="groomParents"></p></div></div>
+</section>
+<section class="s" id="days" data-pin="3" data-in=".8" data-out="2">
+  <div class="a dawn"></div><div class="a climb"><img data-a="climb0"><img class="sun" data-a="climb1"></div>
+  <img class="a tr t1" data-a="groven"><img class="a tr t2" data-a="groven"><div class="a sh"></div>
+  <div data-events><template><article class="evt"><h3 class="fit" data-room=".96" data-e="name"></h3><p data-e="date" data-line></p><p data-e="time"></p></article></template></div>
+</section>
+<section class="s" id="place" data-pin="1.4" data-in=".85" data-out="2.4" data-if="venue">
+  <img class="a rg g0" data-a="range" style="opacity:.75" data-k="~-1 y10 | 3 y-2" data-m="4"><div class="a fg"></div><img class="a rg g1" data-a="r1" data-k="-.9 y26 | .2 y0 | 3 y-7" data-m="8"><img class="a rg g2" data-a="r2" data-k="-.8 y40 | .35 y0 | 3 y-14" data-m="14"><img class="a rg g3" data-a="r3" data-k="-.7 y60 | .55 y0 | 3 y-24" data-m="22">
+  <div class="c tx" data-k="~-1 y8 | 0 y0 | .75 y-3 o1 | 1.35 y-16 o0"><h2 class="up fit" data-room=".90" data-at="-.2" data-f="venue"></h2><p class="up" data-at="-.12" data-f="address"></p><a class="btn up" data-at="-.05" data-map>Open the map</a></div>
+</section>
+<section class="s" id="reply" data-h="auto" data-if="rsvp"><div class="card"><img data-a="bloss"><h2>Will you come?</h2><div data-rsvp></div></div></section>
+<section class="s" id="end" data-pin=".6" data-in=".9">
+  <img class="a nt" data-a="night" data-k="~-1 s1.16 | .6 s1" data-m="8">
+  <div class="c tx" data-k="~-1 y8 | .3 y0"><div data-if="count"><h2 class="up" data-at="-.2">See you in the mountains</h2><div class="up" data-at="-.1" data-count></div></div></div>
+</section>
+</main>
+<script src="content.js"></script><script src="story.js"></script><script src="../kit/kit.js"></script></body></html>

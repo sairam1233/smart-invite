@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import styles from "./page.module.css";
-import { Template } from "@/data/templates";
+import { Template, templateLink } from "@/data/templates";
 
 const CATEGORIES = ["All", "3D Experience", "Modern", "Traditional", "Baby Shower"];
 
@@ -12,11 +12,11 @@ export default function TemplateGrid({ templates }: { templates: Template[] }) {
 
   const filtered = activeCat === "All" ? templates : templates.filter(t => t.cat === activeCat);
 
-  const copyLink = async (folder: string) => {
+  const copyLink = async (t: Template) => {
     try {
-      const link = `${window.location.origin}/templates/${folder}/index.html`;
+      const link = `${window.location.origin}${templateLink(t)}`;
       await navigator.clipboard.writeText(link);
-      setCopiedFolder(folder);
+      setCopiedFolder(t.folder);
       setTimeout(() => setCopiedFolder(null), 2000);
     } catch (err) {
       console.error("Failed to copy link:", err);
@@ -47,7 +47,7 @@ export default function TemplateGrid({ templates }: { templates: Template[] }) {
 
       <div className={styles.grid}>
         {filtered.map((t) => {
-          const templateUrl = `/templates/${t.folder}/index.html`;
+          const templateUrl = templateLink(t);
           const isCopied = copiedFolder === t.folder;
 
           return (
@@ -100,7 +100,7 @@ export default function TemplateGrid({ templates }: { templates: Template[] }) {
                   {/* Smaller Compact Copy Link Button */}
                   <button
                     type="button"
-                    onClick={() => copyLink(t.folder)}
+                    onClick={() => copyLink(t)}
                     className={`${styles.copyBtn} ${isCopied ? styles.copyBtnCopied : ""}`}
                     title="Copy direct link"
                     aria-label="Copy direct link"
