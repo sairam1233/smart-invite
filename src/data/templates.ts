@@ -14,8 +14,8 @@ export const templateLink = (t: Template) => t.link ?? `/templates/${t.folder}/i
 export const TEMPLATES: Template[] = [
   // 3D Experience
   { cat: "3D Experience", name: "3D Temple Wedding", label: "3D",        folder: "temple-3d",      color: "#1b3c80", theme: "dark", cover: "/templates/temple-3d/preview.webp" },
-  { cat: "3D Experience", name: "Golden Mandir", label: "3D", folder: "golden-mandir", color: "#94420f", theme: "dark", cover: "/templates/golden-mandir/preview.webp", link: "/golden-mandir" },
-  { cat: "3D Experience", name: "Ganga Ghat", label: "3D", folder: "ganga-ghat", color: "#7a2c10", theme: "dark", cover: "/templates/ganga-ghat/preview.webp", link: "/ganga-ghat" },
+  { cat: "3D Experience", name: "Golden Mandir", label: "3D", folder: "golden-mandir", color: "#94420f", theme: "light", cover: "/templates/golden-mandir/preview.webp", link: "/golden-mandir" },
+  { cat: "3D Experience", name: "Ganga Ghat", label: "3D", folder: "ganga-ghat", color: "#7a2c10", theme: "light", cover: "/templates/ganga-ghat/preview.webp", link: "/ganga-ghat" },
   { cat: "3D Experience", name: "Thar Desert", label: "3D", folder: "thar-desert", color: "#f0b48c", theme: "light", cover: "/templates/thar-desert/preview.webp", link: "/thar-desert" },
   { cat: "3D Experience", name: "Kerala Backwaters", label: "3D", folder: "kerala-backwaters", color: "#14432e", theme: "light", cover: "/templates/kerala-backwaters/preview.webp", link: "/kerala-backwaters" },
   { cat: "3D Experience", name: "Palace of Lights", label: "3D", folder: "palace-of-lights", color: "#0d1738", theme: "dark", cover: "/templates/palace-of-lights/preview.webp", link: "/palace-of-lights" },

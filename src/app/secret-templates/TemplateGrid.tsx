@@ -55,13 +55,18 @@ export default function TemplateGrid({ templates }: { templates: Template[] }) {
               
               {/* Live Preview iframe wrapper */}
               <div className={styles.previewWrap} style={{ background: t.color }}>
-                <iframe 
-                  src={`/templates/${t.folder}/preview.html`}
-                  className={styles.iframe}
-                  title={`${t.name} Preview`}
-                  tabIndex={-1}
-                  loading="lazy"
-                />
+                {t.cover ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- already a small webp
+                  <img src={t.cover} alt={`${t.name} cover`} className={styles.iframe} style={{ objectFit: "cover", objectPosition: "center bottom" }} loading="lazy" />
+                ) : (
+                  <iframe 
+                    src={`/templates/${t.folder}/preview.html`}
+                    className={styles.iframe}
+                    title={`${t.name} Preview`}
+                    tabIndex={-1}
+                    loading="lazy"
+                  />
+                )}
                 <a 
                   href={templateUrl}
                   target="_blank"
