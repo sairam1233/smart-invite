@@ -16,6 +16,7 @@ export const TEMPLATE_SLUGS = [
   "wedding-aanya-arjun",
   "baby-little-safari",
   "wedding-temple-3d",
+  "wedding-royal-pink-haveli",
   "wedding-himalaya",
   "wedding-palace-of-lights",
   "wedding-kerala-backwaters",
@@ -61,6 +62,8 @@ export async function loadTemplate(
       return (await import("@/components/templates/ScrollStory")).scrollStory("palace-of-lights", "#060b1c");
     case "wedding-himalaya":
       return (await import("@/components/templates/ScrollStory")).scrollStory("himalaya", "#dfe7f5");
+    case "wedding-royal-pink-haveli":
+      return (await import("@/components/templates/WeddingRoyalPinkHaveli")).default;
     case "wedding-lotus-lake-3d":
       return (await import("@/components/templates/WeddingLotusLake3D")).default;
     default:
@@ -132,6 +135,15 @@ export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
     category: "wedding",
     previewImage: "/templates/himalaya/preview.webp",
     tags: ["Mountains", "3D", "Premium"],
+  },
+  {
+    slug: "wedding-royal-pink-haveli",
+    name: "Royal Pink Haveli",
+    description:
+      "A pink palace rises out of the misty mountains. Hanging flower cards bring the families, Haldi, Sangeet and wedding, then the palace lights up for the evening with countdown, map and RSVP.",
+    category: "wedding",
+    previewImage: "/templates/royal-pink-haveli/preview.webp",
+    tags: ["3D Experience", "Premium", "Floral"],
   },
   {
     slug: "wedding-lotus-lake-3d",

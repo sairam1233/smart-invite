@@ -26,6 +26,7 @@ export const TEMPLATES: Template[] = [
   { cat: "3D Experience", name: "Kerala Backwaters", label: "3D", folder: "kerala-backwaters", color: "#14432e", theme: "light", cover: "/templates/kerala-backwaters/preview.webp", link: "/kerala-backwaters" },
   { cat: "3D Experience", name: "Palace of Lights", label: "3D", folder: "palace-of-lights", color: "#0d1738", theme: "dark", cover: "/templates/palace-of-lights/preview.webp", link: "/palace-of-lights" },
   { cat: "3D Experience", name: "Himalaya", label: "3D", folder: "himalaya", color: "#c9d6ee", theme: "light", cover: "/templates/himalaya/preview.webp", link: "/himalaya" },
+  { cat: "3D Experience", name: "Royal Pink Haveli", label: "3D",        folder: "royal-pink-haveli", color: "#93394d", theme: "light", cover: "/templates/royal-pink-haveli/preview.webp", link: "/royal-pink-haveli" },
   // Modern
   { cat: "Modern",      name: "Aanya & Arjun Premium",label: "Premium",      folder: "Aanya-Arjun-Premium", color: "#320b20", theme: "dark", cover: "/templates/Aanya-Arjun-Premium/preview.webp" },
   { cat: "Modern",      name: "Midnight & Blush",  label: "Modern",      folder: "Midnight-Blush", color: "#181818", theme: "dark" },

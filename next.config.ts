@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
     return [
       { source: "/templates/:page(.*\\.html)", headers: noindex }, // samples with made-up couples
+      { source: "/royal-pink-haveli", headers: noindex },
       { source: "/himalaya", headers: noindex },
       { source: "/palace-of-lights", headers: noindex },
       { source: "/kerala-backwaters", headers: noindex },
@@ -61,6 +62,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     // samples that open by the template's name
     return [
+      { source: "/royal-pink-haveli", destination: "/templates/royal-pink-haveli/index.html" },
       { source: "/himalaya", destination: "/templates/himalaya/index.html" },
       { source: "/palace-of-lights", destination: "/templates/palace-of-lights/index.html" },
       { source: "/kerala-backwaters", destination: "/templates/kerala-backwaters/index.html" },

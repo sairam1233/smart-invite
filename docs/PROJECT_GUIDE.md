@@ -113,6 +113,9 @@ All writes go through the Admin SDK on the server; `firestore.rules` blocks brow
      `src/components/templates/<Name>/index.tsx` passing `?slug=`.
    - `wedding-temple-3d` needs no copied folder: every detail comes from `invite.json` (add a `te` block for Telugu;
      see the sample in `public/templates/temple-3d/content.js` and `docs/planning/TEMPLE_3D_PLAN.md`).
+   - `wedding-royal-pink-haveli` needs no copied folder either (sample: `/royal-pink-haveli`, words: `public/templates/royal-pink-haveli/content.js`).
+     Parents come from `couple.brideParents` / `groomParents` ("Daughter of … & …"), one hanging card per entry in `events`, the item beside
+     it follows the event's name (Wedding: kalash, Sangeet/Reception: dhol, others: flower bowl); `features.rsvp: true` shows the reply card.
    - `wedding-lotus-lake-3d` needs no copied folder either (sample: `/lotus-lake-3d`, words: `public/templates/lotus-lake-3d/content.js`).
      The boat stops once for each detail given: groom, bride, countdown, every entry in `events`, venue, photos (up to 6), blessings, RSVP. Leave one out and that stop is gone.
      `events[].photo` is one of our own (`stage`, `mehndi`, `muhurtham`, `reception`) or a picture address; without it the event's name decides. Add a `te` block and `lang: "te"` for Telugu.
