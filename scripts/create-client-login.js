@@ -52,7 +52,7 @@ async function main() {
   }
   if (existing.exists && existing.data().clientEmail !== email) throw new Error(`This invitation already has the login ID ${existing.data().clientEmail}.`);
 
-  const name = `${invite.couple.bride} & ${invite.couple.groom}`;
+  const name = [invite.couple.bride, invite.couple.groom].filter(Boolean).join(" & "); // one name when it is not a wedding
   console.log(`\n  Client   : ${name}\n  Login ID : ${email}\n`);
   let password = "";
   while (password.length < 6) {
