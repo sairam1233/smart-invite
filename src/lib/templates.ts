@@ -24,6 +24,7 @@ export const TEMPLATE_SLUGS = [
   "wedding-ganga-ghat",
   "wedding-golden-mandir",
   "wedding-lotus-lake-3d",
+  "floral-ceremony",
   // NOTE: wedding-amethyst-pearl, wedding-azure-gold, wedding-marigold-sage,
   // engagement-classic are in TEMPLATE_CATALOGUE (display only) but have no
   // component file yet — loadTemplate returns null for these → page 404s safely.
@@ -66,6 +67,8 @@ export async function loadTemplate(
       return (await import("@/components/templates/WeddingRoyalPinkHaveli")).default;
     case "wedding-lotus-lake-3d":
       return (await import("@/components/templates/WeddingLotusLake3D")).default;
+    case "floral-ceremony":
+      return (await import("@/components/templates/FloralCeremony")).default;
     default:
       return null;
   }
@@ -73,6 +76,15 @@ export async function loadTemplate(
 
 // ─── Template catalogue (shown on /templates page) ──────────────────────────
 export const TEMPLATE_CATALOGUE: TemplateInfo[] = [
+  {
+    slug: "floral-ceremony", // only in the admin forms; the public gallery uses src/data/templates.ts
+    name: "Floral Ceremony",
+    description:
+      "Carved green doors open on ivory paper and painted roses, for a pushpalankarana or half-saree function: family blessings, countdown, scratch card, venue, family lists and RSVP.",
+    category: "engagement",
+    previewImage: "/templates/floral-ceremony/art/wreath.webp",
+    tags: ["Private"],
+  },
   {
     slug: "wedding-temple-3d",
     name: "3D Temple Wedding",

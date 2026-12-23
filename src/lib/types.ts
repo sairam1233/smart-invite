@@ -86,6 +86,7 @@ export interface InviteMeta {
   publishedAt?: string;
   title?: string; // replaces the usual "Groom & Bride" title, e.g. when the bride's family invites
   description?: string;
+  shareText?: string; // WhatsApp message on the client dashboard (the link is added after it), for functions that are not weddings
   expiresAt?: string;
 }
 

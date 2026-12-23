@@ -52,7 +52,9 @@ export default function DashboardClient({ record, rsvps, wishes = [], inviteUrl,
   // Birthday (safari) invites have a child + a wishes wall; weddings have a couple.
   const isBirthday = !!inviteData?.child;
   const showWishes = isBirthday || wishList.length > 0;
-  const shareText = isBirthday
+  const shareText = inviteData?.meta?.shareText
+    ? `${inviteData.meta.shareText}\n\n✨ View invitation & RSVP:\n${inviteUrl}`
+    : isBirthday
     ? `👑 ${inviteData?.child?.displayName || inviteData?.child?.name || "Princess Tara"} is Turning ONE! 🦁🎂\n\n` +
       `You're warmly invited to join our 1st Birthday Safari Adventure!\n` +
       `📅 Sunday, 6 September 2026 at 6:00 PM\n` +

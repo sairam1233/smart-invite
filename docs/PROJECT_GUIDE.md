@@ -122,6 +122,9 @@ All writes go through the Admin SDK on the server; `firestore.rules` blocks brow
    - Six scroll stories need no copied folder either: `golden-mandir`, `ganga-ghat`, `thar-desert`, `kerala-backwaters`, `palace-of-lights`, `himalaya` (sample: `/<folder>`).
      Shared engine and form: `public/templates/kit/`; each folder has its own `index.html`, `content.js` (sample words), `story.js` (its own effect) and `art/` (phones use `art/s/`). Wrapper: `src/components/templates/ScrollStory.tsx`.
      A part with no details (venue, families, photos, RSVP, countdown) disappears by itself. `kit.js` is used by all six: after changing it, look at all six again.
+   - `floral-ceremony` (pushpalankarana / half-saree functions, English) needs no copied folder either: every word comes from the `card` block of `invite.json`
+     (field names: the made-up sample at the top of `public/templates/floral-ceremony/invite.js`). It is in the admin forms but not in the public gallery.
+     Set `meta.shareText` for functions that are not weddings; the client dashboard uses it as the WhatsApp message.
    - Register it in `src/lib/templates.ts` (all three places).
 3. **Content:** `src/data/clients/<slug>/invite.json` (shape: `InviteData` in `src/lib/types.ts`).
 4. **Assets:** compress photos (mobile-first, keep files small — Tara's `img1.jpg` is 11 MB
