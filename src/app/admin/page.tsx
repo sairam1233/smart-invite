@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getAllInvites, getInvitesWithoutLogin } from "@/lib/getInviteData";
+import { getAllInvites } from "@/lib/getInviteData";
 import { isAdminSession } from "@/lib/adminGuard";
 import AdminClient from "./AdminClient";
 
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
   if (!(await isAdminSession())) redirect("/login?expired=1");
-  const [invites, waiting] = await Promise.all([getAllInvites(), getInvitesWithoutLogin()]);
+  const invites = await getAllInvites();
 
-  return <AdminClient invites={invites} waiting={waiting} />;
+  return <AdminClient invites={invites} />;
 }
