@@ -17,9 +17,11 @@
   try { const d = window.frameElement && window.frameElement.dataset.invite; if (d) data = JSON.parse(d); } catch { /* opened directly */ }
   const card = data.card || {}, el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
 
-  $$('[data-t]').forEach(e => { const v = card[e.dataset.t]; if (v) { if (/ & /.test(v) && e.matches('h2,.parents')) { const [a, b] = v.split(' & '); e.append(el('span', '', a + ' & '), el('span', '', b)); } else e.textContent = v; } else e.remove(); });
+  /* the opening card shows the full names; every screen after it the short ones, when they are given (brideShort, groomShort) */
+  const inside = { ...card, bride: card.brideShort || card.bride, groom: card.groomShort || card.groom };
+  $$('[data-t]').forEach(e => { const v = (e.closest('#page') ? inside : card)[e.dataset.t]; if (v) { if (/ & /.test(v) && e.matches('h2,.parents')) { const [a, b] = v.split(' & '); e.append(el('span', '', a + ' & '), el('span', '', b)); } else e.textContent = v; } else e.remove(); });
   const map = $('.map'); if (card.map) map.href = card.map; else $('.find').remove();
-  window.inviteCard = card;      // scene.js makes the solid gold words from these
+  window.inviteCard = inside;    // scene.js makes the solid gold words from these
   const gods = ['ganesha', 'balaji', 'sai'];
   $('.gods').append(...(card.words || []).map((w, i) => { const s = el('span'), b = el('b'); b.style.setProperty('--pic', `url(palace/${gods[i]}.webp)`); s.append(b, el('span', '', w)); return s; }));
   if (data !== SAMPLE) document.title = `${card.bride} & ${card.groom}`;
