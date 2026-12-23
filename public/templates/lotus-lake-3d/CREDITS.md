@@ -11,5 +11,3 @@ Nothing here needs a public credit. The 3D place (boat, water, lotuses, bells, s
 | Fonts: Cormorant Upright, Lora, Suranna, Noto Serif Telugu | See each font on Google Fonts | SIL OFL 1.1 |
 | Three.js (`../temple-3d/vendor/three.min.js`) | Three.js authors | MIT |
 | Music | None in the sample. A client's own music goes in `assets.music`, and the music button then appears | The client's |
-
-The pictures are named and described in `docs/design-review/lotus-lake/prompts.md`; the tools that cut them are in `prototypes/lotus-lake-3d/`.
