@@ -49,8 +49,9 @@
     "dinner": "Dinner from 7:00 p.m.",
     "pin": "17.7971854,83.3538101",
     "map": "https://maps.google.com/maps/search/Sree%20Conventions/@17.797212600708008,83.35380554199219,17z?hl=en",
-    "blessings": "With the blessings of",
-    "elders": "Sri Gadi Srinivasa Rao (Late) & Smt. Kamala"
+    "closing": "We look forward to your presence and blessings",
+    "closingNames": "Aditya & Sushma",
+    "closingDate": "Saturday, 20th February 2027"
   },
   "events": [],
   "contacts": [],
@@ -70,5 +71,5 @@
     "publishedAt": "2026-12-23",
     "expiresAt": "2027-03-10"
   },
-  "_cardAudit": "Groom's side of the same wedding as sushma-aditya: same details, groom's name and parents first, as Smart Invites asked on 2026-12-23. The words come from the bride's family card. To confirm with the groom's family: the blessings line (it names the bride's grandparents) and the dinner time. Song: the same harp as sushma-aditya (the red Ram & Priya sample has no song file)."
+  "_cardAudit": "Groom's side of the same wedding as sushma-aditya: same details, groom's name and parents first, as Smart Invites asked on 2026-12-23. The words come from the bride's family card. The blessings line was removed on 2026-12-27: it named the bride's grandparents, and the groom's family has not sent theirs. When they do, add \"blessings\" and \"elders\" to the card and the last page shows them again. To confirm with the groom's family: the dinner time. Song: the same harp as sushma-aditya (the red Ram & Priya sample has no song file)."
 }
